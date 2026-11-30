@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SESTAH · Abasto Yucatán</title>
+<link rel="icon" type="image/png" sizes="32x32" href="emblema-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="emblema-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#3a0c1c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -25,6 +29,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans",sy
 button,input,select,textarea{font:inherit;color:inherit}
 header.top{position:sticky;top:0;z-index:30;height:56px;display:flex;align-items:center;gap:14px;padding:0 18px;background:var(--gh);color:#fff;box-shadow:0 2px 8px #0004}
 .brand{display:flex;align-items:center;gap:10px;font:800 17px/1.1 "Noto Serif",serif}
+.emb{width:48px;height:48px;border-radius:50%;background:#f6efe3;display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px #bc955c}.emb img{width:45px;height:45px;display:block}
 .brand em{font-style:normal;color:#d9b57c}
 .brand small{font:700 11px "Noto Sans";letter-spacing:.08em;opacity:.8;padding-left:12px;border-left:1px solid #ffffff40;margin-left:4px}
 .top .sp{flex:1}.conn{font-size:12px;padding:3px 10px;border-radius:99px;background:#ffffff1c;white-space:nowrap}
@@ -139,6 +144,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mx td{text-align:center}.mx td:first-child{text-align:left}
 .mx input{width:20px;height:20px;min-height:0;accent-color:var(--g2)}
 .sug{position:absolute;top:100%;left:0;right:0;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #0003;max-height:320px;overflow:auto;display:none;margin-top:4px}.sug button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 12px;cursor:pointer;font-size:14px;font-weight:400;color:var(--ink)}.sug button:hover,.sug button:focus{background:var(--sel)}.sug small{color:var(--mut)}
+.locked>h3{opacity:.6}.q2t td{vertical-align:top}.q2t .pk{position:relative;min-width:260px}.q2t .f-cant,.q2t .f-dias{max-width:110px;text-align:right}.q2t .f-sust{min-width:90px}
+.q2sel{font-size:12.5px;margin-top:4px;line-height:1.4}.q2crit{margin-top:4px}.sughd{position:sticky;top:0;background:var(--field);font-size:12px;color:var(--mut);padding:6px 12px;border-bottom:1px solid var(--line)}
+.sug .sd{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;margin:2px 0}.sug .chip{font-size:10.5px;padding:1px 7px}
+.ck-Extrema{background:#9f2241;color:#fff}.ck-Alta{background:#d9752a;color:#fff}.ck-Media{background:#e8c25a;color:#3a2a00}.q5t input{max-width:120px;text-align:right}.q5t td:first-child{font-size:14px}
+.req input,.req textarea,.req select{background:light-dark(#fff3d1,#3a2f17);border-color:light-dark(#d9b679,#7a6233)}.reqmark{background:light-dark(#fff3d1,#3a2f17);border:1px solid #d9b679;padding:0 6px;border-radius:4px}.miss{outline:2px solid var(--g2)!important}
+.ck-Fuera_de_CPM,.ck-FCPM{background:#5b4a8b;color:#fff}.fcpm-box{margin-top:6px;padding:8px 10px;border:1px dashed #5b4a8b;border-radius:8px;font-size:12.5px;background:light-dark(#f3f0fa,#2a2338)}.fcpm-box .btn{margin-top:6px}
 .banner{background:light-dark(#fff6e8,#3a2c14);border-bottom:1px solid light-dark(#efd3a3,#6b5226);padding:8px 18px;font-size:13px;display:none}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}aside{position:fixed;left:0;top:56px;width:260px;z-index:40;transform:translateX(-105%);transition:transform .2s;box-shadow:4px 0 20px #0003}
 aside.open{transform:none}.menu-btn{display:block}.brand small{display:none}.g4c{grid-template-columns:repeat(2,minmax(0,1fr))}.span3{grid-column:span 2}}
@@ -152,7 +163,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <body>
 <header class="top">
 <button class="menu-btn" id="menuBtn" aria-label="Menú">☰</button>
-<div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#9f2241"/><path d="M15 6c-4 0-7 3-7 7 0 5 7 11 7 11s7-6 7-11c0-4-3-7-7-7z" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 13l2 2 4-4" fill="none" stroke="#d9b57c" stroke-width="2"/></svg>
+<div class="brand"><span class="emb"><img src="emblema-128.png" alt="Emblema SESTAH" width="40" height="40"></span>
 <span>Sistema Estatal de Supervisión <em>Territorial del Abasto</em></span><small>IMSS-BIENESTAR · YUCATÁN</small></div>
 <div class="sp"></div><span class="conn" id="conn">Conectando…</span>
 </header>
@@ -179,7 +190,7 @@ const SERV_CAT=["Urgencias", "Quirófanos", "Tococirugía", "Hospitalización de
 const DISP=[{id:'carro',n:'Carro de Reanimación'},{id:'obst',n:'Caja de Emergencia Obstétrica'},{id:'infarto',n:'Caja de Código Infarto'}];
 const ESTADOS=['Pendiente','En captura','Enviado','En validación','Validado','Con observaciones','Requiere seguimiento'];
 const COMPLETOS=['Enviado','En validación','Validado','Con observaciones','Requiere seguimiento'];
-const ROLES=['Coordinador regional','Supervisor de atención médica','Supervisor de enfermería','Monitor estatal','Administrador del sistema'];
+const ROLES=['Coordinador regional','Supervisor de atención médica','Supervisor de enfermería','Jefatura de enfermería','Monitor estatal','Administrador del sistema'];
 const FREQ=['Diariamente, de lunes a domingo, incluyendo al menos un día de fin de semana','Diariamente, solo lunes a viernes','Tres días a la semana','Dos días a la semana','Un día a la semana','Otro'];
 const LV=['Crítica','Alta','Moderada','Baja'];
 const CLASIF=['Desabasto','Abasto insuficiente','Abasto suficiente','Información pendiente','No aplica','Sin umbral'];
@@ -188,10 +199,10 @@ const NAV=[['tablero','Tablero','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h
 
 /* ============ ESTADO ============ */
 let CFG=clone(DEF),CAT={items:[]};
-const store={cuestionarios:{},alertas:{},perfiles:{}};
-let db=null,usr=null,DL=null,uid=null,canAdmin=false,meName='',mode='init',formOpen=false,formId=null,formVersionDe=null,perfAsked=false;
-const FL={hosp:'',mun:'',reg:'',niv:'',serv:'',per:'hoy',desde:'',hasta:''};
-let indDim='hospital',indGran='diario',alFil={lv:'',st:'abiertas',hosp:''};
+const store={cuestionarios:{},alertas:{},perfiles:{},solicitudes:{}};
+let ROL='supervisor',ROL_CLUES=null,db=null,usr=null,DL=null,uid=null,canAdmin=false,meName='',mode='init',formOpen=false,formId=null,formVersionDe=null,perfAsked=false;
+let alFilInit=0;const FL={hosp:'',mun:'',reg:'',niv:'',serv:'',per:'hoy',desde:'',hasta:''};
+let indDim='hospital',indGran='diario',alFil={lv:'',st:'abiertas',hosp:'',tipo:'',crit:'',tab:'alertas',sst:''};
 
 /* ============ UTILIDADES ============ */
 function clone(o){return JSON.parse(JSON.stringify(o))}
@@ -214,7 +225,10 @@ const H=c=>CFG.hospitales.find(h=>h.clues===c);
 const Qs=()=>Object.values(store.cuestionarios);
 const As=()=>Object.values(store.alertas);
 const myPerf=()=>store.perfiles[uid||'local']||null;
-const isVal=()=>canAdmin||['Monitor estatal','Administrador del sistema'].includes(myPerf()?.rol);
+const RO=()=>ROL==='monitor',ENF=()=>ROL==='enfermeria';
+const visH=()=>ENF()?CFG.hospitales.filter(h=>h.clues===ROL_CLUES):CFG.hospitales;
+const isVal=()=>!RO()&&!ENF()&&(canAdmin||['Monitor estatal','Administrador del sistema'].includes(myPerf()?.rol));
+const rolLabel=()=>({admin:'Conectado · Administración',supervisor:'Conectado · Supervisión',monitor:'Conectado · Monitor estatal (solo consulta)',enfermeria:'Conectado · Jefatura de enfermería'})[ROL]||'Conectado';
 const canCfg=()=>canAdmin||mode==='local';
 const perfName=id=>store.perfiles[id]?.nombre||'—';
 const CURP=/[A-Z]{4}\d{6}[HM][A-Z]{5}[A-Z0-9]\d/i;
@@ -225,6 +239,7 @@ function saveLocal(){if(mode!=='local')return;try{localStorage.setItem('sestah_v
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem('sestah_v1')||'null');if(j){CFG=Object.assign(clone(DEF),j.CFG);CAT=j.CAT||CAT;Object.assign(store,j.store)}}catch(e){}}
 async function put(col,id,data){
  if(mode==='offline'||mode==='init'){toast('Sin conexión con el servidor: no se guardó. Pulse Reintentar.');connErrModal('No hay conexión activa con el servidor de datos.');throw new Error('offline')}
+ if(RO()&&col!=='perfiles'){toast('Perfil de Monitor estatal: solo consulta y descarga de informes.');throw new Error('ro')}
  if(col==='config'){if(id==='main')CFG=data;else CAT=data}else store[col][id]=data;
  render(true);
  if(db){try{await db.collection(col).doc(id).set(data)}catch(e){toast(e.code==='quota_exceeded'?'Capacidad de almacenamiento agotada: depure registros antiguos.':'No se pudo guardar ('+(e.code||'error')+'). Verifique sus permisos.');throw e}}
@@ -250,9 +265,9 @@ async function diagnose(err){
 function connErrModal(msg){setConn('Sin conexión');banner('Sin conexión con el servidor: no se guardará ninguna captura hasta restablecerla.');
  openModal(`<h2>No se pudo conectar con el servidor</h2><div class="err">${esc(msg)}</div><p class="hint">Por seguridad, la aplicación no permite capturar sin conexión: los datos quedarían solo en este navegador.</p><div class="row" style="margin-top:14px"><button class="btn pri" id="cx_r">Reintentar</button><button class="btn" id="cx_k">Cambiar clave de acceso</button></div>`,()=>{
   $('#cx_r').onclick=()=>{closeModal();netStart()};$('#cx_k').onclick=()=>{lsSet('sestah_clave','');netKey='';closeModal();keyModal()}})}
-function netApply(j){canAdmin=!!j.admin;const c=j.config||{};if(c.main)CFG=Object.assign(clone(DEF),c.main);if(c.catalogo)CAT=c.catalogo;['cuestionarios','alertas','perfiles'].forEach(k=>store[k]=j[k]||{})}
+function netApply(j){canAdmin=!!j.admin;ROL=j.rol||(j.admin?'admin':'supervisor');ROL_CLUES=j.clues||null;if(ENF())FL.hosp=ROL_CLUES;const c=j.config||{};if(c.main)CFG=Object.assign(clone(DEF),c.main);if(c.catalogo)CAT=c.catalogo;['cuestionarios','alertas','perfiles','solicitudes'].forEach(k=>store[k]=j[k]||{})}
 function keyModal(msg){
- openModal(`<h2>Acceso al sistema</h2><p class="hint">Capture la clave de acceso proporcionada por el Departamento de Supervisión y Desarrollo en Salud.</p>${msg?`<div class="err">${esc(msg)}</div>`:''}
+ openModal(`<div style="text-align:center;margin-bottom:6px"><img src="emblema-192.png" alt="Emblema SESTAH" width="112" height="112"></div><h2 style="text-align:center">Acceso al sistema</h2><p class="hint" style="text-align:center;margin-top:-4px">Sistema Estatal de Supervisión Territorial del Abasto · IMSS-BIENESTAR Yucatán</p><p class="hint">Capture la clave de acceso proporcionada por el Departamento de Supervisión y Desarrollo en Salud.</p>${msg?`<div class="err">${esc(msg)}</div>`:''}
  <label style="margin-top:12px">Clave de acceso<input type="password" id="k_in" autocomplete="current-password"></label><div class="row" style="margin-top:14px"><button class="btn pri" id="k_ok">Ingresar</button></div>`,()=>{
   const go=()=>{const v=$('#k_in').value.trim();if(!v)return;netKey=v;closeModal();netStart()};$('#k_ok').onclick=go;$('#k_in').onkeydown=e=>{if(e.key==='Enter')go()};$('#k_in').focus()});
 }
@@ -261,13 +276,14 @@ async function netStart(){
  setConn('Conectando…');
  let j;try{j=await netFetch()}catch(e){mode='offline';render();connErrModal(await diagnose(e));return}
  if(j===401){lsSet('sestah_clave','');netKey='';keyModal('Clave de acceso inválida.');return}
- lsSet('sestah_clave',netKey);mode='net';netApply(j);setConn(canAdmin?'Conectado · Administración':'Conectado');banner('');render();askPerf();
+ lsSet('sestah_clave',netKey);mode='net';netApply(j);setConn(rolLabel());banner('');render();askPerf();
  clearInterval(netTimer);netTimer=setInterval(async()=>{if(document.hidden)return;try{const x=await netFetch(false);if(x!==401){netApply(x);render(true)}}catch(e){setConn('Sin conexión')}},45000);
 }
 function setConn(t){$('#conn').textContent=t}
 function banner(t){const b=$('#banner');b.textContent=t||'';b.style.display=t?'block':'none'}
 
 async function init(){
+ loadCPM();
  navRender();applyTheme(localStorage.getItem('sestah_theme')||'');
  if(typeof claude==='undefined'||!claude.use){DL=fileDL();uid=lsGet('sestah_uid')||('u'+rid());lsSet('sestah_uid',uid);netKey=lsGet('sestah_clave');render();netStart();return}
  render();
@@ -334,13 +350,13 @@ const ph=(t,s,back)=>`<div class="ph">${back?`<button class="crumb" onclick="his
 /* ============ FILTROS / PERIODOS ============ */
 function range(){const t=today();if(FL.per==='hoy')return[t,t];if(FL.per==='7d')return[addDays(t,-6),t];if(FL.per==='semana'){const d=new Date(t+'T12:00:00');const w=(d.getDay()+6)%7;return[addDays(t,-w),t]}
  if(FL.per==='mes')return[t.slice(0,8)+'01',t];if(FL.per==='30d')return[addDays(t,-29),t];return[FL.desde||'2000-01-01',FL.hasta||t]}
-function hospsF(){return CFG.hospitales.filter(h=>(!FL.hosp||h.clues===FL.hosp)&&(!FL.mun||h.municipio===FL.mun)&&(!FL.reg||h.region===FL.reg)&&(!FL.niv||h.nivel===FL.niv))}
+function hospsF(){return visH().filter(h=>(!FL.hosp||h.clues===FL.hosp)&&(!FL.mun||h.municipio===FL.mun)&&(!FL.reg||h.region===FL.reg)&&(!FL.niv||h.nivel===FL.niv))}
 function recsF(all){const[a,b]=range();const hs=new Set(hospsF().map(h=>h.clues));return Qs().filter(r=>hs.has(r.clues)&&(!FL.serv||r.servicio===FL.serv)&&r.fecha>=a&&r.fecha<=b&&(all||COMPLETOS.includes(r.estado)))}
 function filtersHTML(){
  const muns=[...new Set(CFG.hospitales.map(h=>h.municipio))],nivs=[...new Set(CFG.hospitales.map(h=>h.nivel))],servs=[...new Set(CFG.hospitales.flatMap(h=>h.cartera))];
  const o=(arr,v,lab)=>`<option value="">${lab}</option>`+arr.map(x=>`<option value="${esc(x.v??x)}" ${String(x.v??x)===v?'selected':''}>${esc(x.t??x)}</option>`).join('');
  return `<div class="card"><div class="filters">
- <label>Hospital<select data-f="hosp">${o(CFG.hospitales.map(h=>({v:h.clues,t:h.nombre})),FL.hosp,'Todos')}</select></label>
+ <label>Hospital<select data-f="hosp">${o(visH().map(h=>({v:h.clues,t:h.nombre})),FL.hosp,'Todos')}</select></label>
  <label>Municipio<select data-f="mun">${o(muns,FL.mun,'Todos')}</select></label>
  <label>Región<select data-f="reg">${o(REG,FL.reg,'Todas')}</select></label>
  <label>Nivel de atención<select data-f="niv">${o(nivs,FL.niv,'Todos')}</select></label>
@@ -356,7 +372,7 @@ function indic(r){
  const ds=r.dispositivos||[];
  return{cMed:pct(m.B,m.A),eMed:pct(m.D,m.A),cMc:pct(c.B,c.A),eMc:pct(c.D,c.A),cGlob:pct(t('B'),t('A')),eGlob:pct(t('D'),t('A')),
   emerg:pct(sum(ds,d=>d.B),sum(ds,d=>d.A)),crit:(r.claves||[]).filter(k=>k.prio==='Crítica').length,sinSust:(r.claves||[]).filter(k=>k.sust==='No').length,
-  dif:(r.eventos||[]).filter(e=>e.tipo==='Diferimiento').length,canc:(r.eventos||[]).filter(e=>e.tipo==='Cancelación').length}}
+  dif:(r.eventos||[]).filter(e=>e.tipo==='Diferimiento').length+Object.values(r.q5?.items||{}).reduce((a,x)=>a+(x.dif||0),0),canc:(r.eventos||[]).filter(e=>e.tipo==='Cancelación').length+Object.values(r.q5?.items||{}).reduce((a,x)=>a+(x.canc||0),0)}}
 function clasif(r){
  if(!r||!COMPLETOS.includes(r.estado))return'Información pendiente';
  if(r.q1&&r.q1!=='no')return'Desabasto';
@@ -368,14 +384,19 @@ function critScore(k){return(k.sust==='No'?100:0)+({Crítica:30,Alta:20,Media:10
 function lvOf(s){return s>=8?'Crítica':s>=6?'Alta':s>=4?'Moderada':'Baja'}
 function genAlerts(r){
  const out=[],base={recId:r.id,folio:r.folio,clues:r.clues,hospital:r.hospital,region:r.region,nivel_atencion:r.nivel,servicio:r.servicio,fecha:r.fecha};
- const add=(tipo,detalle,cr)=>{const s=cr.impacto+cr.sust+cr.tiempo+cr.respuesta;out.push(Object.assign({},base,{tipo,detalle,criterios:cr,score:s,nivel:lvOf(s)}))};
- (r.claves||[]).forEach(k=>{if(k.prio==='Crítica'||k.exist===0||k.sust==='No'){
-  const cr={impacto:{Alto:3,Medio:2,Bajo:1}[k.imp]||1,sust:k.sust==='No'?3:0,tiempo:(k.dias||0)>=7?3:(k.dias||0)>=3?2:(k.dias||0)>=1?1:0,respuesta:k.exist===0?1:0};
-  add(k.sust==='No'?'Insumo sin sustitución':'Clave crítica sin disponibilidad',`${k.clave||'s/clave'} · ${k.desc||''} (${k.grupo||''}); existencia ${k.exist??'n/r'}, ${k.dias??0} días sin disponibilidad, prioridad ${k.prio||'n/r'}`,cr)}});
+ const add=(tipo,detalle,cr,ins)=>{const s=cr.impacto+cr.sust+cr.tiempo+cr.respuesta;let nv=lvOf(s);if(ins?.criticidad==='Extrema'&&(nv==='Moderada'||nv==='Baja'))nv='Alta';out.push(Object.assign({},base,{tipo,detalle,criterios:cr,score:s,nivel:nv,insumo:ins||null}))};
+ const insOf=k=>({clave:k.clave||'',nombre:k.nombre||k.desc||'',desc:k.desc||'',categoria:k.categoria||'',criticidad:k.fueraCPM?'Fuera de CPM':(k.criticidad||''),onco:!!k.onco,grupo:k.fueraCPM?'Fuera de CPM':(k.grupo||''),nec:k.nec??null,dias:k.dias??null,sust:k.sust||'',fueraCPM:!!k.fueraCPM,solicitudId:k.solicitudId||''});
+ const tDias=d=>(d||0)>=7?3:(d||0)>=3?2:(d||0)>=1?1:0;
+ (r.claves||[]).forEach(k=>{if(k.fueraCPM){add('Insumo fuera de CPM',`${k.nombre} (${k.grupo}); urgencia ${k.solicitud?.urg||'n/r'}; ${k.dias??0} días en desabasto; cantidad requerida ${k.nec??'n/r'}; solicitud ${k.solicitudId||''}`,{impacto:k.solicitud?.urg==='Sí'?3:2,sust:k.sust==='No'?3:0,tiempo:tDias(k.dias),respuesta:1},insOf(k));return}
+  if(k.prio==='Crítica'||k.prio==='Alta'||k.exist===0||k.sust==='No'){
+  const cr={impacto:{Alto:3,Medio:2,Bajo:1}[k.imp]||1,sust:k.sust==='No'?3:0,tiempo:(k.dias||0)>=7?3:(k.dias||0)>=3?2:(k.dias||0)>=1?1:0,respuesta:(k.exist===0||(k.nec||0)>0)?1:0};
+  add(k.sust==='No'?'Insumo sin sustitución':'Clave crítica sin disponibilidad',`${k.clave||'s/clave'} · ${k.nombre||k.desc||''} (${k.categoria||k.grupo||''}); criticidad ${k.criticidad||k.prio||'n/r'}, ${k.dias??0} días en desabasto, cantidad requerida ${k.nec??'n/r'}`,cr,insOf(k))}});
  (r.eventos||[]).forEach(e=>{const cr={impacto:(e.personas||0)>=5?3:(e.personas||0)>=1?2:1,sust:0,tiempo:e.tipo==='Cancelación'?3:2,respuesta:(e.inmed==='Sí'?2:0)+(e.medida?0:1)};
   add(e.tipo==='Cancelación'?'Cancelación de procedimientos':'Diferimiento de atención',`${e.atencion||''}: ${e.personas??0} persona(s) afectada(s). Motivo: ${e.motivo||''}. Insumo: ${e.insumo||''}`,cr)});
+ if(r.q5)EVT.forEach(([k,t])=>{const x=r.q5.items?.[k];if(!x)return;[['canc','Cancelación de procedimientos','cancelado(s)'],['dif','Diferimiento de atención','diferido(s)']].forEach(([f,tipo,w])=>{const n=x[f]||0;if(n>0)
+  add(tipo,`${evtLab(r,k,t)}: ${n} evento(s) ${w}. Insumos: ${r.q5.insumos||'n/r'}. Contingencia: ${r.q5.contingencia||'n/r'}`,{impacto:n>=5?3:2,sust:0,tiempo:f==='canc'?3:2,respuesta:(r.q5.inmed==='Sí'?2:0)+(r.q5.contingencia?0:1)},{grupo:'Evento de atención',nombre:evtLab(r,k,t)})})});
  (r.dispositivos||[]).forEach(d=>{const p=pct(d.B,d.A);const u=CFG.umbrales.emergSuf??100;if(p!=null&&p<u){
-  const cr={impacto:d.id==='carro'?3:2,sust:0,tiempo:p<50?3:p<80?2:1,respuesta:d.id==='carro'?2:1};add('Insuficiencia en dispositivo de emergencia',`${d.n}: ${fp(p)} de abasto (${d.B}/${d.A} claves). Faltantes: ${d.falt||'n/r'}`,cr)}});
+  const cr={impacto:d.id==='carro'?3:2,sust:0,tiempo:p<50?3:p<80?2:1,respuesta:d.id==='carro'?2:1};add('Insuficiencia en dispositivo de emergencia',`${d.n}: ${fp(p)} de abasto (${d.B}/${d.A} claves). Faltantes: ${d.falt||'n/r'}`,cr,{grupo:'Dispositivo de emergencia',nombre:d.n})}});
  const prev=Qs().filter(x=>x.id!==r.id&&x.clues===r.clues&&x.servicio===r.servicio&&COMPLETOS.includes(x.estado)&&x.fecha<=r.fecha).sort((a,b)=>b.fecha.localeCompare(a.fecha)||b.creado.localeCompare(a.creado));
  const bad=c=>c==='Desabasto'||c==='Abasto insuficiente';const cur=clasif(r);
  const n=CFG.umbrales.recurrencia||3;
@@ -391,14 +412,14 @@ function vTablero(){
  let tot=0,comp=0;hs.forEach(h=>h.cartera.filter(s=>!FL.serv||s===FL.serv).forEach(s=>{tot++;const l=latestIn(recs,h.clues,s);if(l&&COMPLETOS.includes(l.estado))comp++}));
  const B=sum(done,r=>sum([r.q3?.med,r.q3?.mc],g=>g?.B)),Aa=sum(done,r=>sum([r.q3?.med,r.q3?.mc],g=>g?.A));
  const alc=As().filter(a=>a.estado!=='Cerrada'&&a.nivel==='Crítica'&&hs.some(h=>h.clues===a.clues)).length;
- const crit=sum(done,r=>indic(r).crit)||0,ev=sum(done,r=>(r.eventos||[]).length)||0;
+ const crit=sum(done,r=>indic(r).crit)||0,ev=sum(done,r=>indic(r).dif+indic(r).canc)||0;
  $('#main').innerHTML=ph('Tablero de supervisión','Estado de captura y abasto por establecimiento y servicio · IMSS-BIENESTAR Yucatán')+filtersHTML()+
  `<div class="kpis"><div class="kpi"><span>Servicios con cuestionario completado</span><b>${fp(pct(comp,tot))}</b><small>${comp} de ${tot} servicios en cartera</small></div>
  <div class="kpi"><span>Surtimiento global de claves</span><b>${sem(pct(B,Aa),CFG.umbrales.surtSuf,CFG.umbrales.surtInsuf)}${fp(pct(B,Aa))}</b><small>${B??0} de ${Aa??0} claves solicitadas</small></div>
  <div class="kpi"><span>Alertas críticas activas</span><b style="color:var(--g2)">${alc}</b><small>sin cierre validado</small></div>
- <div class="kpi"><span>Claves críticas faltantes</span><b>${crit}</b><small>reportadas en el periodo</small></div>
+ <div class="kpi"><span>Claves críticas faltantes</span><b>${crit}</b><small>reportadas en el periodo · ${aggr(done).fcpm} fuera de CPM</small></div>
  <div class="kpi"><span>Eventos de diferimiento / cancelación</span><b>${ev}</b><small>sin datos personales</small></div></div>
- <div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Establecimientos</h2><button class="btn pri" onclick="location.hash='cuestionario'">＋ Nuevo cuestionario</button></div>`+
+ <div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Establecimientos</h2>${RO()?'<span class="tag">Solo consulta</span>':`<button class="btn pri" onclick="location.hash='cuestionario'">＋ Nuevo cuestionario</button>`}</div>`+
  (hs.length?hs.map(h=>hospCard(h,recs)).join(''):'<div class="empty">Ningún establecimiento coincide con los filtros.</div>');
  bindFilters();
  $$('.svc').forEach(b=>b.onclick=()=>openService(b.dataset.c,b.dataset.s,b.dataset.r));
@@ -414,6 +435,7 @@ function hospCard(h,recs){
  <div class="svcs">${chips||'<div class="empty">Sin servicios en cartera</div>'}</div></div>`}
 function openService(c,s,id){
  const r=id&&store.cuestionarios[id];
+ if(RO()){if(r)detailModal(r);else toast('Sin captura de este servicio en el periodo.');return}
  if(r&&r.estado!=='En captura')return detailModal(r);
  location.hash='cuestionario';formOpen=false;setTimeout(()=>{newForm(r||{clues:c,servicio:s})},0);
 }
@@ -421,6 +443,7 @@ function openService(c,s,id){
 /* ============ CUESTIONARIO ============ */
 function vCuest(){
  if(formOpen)return;
+ if(RO()){$('#main').innerHTML=ph('Cuestionario de Abasto','Disponibilidad, abasto y necesidades prioritarias por servicio')+'<div class="warn">Su perfil de <b>Monitor estatal</b> es de solo consulta: puede revisar capturas en Tablero e Historial y descargar informes en Reportes, pero no capturar ni editar.</div>';return}
  const p=myPerf();
  const drafts=Qs().filter(r=>r.estado==='En captura'&&r.autor===(uid||'local')).sort((a,b)=>b.creado.localeCompare(a.creado));
  $('#main').innerHTML=ph('Cuestionario de Abasto','Disponibilidad, abasto y necesidades prioritarias por servicio')+
@@ -432,7 +455,7 @@ function vCuest(){
 }
 function newForm(pre,versionDe){
  formOpen=true;formId=pre&&pre.id&&pre.estado==='En captura'?pre.id:null;formVersionDe=versionDe||pre?.versionDe||null;
- const p=myPerf();let hl=CFG.hospitales;
+ const p=myPerf();let hl=visH();
  if(p&&REG.includes(p.region))hl=[...hl.filter(h=>h.region===p.region),...hl.filter(h=>h.region!==p.region)];
  $('#main').innerHTML=`<div class="form">${ph(formVersionDe?'Corrección de Cuestionario de Abasto':'Nuevo Cuestionario de Abasto','Disponibilidad, abasto y necesidades prioritarias por servicio','Cuestionario de Abasto')}
  <section class="card"><h3>Datos generales</h3><div class="g2c">
@@ -450,8 +473,8 @@ function newForm(pre,versionDe){
  <tbody>${[['med','Medicamentos'],['mc','Material de curación']].map(([g,t])=>`<tr><td><b>${t}</b></td>${['A','B'].map(k=>`<td><input type="number" min="0" step="1" id="q3_${g}_${k}" inputmode="numeric"></td>`).join('')}<td class="calc" id="q3_${g}_C">—</td><td><input type="number" min="0" step="1" id="q3_${g}_D"></td><td class="calc" id="q3_${g}_E">—</td><td><input type="number" min="0" step="1" id="q3_${g}_F"></td></tr>`).join('')}</tbody></table></div>
  <p class="hint">Campo vacío = dato no registrado; 0 = cero claves. Se muestra N/A cuando no hubo solicitudes. Se conserva la definición de la ficha técnica institucional del indicador de surtimiento completo cuando exista.</p><div id="q3err"></div></section>
  <section class="card"><h3>4. ¿El desabasto o abasto insuficiente provocó diferimiento o cancelación de la atención en el servicio el día de hoy?</h3>
- <div class="opts">${['No','Sí'].map(v=>`<label class="opt"><input type="radio" name="q4" value="${v}">${v}</label>`).join('')}</div><p class="hint">5. Se llena si la respuesta es sí.</p></section>
- <section class="card" id="sec5"><h3>5. Registro de eventos de diferimiento o cancelación</h3><div class="warn">No capture nombres, CURP, número de expediente ni ningún dato personal de pacientes.</div><div id="q5rows"></div><button class="btn sm" id="addEv">＋ Agregar evento</button></section>
+ <div class="opts">${['No','Sí'].map(v=>`<label class="opt"><input type="radio" name="q4" value="${v}">${v}</label>`).join('')}</div><p class="hint">Si responde «Sí» se habilita la pregunta 5; si responde «No», la pregunta 5 queda bloqueada.</p></section>
+ <section class="card" id="sec5"><h3>5. Si la respuesta es sí, indique el número de eventos afectados de acuerdo con el siguiente listado:</h3>${q5HTML()}</section>
  <section class="card"><h3>6. ¿Qué porcentaje de abasto se tiene en los insumos de respuesta a emergencias?</h3><div id="q6body"></div></section>
  <section class="card" id="secMod"></section>
  ${[7,8].map(n=>`<section class="card"><h3>${n}. ¿Con qué frecuencia le surten ${n===7?'los medicamentos':'el material de curación'}?</h3><div class="opts col">${FREQ.map(f=>`<label class="opt"><input type="radio" name="q${n}" value="${esc(f)}">${esc(f)}</label>`).join('')}</div><label style="margin-top:8px" id="q${n}ol">Describa la frecuencia<input id="q${n}o"></label></section>`).join('')}
@@ -464,7 +487,6 @@ function newForm(pre,versionDe){
  $('#g_fecha').value=today();$('#g_hora').value=nowHM();$('#f_sup').value=p?.nombre||meName||'';$('#f_supC').value=p?.cargo||'';
  const f=$('.form');
  f.addEventListener('change',onFormChange);f.addEventListener('input',onFormInput);
- $('#addEv').onclick=()=>{addEvt({});};
  $('#bCancel').onclick=()=>{formOpen=false;location.hash='tablero'};
  $('#bDraft').onclick=()=>submit(false);$('#bSend').onclick=()=>submit(true);
  fillForm(pre||{});window.scrollTo(0,0);
@@ -478,78 +500,90 @@ function setHosp(c,serv){
 function refreshServ(){renderQ6();renderMods()}
 function q1v(){return $('input[name=q1]:checked')?.value||''}
 function grupos(){const v=q1v();return v==='med'?['Medicamento']:v==='mc'?['Material de curación']:['Medicamento','Material de curación']}
+const normTxt=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+let CPM=[];
+async function loadCPM(){try{const r=await fetch('catalogo-cpm-2027-2028.json');if(!r.ok)return;const j=await r.json();
+ CPM=(j.items||[]).map(i=>({clave:i.c,nombre:i.n,desc:i.d,pres:i.p,grupo:i.g,cat:i.cat,crit:i.k,onco:!!i.o,nivel:i.nv,fuente:'CPM'}));CPMMAP=new Map(CPM.map(i=>[i.clave,i]));catAll.n=-1;
+ if(formOpen&&$('#q2body .f-cat'))refreshPickers();if(route()==='catalogo')render()}catch(e){}}
+function catAll(){const up=CAT.items||[];if(catAll.src!==up||catAll.n!==CPM.length){catAll.src=up;catAll.n=CPM.length;const m=new Map(CPM.map(i=>[i.clave,i]));
+ up.forEach(i=>{if(i&&i.clave&&!m.has(i.clave))m.set(i.clave,{clave:i.clave,nombre:i.desc,desc:i.desc,pres:i.pres||'',grupo:i.grupo,cat:i.categoria||'Catálogo cargado',crit:i.critico==='Sí'?'Alta':'Media',onco:false,fuente:'Carga'})});
+ catAll.v=[...m.values()];catAll.ix=catAll.v.map(i=>normTxt(i.clave+' '+i.nombre+' '+i.desc))}return catAll.v}
+const CRIT_ORD={Extrema:0,Alta:1,Media:2};
+function catsOf(g){const s=new Set(catAll().filter(i=>i.grupo===g).map(i=>i.cat));const n=c=>+((c.match(/^Grupo (\d+)/)||[])[1]||999);return[...s].sort((a,b)=>n(a)-n(b)||a.localeCompare(b,'es'))}
+function searchIn(g,cat,q){const all=catAll(),ix=catAll.ix,q0=normTxt(q).trim(),tk=q0.split(/\s+/).filter(Boolean),out=[];
+ for(let i=0;i<all.length;i++){const it=all[i];if(it.fuente!=='CPM'||it.grupo!==g||(cat&&it.cat!==cat))continue;if(tk.length&&!tk.every(t=>ix[i].includes(t)))continue;out.push(it)}
+ return out.sort((a,b)=>(q0?(normTxt(b.nombre).startsWith(q0)-normTxt(a.nombre).startsWith(q0)):0)||(CRIT_ORD[a.crit]??3)-(CRIT_ORD[b.crit]??3)||String(a.nombre).localeCompare(b.nombre,'es'))}
+const prioDe=k=>k.crit==='Extrema'?'Crítica':(k.crit==='Alta'||k.onco)?'Alta':'Media';
+const impDe=k=>k.crit==='Extrema'?'Alto':(k.crit==='Alta'||k.onco)?'Medio':'Bajo';
+const GQ2=[['Medicamento','med','Medicamento'],['Material de curación','mc','Material']];
 function renderQ2Vis(){
- const v=q1v(),on=v&&v!=='no';const b=$('#q2body');
- if(!on){b.innerHTML=`<p class="hint">${v==='no'?'No aplica: sin desabasto reportado. Continúe con la pregunta 3.':'Se llena después de responder la pregunta 1.'}</p>`;return}
- if(!$('#q2rows')){b.innerHTML=`<datalist id="dl_cat">${(CAT.items||[]).map(i=>`<option value="${esc(i.clave)}">${esc(i.desc)}</option>`).join('')}</datalist><div id="q2rows"></div><div class="row"><button class="btn sm" id="addCl">＋ Agregar clave</button><span class="hint" id="clCount"></span></div><div id="rank"></div>`;
-  $('#addCl').onclick=()=>addClave({});addClave({})}
- $$('.f-grupo').forEach(s=>{const v=s.value;s.innerHTML=grupos().map(g=>`<option ${g===v?'selected':''}>${g}</option>`).join('')});
+ const v=q1v(),on=!!v&&v!=='no',b=$('#q2body');$('#sec2').classList.toggle('locked',!on);
+ if(!$('#q2wrap')){b.innerHTML=`<div id="q2lock"></div><div id="q2wrap">
+  <div class="g2c">${GQ2.map(([g,k,lab])=>`<label data-gq="${k}">Categoría · ${lab}<select class="f-cat" data-g="${esc(g)}"><option value="">Todas las categorías</option></select></label>`).join('')}</div>
+  <table class="q2t stack" style="margin-top:12px"><thead><tr><th>Grupo / prioridad</th><th>Nombre del insumo</th><th class="n">Cantidad requerida</th><th class="n">Días en desabasto</th><th>¿Tiene sustituto?</th></tr></thead><tbody>
+  ${GQ2.map(([g,k,lab])=>[1,2,3,4,5].map(n=>`<tr class="q2r" data-gq="${k}" data-g="${esc(g)}"><td><b>${lab} ${n}</b><div class="q2crit"></div></td>
+   <td class="pk"><input class="f-q" autocomplete="off" placeholder="Elija del listado o escriba nombre o clave"><div class="sug"></div><div class="q2sel"></div><div class="fcpm" style="display:none"></div></td>
+   <td><input class="f-cant" type="number" min="0" step="1" inputmode="numeric"></td><td><input class="f-dias" type="number" min="0" step="1" inputmode="numeric"></td>
+   <td><select class="f-sust"><option value="">—</option><option>No</option><option>Sí</option></select></td></tr>`).join('')).join('')}
+  </tbody></table><div id="rank"></div></div>`;
+  refreshPickers();$$('#q2body .q2r').forEach(bindRow)}
+ $('#q2lock').innerHTML=on?'':`<div class="warn" style="margin:0">${v==='no'?'<b>Pregunta bloqueada:</b> la pregunta 1 indica que no hay desabasto. Continúe con la pregunta 3.':'Se habilita al responder la pregunta 1 con desabasto de medicamentos, de material de curación o de ambos.'}</div>`;
+ $('#q2wrap').style.display=on?'':'none';
+ const vis={med:v==='med'||v==='ambos',mc:v==='mc'||v==='ambos'};
+ $$('#q2body [data-gq]').forEach(e=>e.style.display=vis[e.dataset.gq]?'':'none');
  rank();
 }
-const clFields=['grupo','clave','desc','pres','exist','cons','nec','dias','prio','sust','sustd','imp','just'];
-function addClave(k){
- const rows=$('#q2rows');if(rows.children.length>=5){toast('Máximo cinco claves prioritarias.');return}
- const d=document.createElement('div');d.className='clave';
- d.innerHTML=`<div class="clhead"><b>Clave prioritaria</b><span class="rk"></span><button class="lnk" data-rm>Quitar</button></div><div class="g4c">
- <label class="span4" style="position:relative">Buscar insumo en el catálogo (nombre o clave)<input class="f-buscar" autocomplete="off" placeholder="${(CAT.items||[]).length?'Escriba al menos 3 letras, por ejemplo: paracetamol':'Cargue el archivo de claves en Catálogo de Insumos para habilitar la búsqueda'}"><div class="sug"></div></label>
- <label>Grupo de insumo<select class="f-grupo">${grupos().map(g=>`<option>${g}</option>`).join('')}</select></label>
- <label>Clave institucional<input class="f-clave mono" list="dl_cat" placeholder="000.000.0000.00"></label>
- <label class="span2">Descripción<input class="f-desc"></label>
- <label>Presentación<input class="f-pres"></label>
- <label>Existencia actual<input class="f-exist" type="number" min="0"></label>
- <label>Consumo promedio diario<input class="f-cons" type="number" min="0"></label>
- <label>Necesidad estimada<input class="f-nec" type="number" min="0" placeholder="Sugerida: consumo × 7"></label>
- <label>Días sin disponibilidad<input class="f-dias" type="number" min="0"></label>
- <label>Prioridad<select class="f-prio"><option value="">—</option><option>Crítica</option><option>Alta</option><option>Media</option></select></label>
- <label>¿Existe sustituto terapéutico o funcional?<select class="f-sust"><option value="">—</option><option>Sí</option><option>No</option></select></label>
- <label>Impacto sobre la atención<select class="f-imp"><option value="">—</option><option value="Alto">Alto: impide la atención</option><option value="Medio">Medio: la retrasa o limita</option><option value="Bajo">Bajo: sin efecto inmediato</option></select></label>
- <label class="span2">Descripción del sustituto<input class="f-sustd"></label>
- <label class="span2">Justificación de la prioridad<input class="f-just"></label></div>`;
- rows.appendChild(d);
- clFields.forEach(f=>{const e=d.querySelector('.f-'+f);if(k[f]!=null&&e)e.value=k[f]});
- d.querySelector('[data-rm]').onclick=()=>{d.remove();rank()};
- const bi=d.querySelector('.f-buscar'),sg=d.querySelector('.sug');let res=[];
- bi.addEventListener('input',e=>{e.stopPropagation();res=searchCat(bi.value);
-  sg.innerHTML=res.length?res.map((it,k)=>`<button type="button" data-k="${k}"><b class="mono">${esc(it.clave)}</b> · ${esc(it.desc)}<br><small>${esc(it.pres||'')}${it.grupo?' · '+esc(it.grupo):''}${it.critico==='Sí'?' · crítico':''}</small></button>`).join(''):(bi.value.trim().length>=3?'<div class="hint" style="padding:8px 12px;margin:0">Sin coincidencias en el catálogo.</div>':'');
-  sg.style.display=sg.innerHTML?'block':'none'});
- bi.addEventListener('keydown',e=>{if(e.key==='Enter'&&res[0]){e.preventDefault();pick(res[0])}if(e.key==='Escape')sg.style.display='none'});
- bi.addEventListener('blur',()=>setTimeout(()=>sg.style.display='none',250));
+function refreshPickers(){$$('#q2body .f-cat').forEach(s=>{const cur=s.value,cs=catsOf(s.dataset.g);s.innerHTML='<option value="">Todas las categorías</option>'+cs.map(c=>`<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('')})}
+function rowSet(tr,it){tr._it=it||null;const sel=tr.querySelector('.q2sel'),cr=tr.querySelector('.q2crit'),fc=tr.querySelector('.fcpm');
+ if(it){tr._sol=null;tr.querySelector('.f-q').value=it.nombre;sel.innerHTML=`Clave CNIS <span class="mono"><b>${esc(it.clave)}</b></span>${it.pres?' · '+esc(it.pres):''}<br><span style="color:var(--mut)">${esc(it.cat||'')}</span>`;cr.innerHTML=`<span class="chip ck-${esc(it.crit||'Media')}">${esc(it.crit||'s/criticidad')}${it.onco?' · onco':''}</span>`;fc.style.display='none';fc.innerHTML=''}
+ else{sel.innerHTML='';const t=tr.querySelector('.f-q').value.trim();
+  if(t.length>=3){const ok=solOk(tr._sol,tr.dataset.g),co=searchIn(tr.dataset.g,'',t).length;cr.innerHTML='<span class="chip ck-FCPM">Fuera de CPM</span>';fc.style.display='';
+   fc.innerHTML=`<div class="fcpm-box">${co?`<b style="color:var(--g2)">Atención: hay ${co} clave(s) del CPM que coinciden con «${esc(t)}». Elíjala de la lista para registrarla dentro del CPM.</b><br>`:''}<b>Insumo fuera del CPM.</b> Solo se registra con la solicitud de insumo fuera del CPM justificada.<br><button type="button" class="btn sm ${ok?'':'pri'}" data-sol>${ok?'Revisar solicitud':'Llenar solicitud fuera de CPM'}</button> <span class="chip ${ok?'st-Validado':'st-Requiere_seguimiento'}">${ok?'Solicitud completa':'Solicitud pendiente'}</span></div>`;fc.querySelector('[data-sol]').onclick=()=>solModal(tr)}
+  else{cr.innerHTML='';fc.style.display='none';fc.innerHTML=''}}}
+function bindRow(tr){
+ const q=tr.querySelector('.f-q'),sg=tr.querySelector('.sug'),g=tr.dataset.g;let res=[];
+ const show=()=>{const cat=$(`#q2body .f-cat[data-g="${g}"]`).value,all=searchIn(g,cat,q.value);res=all.slice(0,60);
+  sg.innerHTML=`<div class="sughd">${all.length} clave${all.length===1?'':'s'}${cat?' · '+esc(cat):''}${all.length>60?' · se muestran 60, escriba más para afinar':''}</div>`+
+   (res.length?res.map((it,k)=>`<button type="button" data-k="${k}"><b>${esc(it.nombre)}</b> <span class="chip ck-${esc(it.crit)}">${esc(it.crit)}</span><span class="sd">${esc(it.desc)}</span><small class="mono">${esc(it.clave)}${it.pres?' · '+esc(it.pres):''}</small></button>`).join(''):'<div class="hint" style="padding:8px 12px;margin:0">Sin coincidencias en el CPM. Si el insumo no forma parte del CPM, deje escrito su nombre y llene la solicitud de insumo fuera del CPM.</div>');
+  sg.style.display='block'};
+ q.addEventListener('focus',show);
+ q.addEventListener('input',e=>{e.stopPropagation();rowSet(tr,tr._it&&q.value===tr._it.nombre?tr._it:null);
+  const ex=CPMMAP.get(q.value.trim());if(ex&&ex.grupo!==g){toast('Esa clave corresponde a '+ex.grupo+'.');return}if(ex){pick(ex);return}show();rank()});
+ q.addEventListener('keydown',e=>{if(e.key==='Enter'&&res[0]){e.preventDefault();pick(res[0])}if(e.key==='Escape')sg.style.display='none'});
+ q.addEventListener('blur',()=>setTimeout(()=>sg.style.display='none',200));
  sg.addEventListener('mousedown',e=>{const b=e.target.closest('button');if(b){e.preventDefault();pick(res[+b.dataset.k])}});
- function pick(it){if(!it)return;d.querySelector('.f-clave').value=it.clave;d.querySelector('.f-desc').value=it.desc;d.querySelector('.f-pres').value=it.pres||'';
-  if(grupos().includes(it.grupo))d.querySelector('.f-grupo').value=it.grupo;bi.value='';sg.style.display='none';rank();d.querySelector('.f-exist').focus()}
- rank();
+ function pick(it){if(!it)return;if($$('#q2body .q2r').some(o=>o!==tr&&o._it&&o._it.clave===it.clave)){toast('Esa clave ya está registrada en otro renglón.');return}
+  rowSet(tr,it);sg.style.display='none';rank();tr.querySelector('.f-cant').focus()}
 }
-const normTxt=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-function catIndex(){const it=CAT.items||[];if(catIndex.src!==it){catIndex.src=it;catIndex.v=it.map(i=>normTxt(i.clave+' '+i.desc+' '+(i.pres||'')))}return catIndex.v}
-function searchCat(q){q=normTxt(q).trim();if(q.length<3)return[];const tk=q.split(/\s+/),idx=catIndex(),it=CAT.items||[],out=[];
- for(let i=0;i<idx.length&&out.length<60;i++){if(tk.every(t=>idx[i].includes(t)))out.push(it[i])}
- return out.sort((a,b)=>(normTxt(b.desc).startsWith(q)-normTxt(a.desc).startsWith(q))||String(a.desc).length-String(b.desc).length).slice(0,12)}
-function readClaves(){return $$('#q2rows .clave').map(d=>{const o={};clFields.forEach(f=>{const v=d.querySelector('.f-'+f).value;o[f]=['exist','cons','nec','dias'].includes(f)?num(v):v.trim()});return o})}
-function rank(){
- const rows=$$('#q2rows .clave');if(!rows.length){$('#rank')&&($('#rank').innerHTML='');return}
- const ks=readClaves().map((k,i)=>({k,i,s:critScore(k)})).sort((a,b)=>b.s-a.s);
- ks.forEach((x,pos)=>{rows[x.i].querySelector('.rk').textContent='Criticidad #'+(pos+1);const sd=rows[x.i].querySelector('.f-sustd').closest('label');sd.style.display=x.k.sust==='Sí'?'':'none'});
- $('#clCount').textContent=rows.length+' de 5 claves';
- $('#rank').innerHTML=`<p class="hint"><b>Orden automático por criticidad</b> (sin sustituto pesa más, luego prioridad, impacto y días sin disponibilidad): ${ks.map((x,p)=>`${p+1}. ${esc(x.k.clave||x.k.desc||'clave sin capturar')}${x.k.sust==='No'?' (sin sustituto)':''}`).join(' · ')}</p>`;
-}
-function addEvt(e){
- const d=document.createElement('div');d.className='evt';
- d.innerHTML=`<div class="clhead"><b>Evento</b><button class="lnk" data-rm>Quitar</button></div><div class="g4c">
- <label>Tipo de evento<select class="e-tipo"><option value="">—</option><option>Diferimiento</option><option>Cancelación</option></select></label>
- <label>Tipo de atención diferida o cancelada<select class="e-atencion"><option value="">—</option>${['Consulta','Cirugía o procedimiento','Estudio diagnóstico','Atención obstétrica','Hospitalización','Tratamiento farmacológico','Otro'].map(x=>`<option>${x}</option>`).join('')}</select></label>
- <label>Número de personas afectadas<input class="e-personas" type="number" min="0"></label>
- <label>Fecha y hora<input class="e-fh" type="datetime-local"></label>
- <label class="span2">Motivo<input class="e-motivo"></label>
- <label class="span2">Insumo relacionado<input class="e-insumo"></label>
- <label class="span2">Consecuencia operativa<input class="e-consec"></label>
- <label class="span2">Medida de contingencia implementada<input class="e-medida"></label>
- <label>¿Necesidad de intervención inmediata?<select class="e-inmed"><option value="">—</option><option>Sí</option><option>No</option></select></label></div>`;
- $('#q5rows').appendChild(d);
- ['tipo','atencion','personas','fh','motivo','insumo','consec','medida','inmed'].forEach(f=>{if(e[f]!=null)d.querySelector('.e-'+f).value=e[f]});
- if(!e.fh)d.querySelector('.e-fh').value=today()+'T'+nowHM();
- d.querySelector('[data-rm]').onclick=()=>d.remove();
-}
-function readEvts(){return $$('#q5rows .evt').map(d=>{const o={};['tipo','atencion','personas','fh','motivo','insumo','consec','medida','inmed'].forEach(f=>{const v=d.querySelector('.e-'+f).value;o[f]=f==='personas'?num(v):v.trim()});return o})}
+function readClaves(){const v=q1v(),vis={Medicamento:v==='med'||v==='ambos','Material de curación':v==='mc'||v==='ambos'};
+ return $$('#q2body .q2r').filter(tr=>vis[tr.dataset.g]).map(tr=>{const it=tr._it,txt=tr.querySelector('.f-q').value.trim();
+  const o={grupo:tr.dataset.g,nec:num(tr.querySelector('.f-cant').value),dias:num(tr.querySelector('.f-dias').value),sust:tr.querySelector('.f-sust').value};
+  if(it)Object.assign(o,{clave:it.clave,nombre:it.nombre,desc:it.desc,pres:it.pres,categoria:it.cat,criticidad:it.crit,onco:!!it.onco,prio:prioDe(it),imp:impDe(it)});
+  else{const so=tr._sol||null;Object.assign(o,{clave:so?.clave||'',nombre:txt,desc:so?[so.nombre,so.conc,so.pres].filter(Boolean).join(' · '):txt,pres:so?.pres||'',categoria:'Fuera de CPM',criticidad:'Fuera de CPM',onco:false,fueraCPM:true,solicitud:so,prio:so?.urg==='Sí'?'Alta':'Media',imp:so?.urg==='Sí'?'Medio':'Bajo'})}
+  return o}).filter(k=>k.nombre||k.clave||k.nec!=null||k.dias!=null||k.sust)}
+function rank(){const r=$('#rank');if(!r)return;const ks=readClaves().filter(k=>k.nombre||k.clave).sort((a,b)=>critScore(b)-critScore(a));
+ r.innerHTML=ks.length?`<p class="hint"><b>Orden automático por criticidad</b> (sin sustituto pesa más, luego criticidad CPM y días en desabasto): ${ks.map((k,p)=>`${p+1}. ${esc(k.nombre||k.clave)}${k.sust==='No'?' (sin sustituto)':''}`).join(' · ')}</p>`:''}
+function fillClaves(cl){(cl||[]).forEach(k=>{const tr=$$('#q2body .q2r').find(t=>t.dataset.g===(k.grupo||'Medicamento')&&!t._it&&!t.querySelector('.f-q').value);if(!tr)return;
+ const it=k.fueraCPM?null:CPMMAP.get(k.clave);if(it)rowSet(tr,it);else{tr.querySelector('.f-q').value=k.nombre||k.desc||'';tr._sol=k.solicitud||null;rowSet(tr,null)}
+ tr.querySelector('.f-cant').value=k.nec??'';tr.querySelector('.f-dias').value=k.dias??'';tr.querySelector('.f-sust').value=k.sust||''});rank()}
+const EVT=[['cir','Cirugías'],['dial','Sesiones de diálisis'],['hd','Sesiones de hemodiálisis'],['qt','Aplicaciones de quimioterapia'],['proc','Procedimientos diagnósticos y terapéuticos (punción lumbar, intubación endotraqueal, colocación, cambio o curación de catéter venoso central, administración de nutrición parenteral, transfusión de hemoderivados, colocación o curación de catéter peritoneal para diálisis, colocación de sonda Foley o nasogástrica)'],['cons','Consultas'],['otro','Otros eventos']];
+const evtLab=(r,k,t)=>k==='otro'&&r.q5?.otroDesc?r.q5.otroDesc:t.split(' (')[0];
+function q5HTML(){return`<div id="q5lock"></div><div id="q5wrap"><div class="warn">Registre solo el número de eventos. No capture nombres, CURP, número de expediente ni ningún dato personal de pacientes.</div>
+ <table class="q5t stack"><thead><tr><th>Tipo de evento</th><th class="n">Eventos diferidos</th><th class="n">Eventos cancelados</th></tr></thead><tbody>
+ ${EVT.map(([k,t])=>`<tr><td>${esc(t)}${k==='otro'?'<input id="q5_otroD" placeholder="Especifique el tipo de evento" style="margin-top:6px">':''}</td><td><input type="number" min="0" step="1" inputmode="numeric" id="q5_${k}_dif" class="q5n"></td><td><input type="number" min="0" step="1" inputmode="numeric" id="q5_${k}_canc" class="q5n"></td></tr>`).join('')}
+ </tbody><tfoot><tr><td><b>Total</b></td><td class="calc" id="q5_tdif">0</td><td class="calc" id="q5_tcanc">0</td></tr></tfoot></table>
+ <div class="g2c" style="margin-top:12px"><label class="span4">Insumo(s) relacionado(s)<input id="q5_ins"></label>
+ <label class="span4">Consecuencia operativa<input id="q5_cons" placeholder="Ej. reprogramación de cirugías electivas, referencia a otra unidad"></label>
+ <label class="span4">Medida de contingencia implementada<textarea id="q5_med"></textarea></label>
+ <label>¿Requiere intervención inmediata de la Coordinación Estatal?<select id="q5_inm"><option value="">—</option><option>Sí</option><option>No</option></select></label></div></div>`}
+function readQ5(){const o={items:{},otroDesc:$('#q5_otroD').value.trim(),insumos:$('#q5_ins').value.trim(),consecuencia:$('#q5_cons').value.trim(),contingencia:$('#q5_med').value.trim(),inmed:$('#q5_inm').value};
+ EVT.forEach(([k])=>{const d=num($('#q5_'+k+'_dif').value),c=num($('#q5_'+k+'_canc').value);if(d!=null||c!=null)o.items[k]={dif:d,canc:c}});return o}
+function calcQ5(){const q=readQ5();let d=0,c=0;Object.values(q.items).forEach(x=>{d+=x.dif||0;c+=x.canc||0});$('#q5_tdif').textContent=d;$('#q5_tcanc').textContent=c;return{d,c}}
+function q5Vis(){const v=$('input[name=q4]:checked')?.value||'',on=v==='Sí';$('#sec5').classList.toggle('locked',!on);
+ $('#q5lock').innerHTML=on?'':`<div class="warn" style="margin:0">${v==='No'?'<b>Pregunta bloqueada:</b> la pregunta 4 indica que no hubo diferimiento ni cancelación de la atención.':'Se habilita al responder «Sí» en la pregunta 4.'}</div>`;
+ $('#q5wrap').style.display=on?'':'none';
+ if(on&&!$('#q5_ins').value){const ks=readClaves().filter(k=>k.nombre).map(k=>k.nombre);$('#q5_ins').placeholder=ks.length?'Sugeridos de la pregunta 2: '+ks.slice(0,5).join(', '):'Insumo cuya falta causó el evento'}}
+
 function renderQ6(prev){
  const s=$('#g_serv').value,b=$('#q6body');const cur=prev||readDisp();
  if(!s){b.innerHTML='<p class="hint">Seleccione el servicio para determinar los dispositivos aplicables según la matriz servicio-dispositivo.</p>';return}
@@ -586,8 +620,7 @@ function calcQ3(){
   cell('C',x.B);cell('E',x.D)});
  $('#q3err').innerHTML=er.length?`<div class="err">${er.map(esc).join('<br>')}</div>`:'';return er}
 function toggles(){
- $('#sec5').style.display=$('input[name=q4]:checked')?.value==='Sí'?'':'none';
- if($('input[name=q4]:checked')?.value==='Sí'&&!$$('#q5rows .evt').length)addEvt({});
+ q5Vis();
  [7,8].forEach(n=>$('#q'+n+'ol').style.display=$(`input[name=q${n}]:checked`)?.value==='Otro'?'':'none');
 }
 function onFormChange(e){
@@ -595,20 +628,20 @@ function onFormChange(e){
  if(t.id==='g_hosp')setHosp(t.value,'');
  else if(t.id==='g_serv')refreshServ();
  else if(t.name==='q1')renderQ2Vis();
- else if(t.classList.contains('f-clave')){const it=(CAT.items||[]).find(i=>i.clave===t.value.trim());if(it){const d=t.closest('.clave');d.querySelector('.f-desc').value=d.querySelector('.f-desc').value||it.desc||'';d.querySelector('.f-pres').value=d.querySelector('.f-pres').value||it.pres||'';if(grupos().includes(it.grupo))d.querySelector('.f-grupo').value=it.grupo}}
+
  toggles();rank();
 }
-function onFormInput(e){const t=e.target;if(t.id&&t.id.startsWith('q3_'))calcQ3();if(t.closest('#q6body'))calcQ6();if(t.closest('#q2rows'))rank()}
+function onFormInput(e){const t=e.target;if(t.id&&t.id.startsWith('q3_'))calcQ3();if(t.closest('#q6body'))calcQ6();if(t.closest('#q2body'))rank();if(t.classList&&t.classList.contains('q5n'))calcQ5()}
 function fillForm(r){
  if(r.fecha)$('#g_fecha').value=r.fecha;if(r.hora)$('#g_hora').value=r.hora;if(r.periodicidad)$('#g_per').value=r.periodicidad;
  setHosp(r.clues||'',r.servicio||'');
  if(r.dispositivos)renderQ6(r.dispositivos);if(r.modulos)renderMods(r.modulos);
  if(r.q1){const i=$(`input[name=q1][value="${r.q1}"]`);if(i)i.checked=true}
  renderQ2Vis();
- if(r.claves&&r.claves.length&&$('#q2rows')){$('#q2rows').innerHTML='';r.claves.forEach(addClave)}
+ fillClaves(r.claves);
  if(r.q3)['med','mc'].forEach(g=>['A','B','D','F'].forEach(k=>{const v=r.q3[g]?.[k];$('#q3_'+g+'_'+k).value=v??''}));
  if(r.q4){const i=$(`input[name=q4][value="${r.q4}"]`);if(i)i.checked=true}
- (r.eventos||[]).forEach(addEvt);
+ if(r.q5){EVT.forEach(([k])=>{const x=r.q5.items?.[k];if(x){$('#q5_'+k+'_dif').value=x.dif??'';$('#q5_'+k+'_canc').value=x.canc??''}});$('#q5_otroD').value=r.q5.otroDesc||'';$('#q5_ins').value=r.q5.insumos||'';$('#q5_cons').value=r.q5.consecuencia||'';$('#q5_med').value=r.q5.contingencia||'';$('#q5_inm').value=r.q5.inmed||'';calcQ5()}
  [7,8].forEach(n=>{const v=r['q'+n];if(v){const i=$$(`input[name=q${n}]`).find(x=>x.value===v);if(i)i.checked=true}$('#q'+n+'o').value=r['q'+n+'otro']||''});
  const f=r.firmas||{};if(f.resp)$('#f_resp').value=f.resp;if(f.respCargo)$('#f_respC').value=f.respCargo;if(f.sup)$('#f_sup').value=f.sup;if(f.supCargo)$('#f_supC').value=f.supCargo;if(f.obs)$('#f_obs').value=f.obs;
  calcQ3();toggles();rank();
@@ -616,7 +649,7 @@ function fillForm(r){
 function collect(){
  const c=$('#g_hosp').value,h=H(c);
  return{fecha:$('#g_fecha').value,hora:$('#g_hora').value,periodicidad:$('#g_per').value,entidad:'Yucatán',clues:c,hospital:h?.nombre||'',municipio:h?.municipio||'',region:h?.region||'',nivel:h?.nivel||'',servicio:$('#g_serv').value,
-  q1:q1v(),claves:q1v()&&q1v()!=='no'?readClaves().filter(k=>k.clave||k.desc).sort((a,b)=>critScore(b)-critScore(a)):[],q3:readQ3(),q4:$('input[name=q4]:checked')?.value||'',eventos:$('input[name=q4]:checked')?.value==='Sí'?readEvts():[],
+  q1:q1v(),claves:q1v()&&q1v()!=='no'?readClaves().sort((a,b)=>critScore(b)-critScore(a)):[],q3:readQ3(),q4:$('input[name=q4]:checked')?.value||'',eventos:[],q5:$('input[name=q4]:checked')?.value==='Sí'?readQ5():null,
   dispositivos:readDisp(),modulos:readMods(),q7:$('input[name=q7]:checked')?.value||'',q7otro:$('#q7o').value.trim(),q8:$('input[name=q8]:checked')?.value||'',q8otro:$('#q8o').value.trim(),
   firmas:{resp:$('#f_resp').value.trim(),respCargo:$('#f_respC').value.trim(),sup:$('#f_sup').value.trim(),supCargo:$('#f_supC').value.trim(),obs:$('#f_obs').value.trim()}}
 }
@@ -627,18 +660,24 @@ function validate(r,full){
  if(!full)return e;
  if(!r.hora)e.push('Hora de registro.');
  if(!r.q1)e.push('Pregunta 1: seleccione una opción.');
- if(r.q1&&r.q1!=='no'){if(!r.claves.length)e.push('Pregunta 2: registre al menos una clave faltante.');
-  r.claves.forEach((k,i)=>{const n='Pregunta 2, clave '+(k.clave||i+1)+': ';if(!k.clave)e.push(n+'clave institucional.');if(!k.desc)e.push(n+'descripción.');if(!k.prio)e.push(n+'prioridad.');if(!k.just)e.push(n+'justificación de la prioridad.');if(!k.sust)e.push(n+'indique si existe sustituto.');if(k.sust==='Sí'&&!k.sustd)e.push(n+'describa el sustituto.');if(!k.imp)e.push(n+'impacto sobre la atención.');
-   ['exist','cons','nec','dias'].forEach(f=>{if(k[f]!=null&&k[f]<0)e.push(n+'sin valores negativos.')})})}
+ if(r.q1&&r.q1!=='no'){const need=r.q1==='ambos'?['Medicamento','Material de curación']:[r.q1==='med'?'Medicamento':'Material de curación'];
+  need.forEach(g=>{if(!r.claves.some(k=>k.grupo===g&&(k.nombre||k.clave)))e.push('Pregunta 2: registre al menos un '+(g==='Medicamento'?'medicamento':'material de curación')+' faltante.')});
+  r.claves.forEach(k=>{const n='Pregunta 2, '+(k.grupo==='Medicamento'?'medicamento':'material')+(k.nombre?' «'+k.nombre+'»':'')+': ';
+   if(!k.nombre)e.push(n+'elija el insumo del listado del CPM.');else if(k.fueraCPM&&!solOk(k.solicitud,k.grupo))e.push(n+'insumo fuera del CPM: llene completa la solicitud de insumo fuera del CPM (botón en el renglón).');
+   if(k.nec==null)e.push(n+'cantidad requerida.');if(k.dias==null)e.push(n+'días en desabasto.');if(!k.sust)e.push(n+'indique si tiene sustituto.');
+   if(['nec','dias'].some(f=>k[f]!=null&&(k[f]<0||!Number.isInteger(k[f]))))e.push(n+'use números enteros no negativos.')})}
  calcQ3().forEach(x=>e.push('Pregunta 3: '+x));
  ['med','mc'].forEach(g=>{const x=r.q3[g];if(x.A==null)e.push('Pregunta 3: capture claves solicitadas (A) de '+(g==='med'?'medicamentos':'material de curación')+' (0 si no hubo).');else if(x.A>0&&(x.B==null||x.D==null||x.F==null))e.push('Pregunta 3: complete B, D y F de '+(g==='med'?'medicamentos':'material de curación')+'.')});
  if(!r.q4)e.push('Pregunta 4: seleccione una opción.');
- if(r.q4==='Sí'){if(!r.eventos.length)e.push('Pregunta 5: registre al menos un evento.');r.eventos.forEach((v,i)=>{if(!v.tipo||!v.motivo||!v.atencion||v.personas==null||!v.inmed)e.push('Pregunta 5, evento '+(i+1)+': complete tipo, motivo, tipo de atención, personas afectadas e intervención inmediata.')})}
+ if(r.q4==='Sí'){const q=r.q5||{items:{}};let d=0,c=0,bad=false;Object.values(q.items).forEach(x=>{[x.dif,x.canc].forEach(v=>{if(v!=null&&(v<0||!Number.isInteger(v)))bad=true});d+=x.dif||0;c+=x.canc||0});
+  if(bad)e.push('Pregunta 5: use números enteros no negativos.');if(d+c===0)e.push('Pregunta 5: registre el número de eventos diferidos o cancelados.');
+  if(q.items.otro&&((q.items.otro.dif||0)+(q.items.otro.canc||0))>0&&!q.otroDesc)e.push('Pregunta 5: especifique el tipo de «Otros eventos».');
+  if(!q.contingencia)e.push('Pregunta 5: medida de contingencia implementada.');if(!q.inmed)e.push('Pregunta 5: indique si requiere intervención inmediata.')}
  calcQ6().forEach(x=>e.push('Pregunta 6: '+x));
  r.dispositivos.forEach(d=>{if(d.A==null||d.B==null)e.push('Pregunta 6: capture A y B de '+d.n+'.');if(!d.resp)e.push('Pregunta 6: responsable de verificación de '+d.n+'.');if(!d.res)e.push('Pregunta 6: resultado de la revisión de '+d.n+'.')});
  [7,8].forEach(n=>{if(!r['q'+n])e.push('Pregunta '+n+': seleccione la frecuencia.');else if(r['q'+n]==='Otro'&&!r['q'+n+'otro'])e.push('Pregunta '+n+': describa la frecuencia.')});
  if(!r.firmas.resp)e.push('Nombre del responsable del servicio.');if(!r.firmas.sup)e.push('Nombre de la persona supervisora.');
- const txt=JSON.stringify([r.eventos,r.firmas.obs,r.claves.map(k=>k.just)]);if(CURP.test(txt))e.push('Se detectó un posible CURP en el texto capturado. Elimine cualquier dato personal de pacientes.');
+ const txt=JSON.stringify([r.q5,r.firmas.obs,r.claves.map(k=>k.nombre)]);if(CURP.test(txt))e.push('Se detectó un posible CURP en el texto capturado. Elimine cualquier dato personal de pacientes.');
  return e}
 async function hash(o){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(o)));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return''}}
 async function submit(full){
@@ -648,13 +687,16 @@ async function submit(full){
  const now=new Date().toISOString(),id=formId||(r.clues+'_'+slug(r.servicio)+'_'+r.fecha.replace(/-/g,'')+'_'+rid());
  const old=formId?store.cuestionarios[formId]:null;
  Object.assign(r,{id,autor:uid||'local',creado:old?.creado||now,actualizado:now,versionDe:formVersionDe||null,estado:full?'Enviado':'En captura',bitacora:[...(old?.bitacora||[]),{estado:full?'Enviado':'En captura',fecha:now,por:uid||'local',nota:full?'Envío del cuestionario':'Borrador guardado'}]});
- if(full){r.envio=now;r.folio='SESTAH-YUC-'+r.fecha.replace(/-/g,'')+'-'+r.clues+'-'+id.slice(-5).toUpperCase();r.ind=indic(r);r.huella=await hash({...r,bitacora:undefined})}
+ const sols=[];if(full){r.envio=now;r.folio='SESTAH-YUC-'+r.fecha.replace(/-/g,'')+'-'+r.clues+'-'+id.slice(-5).toUpperCase();
+  r.claves.forEach(k=>{if(k.fueraCPM){const sid='SOL-'+rid();k.solicitudId=sid;sols.push({id:sid,folio:'SFC-'+r.fecha.replace(/-/g,'')+'-'+r.clues+'-'+sid.slice(-5).toUpperCase(),recId:id,recFolio:r.folio,clues:r.clues,hospital:r.hospital,region:r.region,nivel:r.nivel,servicio:r.servicio,fecha:r.fecha,grupo:k.grupo,insumo:k.nombre,cant:k.nec,dias:k.dias,sust:k.sust,datos:k.solicitud,estado:'Pendiente de evaluación',evaluacion:null,creado:now,autor:uid||'local'})}});
+  r.ind=indic(r);r.huella=await hash({...r,bitacora:undefined})}
  $('#bSend').disabled=$('#bDraft').disabled=true;
  try{await put('cuestionarios',id,r)}catch(err){$('#bSend').disabled=$('#bDraft').disabled=false;return}
  if(full){if(formVersionDe&&store.cuestionarios[formVersionDe]){const o=clone(store.cuestionarios[formVersionDe]);o.sustituidoPor=id;o.bitacora=[...(o.bitacora||[]),{estado:o.estado,fecha:now,por:uid||'local',nota:'Corregido mediante nueva versión '+r.folio}];try{await put('cuestionarios',o.id,o)}catch(x){}}
   const al=genAlerts(r);for(const a of al){const aid='AL-'+rid();try{await put('alertas',aid,Object.assign(a,{id:aid,estado:'Abierta',responsable:'',acciones:'',fechaCompromiso:'',evidencia:'',seguimiento:[],cierre:null,creado:now}))}catch(x){break}}
+  for(const so of sols){try{await put('solicitudes',so.id,so)}catch(x){break}}
   formOpen=false;location.hash='tablero';
-  openModal(`<h2>Constancia digital de captura</h2><dl class="dl"><dt>Folio</dt><dd class="mono">${esc(r.folio)}</dd><dt>Establecimiento</dt><dd>${esc(r.hospital)} (${esc(r.clues)})</dd><dt>Servicio</dt><dd>${esc(r.servicio)}</dd><dt>Fecha y hora de envío</dt><dd>${esc(fmtDT(r.envio))}</dd><dt>Clasificación</dt><dd><span class="chip cl-${cls(clasif(r))}">${clasif(r)}</span></dd><dt>Alertas generadas</dt><dd>${al.length?al.map(a=>`<span class="chip lv-${a.nivel}">${a.nivel}</span> ${esc(a.tipo)}`).join('<br>'):'Ninguna'}</dd><dt>Huella SHA-256</dt><dd class="mono" style="font-size:11px;word-break:break-all">${esc(r.huella)}</dd></dl>
+  openModal(`<h2>Constancia digital de captura</h2><dl class="dl"><dt>Folio</dt><dd class="mono">${esc(r.folio)}</dd><dt>Establecimiento</dt><dd>${esc(r.hospital)} (${esc(r.clues)})</dd><dt>Servicio</dt><dd>${esc(r.servicio)}</dd><dt>Fecha y hora de envío</dt><dd>${esc(fmtDT(r.envio))}</dd><dt>Clasificación</dt><dd><span class="chip cl-${cls(clasif(r))}">${clasif(r)}</span></dd><dt>Alertas generadas</dt><dd>${al.length?al.map(a=>`<span class="chip lv-${a.nivel}">${a.nivel}</span> ${esc(a.tipo)}`).join('<br>'):'Ninguna'}</dd>${sols.length?`<dt>Solicitudes fuera de CPM</dt><dd>${sols.map(x=>esc(x.folio)+' · '+esc(x.insumo)).join('<br>')}<br><small>Pendientes de evaluación en Alertas de Abasto.</small></dd>`:''}<dt>Huella SHA-256</dt><dd class="mono" style="font-size:11px;word-break:break-all">${esc(r.huella)}</dd></dl>
   <div class="row" style="margin-top:16px"><button class="btn pri" id="cpdf">Descargar constancia (PDF)</button><button class="btn" data-close>Cerrar</button></div>`,()=>{$('#cpdf').onclick=()=>constPDF(r)})
  }else{toast('Borrador guardado.');formId=id;$('#bSend').disabled=$('#bDraft').disabled=false}
 }
@@ -667,14 +709,15 @@ function detailModal(r){
  <dl class="dl"><dt>Folio</dt><dd class="mono">${esc(r.folio||'Borrador')}</dd><dt>Fecha / hora</dt><dd>${esc(r.fecha)} ${esc(r.hora)} · ${esc(r.periodicidad)}</dd><dt>CLUES · Región</dt><dd>${esc(r.clues)} · ${esc(r.region)} · ${esc(r.nivel)}</dd>
  <dt>1. Desabasto</dt><dd>${esc({no:'No',med:'Sí, medicamentos',mc:'Sí, material de curación',ambos:'Sí, ambos'}[r.q1]||'n/r')}</dd><dt>7. Frecuencia medicamentos</dt><dd>${esc(r.q7==='Otro'?r.q7otro:r.q7)}</dd><dt>8. Frecuencia material</dt><dd>${esc(r.q8==='Otro'?r.q8otro:r.q8)}</dd>
  <dt>Responsable del servicio</dt><dd>${esc(r.firmas?.resp)} ${r.firmas?.respCargo?'('+esc(r.firmas.respCargo)+')':''}</dd><dt>Persona supervisora</dt><dd>${esc(r.firmas?.sup)} ${r.firmas?.supCargo?'('+esc(r.firmas.supCargo)+')':''}</dd><dt>Capturó</dt><dd>${esc(perfName(r.autor))}</dd></dl>
- ${r.claves?.length?`<h3 style="margin-top:14px">2. Claves faltantes (orden por criticidad)</h3><div class="scroll"><table class="stack"><thead><tr><th>Clave</th><th>Descripción</th><th>Prioridad</th><th class="n">Exist.</th><th class="n">Días</th><th>Sustituto</th><th>Impacto</th></tr></thead><tbody>${r.claves.map(k=>`<tr><td class="mono">${esc(k.clave)}</td><td>${esc(k.desc)}</td><td>${esc(k.prio)}</td><td class="n">${k.exist??'n/r'}</td><td class="n">${k.dias??'n/r'}</td><td>${esc(k.sust)}${k.sustd?': '+esc(k.sustd):''}</td><td>${esc(k.imp)}</td></tr>`).join('')}</tbody></table></div>`:''}
+ ${r.claves?.length?`<h3 style="margin-top:14px">2. Claves faltantes (orden por criticidad)</h3><div class="scroll"><table class="stack"><thead><tr><th>Clave CNIS</th><th>Insumo</th><th>Categoría</th><th>Criticidad</th><th class="n">Cant. req.</th><th class="n">Días</th><th>Sustituto</th></tr></thead><tbody>${r.claves.map(k=>`<tr><td class="mono">${esc(k.clave)}</td><td>${esc(k.nombre||k.desc)}</td><td>${esc(k.categoria||k.grupo||'')}</td><td>${esc(k.fueraCPM?'Fuera de CPM · '+(store.solicitudes?.[k.solicitudId]?.estado||'solicitud registrada'):(k.criticidad||k.prio||''))}</td><td class="n">${k.nec??'n/r'}</td><td class="n">${k.dias??'n/r'}</td><td>${esc(k.sust)}${k.sustd?': '+esc(k.sustd):''}</td></tr>`).join('')}</tbody></table></div>`:''}
  <h3 style="margin-top:14px">3. Surtimiento</h3><div class="scroll"><table><thead><tr><th>Grupo</th><th class="n">A</th><th class="n">B</th><th class="n">C</th><th class="n">D</th><th class="n">E</th><th class="n">F</th></tr></thead><tbody>${tq3}</tbody></table></div>
  ${r.eventos?.length?`<h3 style="margin-top:14px">5. Eventos</h3><table class="stack"><thead><tr><th>Tipo</th><th>Atención</th><th class="n">Personas</th><th>Motivo</th><th>Contingencia</th></tr></thead><tbody>${r.eventos.map(e=>`<tr><td>${esc(e.tipo)}</td><td>${esc(e.atencion)}</td><td class="n">${e.personas??''}</td><td>${esc(e.motivo)}</td><td>${esc(e.medida)}</td></tr>`).join('')}</tbody></table>`:''}
+ ${r.q5?`<h3 style="margin-top:14px">5. Eventos afectados</h3><table class="stack"><thead><tr><th>Tipo de evento</th><th class="n">Diferidos</th><th class="n">Cancelados</th></tr></thead><tbody>${EVT.filter(([k])=>r.q5.items?.[k]).map(([k,t])=>`<tr><td>${esc(evtLab(r,k,t))}</td><td class="n">${r.q5.items[k].dif??0}</td><td class="n">${r.q5.items[k].canc??0}</td></tr>`).join('')}</tbody></table><p class="hint">Contingencia: ${esc(r.q5.contingencia)} · Intervención inmediata: ${esc(r.q5.inmed)}${r.q5.insumos?' · Insumos: '+esc(r.q5.insumos):''}${r.q5.consecuencia?' · Consecuencia: '+esc(r.q5.consecuencia):''}</p>`:''}
  <h3 style="margin-top:14px">6. Dispositivos de emergencia</h3>${r.dispositivos?.length?`<table class="stack"><thead><tr><th>Dispositivo</th><th class="n">A</th><th class="n">B</th><th class="n">Abasto</th><th>Resultado</th><th>Faltantes</th></tr></thead><tbody>${r.dispositivos.map(d=>`<tr><td>${esc(d.n)}</td><td class="n">${d.A??''}</td><td class="n">${d.B??''}</td><td class="n">${d.A===0?'N/A':fp(pct(d.B,d.A))}</td><td>${esc(d.res)}</td><td>${esc(d.falt)}</td></tr>`).join('')}</tbody></table>`:'<p class="hint">No aplica al servicio.</p>'}
  ${r.firmas?.obs?`<p><b>Observaciones:</b> ${esc(r.firmas.obs)}</p>`:''}
  <h3 style="margin-top:14px">Bitácora de estados</h3><ul style="font-size:13px;padding-left:18px">${(r.bitacora||[]).map(b=>`<li>${esc(fmtDT(b.fecha))} · <b>${esc(b.estado)}</b> · ${esc(perfName(b.por))}${b.nota?' — '+esc(b.nota):''}</li>`).join('')}</ul>
  ${v&&COMPLETOS.includes(r.estado)&&!r.sustituidoPor?`<div class="card" style="background:var(--field)"><h3>Validación institucional</h3><label>Nota de validación u observaciones<textarea id="vnota"></textarea></label><div class="row" style="margin-top:10px">${['En validación','Validado','Con observaciones','Requiere seguimiento'].map(s=>`<button class="btn sm" data-st="${s}">${s}</button>`).join('')}</div></div>`:''}
- <div class="row" style="margin-top:14px">${r.folio?'<button class="btn pri" id="cpdf">Constancia (PDF)</button>':''}${r.estado==='Con observaciones'&&!r.sustituidoPor?'<button class="btn gold" id="corr">Capturar versión corregida</button>':''}<button class="btn" data-close>Cerrar</button></div>`,()=>{
+ <div class="row" style="margin-top:14px">${r.folio?'<button class="btn pri" id="cpdf">Constancia (PDF)</button>':''}${r.estado==='Con observaciones'&&!r.sustituidoPor&&!RO()?'<button class="btn gold" id="corr">Capturar versión corregida</button>':''}<button class="btn" data-close>Cerrar</button></div>`,()=>{
   $('#cpdf')&&($('#cpdf').onclick=()=>constPDF(r));
   $('#corr')&&($('#corr').onclick=()=>{closeModal();location.hash='cuestionario';setTimeout(()=>{const c=clone(r);delete c.id;newForm(c,r.id)},0)});
   $$('[data-st]').forEach(b=>b.onclick=async()=>{const s=b.dataset.st,n=$('#vnota').value.trim();if((s==='Con observaciones'||s==='Requiere seguimiento')&&!n){toast('Escriba la observación.');return}
@@ -696,7 +739,7 @@ function vCartera(){
  $('#main').innerHTML=ph('Cartera de Servicios','Servicios validados por establecimiento; solo estos pueden recibir cuestionario')+
  (ed?'<div class="warn">Tiene permisos de administración: con <b>Editar cartera y validación</b> puede cambiar servicios, datos del establecimiento, estado, fuente y observaciones. Cada cambio queda en la bitácora con su motivo.</div>':'<div class="warn">Vista de consulta. La modificación y validación de carteras corresponde a la administración del sistema.</div>')+
  (allV?'':'<div class="warn">Hay carteras preliminares o en revisión: confírmelas contra la cartera de servicios autorizada del establecimiento.</div>')+
- CFG.hospitales.map((h,hi)=>{const st=stOf(h);return`<div class="card"><div class="hh"><div><h3 style="margin:0">${esc(h.nombre)}</h3><div class="hint" style="margin:0">${esc(h.clues)} · ${esc(h.municipio)} · ${esc(h.region)} · ${esc(h.nivel)}</div></div>
+ CFG.hospitales.map((h,hi)=>{if(ENF()&&h.clues!==ROL_CLUES)return'';const st=stOf(h);return`<div class="card"><div class="hh"><div><h3 style="margin:0">${esc(h.nombre)}</h3><div class="hint" style="margin:0">${esc(h.clues)} · ${esc(h.municipio)} · ${esc(h.region)} · ${esc(h.nivel)}</div></div>
  <span class="chip ${stCls[st]||'st-En_captura'}">${st==='Validada'?'Cartera validada':st==='En revisión'?'Cartera en revisión':'Cartera preliminar'}</span></div>
  ${h.fuente?`<p class="hint"><b>Fuente:</b> ${esc(h.fuente)}</p>`:''}${h.validada&&h.validadaFecha?`<p class="hint" style="margin-top:2px"><b>Validó:</b> ${esc(who(h.validadaPor))} · ${esc(String(h.validadaFecha).slice(0,10))}</p>`:''}
  <div class="row" style="margin-top:10px;gap:6px">${h.cartera.map(s=>`<span class="chip" style="background:var(--sel);color:var(--ink);font-weight:500;padding:4px 10px">${esc(s)}</span>`).join('')||'<span class="hint">Sin servicios.</span>'}</div>
@@ -760,13 +803,13 @@ function vCatalogo(){
  ${ed?`<div class="card"><h3>Cargar archivo de claves</h3><p class="hint">Archivo Excel (.xlsx, .xls) o CSV con al menos las columnas de clave y descripción; presentación, grupo y crítico son opcionales. Si no hay columna de grupo se infiere por la clave: 010, 020, 030 y 040 = Medicamento; 060 = Material de curación; otras = Otro insumo. Al cargarlo, en el cuestionario basta buscar el nombre del insumo para precargar clave, descripción, presentación y grupo.</p>
  ${CAT.fuente?`<p class="hint"><b>Catálogo vigente:</b> ${esc(CAT.fuente)} · ${(CAT.items||[]).length} claves · ${esc(fmtDT(CAT.actualizado))}</p>`:''}
  <input type="file" id="c_file" accept=".xlsx,.xls,.csv" style="max-width:420px;margin-top:8px"><div id="c_map"></div></div>`:''}
- <div class="card"><h3>Catálogo de referencia (${items.length} claves)</h3>
+ <div class="card"><h3>Catálogo de referencia (${catAll().length} claves)</h3><p class="hint">Incluye el catálogo integrado <b>Claves por criticidad hospitales CPM 2027-2028</b> (${CPM.filter(i=>i.grupo==='Medicamento').length} medicamentos y ${CPM.filter(i=>i.grupo!=='Medicamento').length} claves de material de curación)${items.length?` y ${items.length} claves cargadas por archivo`:''}.</p>
  ${ed?`<div class="g4c"><label>Grupo<select id="c_g"><option>Medicamento</option><option>Material de curación</option></select></label><label>Clave institucional<input id="c_k" class="mono"></label><label class="span2">Descripción<input id="c_d"></label><label>Presentación<input id="c_p"></label><label>¿Insumo crítico?<select id="c_c"><option>No</option><option>Sí</option></select></label><div style="align-self:end"><button class="btn pri" id="c_add">Agregar clave</button></div></div>
  <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Carga masiva (pegar desde Excel)</summary><p class="hint">Una clave por renglón con columnas separadas por tabulador o punto y coma: clave; descripción; presentación; grupo (Medicamento / Material de curación); crítico (Sí/No).</p><textarea id="c_bulk" rows="6"></textarea><button class="btn sm" id="c_load" style="margin-top:8px">Cargar renglones</button></details>`:'<p class="hint">Solo lectura. La administración del catálogo corresponde a personas con permiso de edición.</p>'}
  <input id="c_q" placeholder="Buscar clave o descripción" style="margin:12px 0;max-width:360px">
  <div class="scroll" id="c_tbl"></div></div>`;
- const draw=()=>{const q=$('#c_q').value.toLowerCase();const it=items.filter(i=>!q||(i.clave+' '+i.desc).toLowerCase().includes(q)).slice(0,300);
-  $('#c_tbl').innerHTML=it.length?`<table class="stack"><thead><tr><th>Clave</th><th>Descripción</th><th>Presentación</th><th>Grupo</th><th>Crítico</th>${ed?'<th></th>':''}</tr></thead><tbody>${it.map(i=>`<tr><td class="mono">${esc(i.clave)}</td><td>${esc(i.desc)}</td><td>${esc(i.pres)}</td><td>${esc(i.grupo)}</td><td>${esc(i.critico)}</td>${ed?`<td><button class="lnk" data-del="${esc(i.clave)}">Eliminar</button></td>`:''}</tr>`).join('')}</tbody></table>`:'<div class="empty">Catálogo vacío. Cargue el Cuadro Básico y Catálogo institucional vigente.</div>';
+ const draw=()=>{const q=normTxt($('#c_q').value).trim();const it=catAll().filter(i=>!q||normTxt(i.clave+' '+i.nombre+' '+i.desc).includes(q)).slice(0,300);
+  $('#c_tbl').innerHTML=it.length?`<table class="stack"><thead><tr><th>Clave CNIS</th><th>Insumo</th><th>Grupo · categoría</th><th>Criticidad</th>${ed?'<th></th>':''}</tr></thead><tbody>${it.map(i=>`<tr><td class="mono">${esc(i.clave)}</td><td><b>${esc(i.nombre)}</b><br><small>${esc(i.desc)}</small></td><td>${esc(i.grupo)} · ${esc(i.cat)}</td><td>${esc(i.crit)}${i.onco?' · onco':''}</td>${ed?`<td>${i.fuente==='Carga'?`<button class="lnk" data-del="${esc(i.clave)}">Eliminar</button>`:'<small>CPM</small>'}</td>`:''}</tr>`).join('')}</tbody></table>`:'<div class="empty">Catálogo vacío. Cargue el Cuadro Básico y Catálogo institucional vigente.</div>';
   $$('[data-del]').forEach(b=>b.onclick=()=>{CAT.items=items.filter(x=>x.clave!==b.dataset.del);put('config','catalogo',CAT).catch(()=>{})})};
  $('#c_q').oninput=draw;draw();
  if(!ed)return;
@@ -805,32 +848,200 @@ async function importCat(file){
   $('#c_rep').onclick=()=>save(false);$('#c_mer').onclick=()=>save(true)};
  draw(wb.SheetNames[0]);
 }
+function genKey(p){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(12);crypto.getRandomValues(b);let s='';b.forEach((x,i)=>{s+=A[x%A.length];if(i%4===3&&i<11)s+='-'});return p+'-'+s}
+async function accesoPost(body){const r=await fetch('/api/accesos',{method:'POST',headers:{'content-type':'application/json','x-sestah-clave':netKey},body:JSON.stringify(body)}).catch(()=>null);const j=r?await r.json().catch(()=>({})):{};if(!r||!r.ok){toast(j.error||'Sin conexión con el servidor.');throw new Error('acc')}return j}
+async function accesosLoad(){const box=$('#acc_list');if(!box)return;
+ try{const r=await fetch('/api/accesos',{headers:{'x-sestah-clave':netKey},cache:'no-store'});const j=await r.json();if(!r.ok)throw new Error(j.error||'');if(!$('#acc_list'))return;
+  const it=(j.items||[]).filter(x=>!x.revocada);
+  $('#acc_list').innerHTML=it.length?`<table class="stack"><thead><tr><th>Perfil</th><th>Alcance</th><th>Generada</th><th></th></tr></thead><tbody>${it.map(x=>`<tr><td>${x.rol==='monitor'?'Monitor estatal':'Jefatura de enfermería'}</td><td>${esc(x.clues?(H(x.clues)?.nombre||x.clues):'Todos los hospitales (solo consulta)')}</td><td>${esc(fmtDT(x.creado))}</td><td><button class="lnk" data-rev="${esc(x.id)}">Revocar</button></td></tr>`).join('')}</tbody></table>`:'<p class="hint">Aún no hay claves de Monitor estatal ni de Jefatura de enfermería.</p>';
+  $$('[data-rev]').forEach(b=>b.onclick=()=>accesoPost({accion:'revocar',id:b.dataset.rev}).then(()=>{toast('Clave revocada: deja de funcionar de inmediato.');accesosLoad()}).catch(()=>{}))}
+ catch(e){if($('#acc_list'))$('#acc_list').innerHTML='<div class="err">No se pudieron consultar las claves. '+esc(e.message||'')+'</div>'}}
+async function accesoCrear(rol,clues){const clave=genKey(rol==='monitor'?'MON':'ENF');try{await accesoPost({accion:'crear',rol,clues,clave})}catch(e){return}accesosLoad();
+ const hn=clues?(H(clues)?.nombre||clues):'';
+ openModal(`<h2>Clave generada</h2><p>${rol==='monitor'?'<b>Monitor estatal</b>: consulta de toda la información y descarga de informes, sin capturas ni ediciones.':`<b>Jefatura de enfermería · ${esc(hn)}</b>: consulta y captura únicamente de su hospital.`}</p>
+ <div class="kpi" style="margin:12px 0"><span>Clave de acceso</span><b class="mono" style="font-size:22px;word-break:break-all;user-select:all">${esc(clave)}</b></div>
+ <div class="warn">Cópiela y entréguela por un canal oficial. Por seguridad <b>no se vuelve a mostrar</b>; si se pierde, genere otra y la anterior quedará revocada.</div>
+ <div class="row" style="margin-top:12px"><button class="btn pri" id="kc">Copiar clave</button><button class="btn" data-close>Cerrar</button></div>`,()=>{$('#kc').onclick=async()=>{try{await navigator.clipboard.writeText(clave);toast('Clave copiada.')}catch(e){toast('Seleccione la clave y cópiela con Ctrl + C.')}}})}
+
+const SOL_REQ_MED=['diag','nombre','conc','pres','indic','alt','evid','riesgos','dosis','frec','via','durN','durU','urg','solicita'];
+const SOL_REQ_MC=['diag','nombre','conc','pres','indic','alt','evid','riesgos','durN','durU','urg','solicita'];
+const solOk=(s,g)=>!!s&&(g==='Medicamento'?SOL_REQ_MED:SOL_REQ_MC).every(k=>String(s[k]??'').trim());
+const FILTRO=['Existe diagnóstico e indicación clínica debidamente documentados.','El medicamento tiene sustento científico para la indicación solicitada.','Se revisaron las alternativas terapéuticas disponibles en el CPM.','Las alternativas del CPM han fracasado, están contraindicadas o no son adecuadas.','Se demuestra un beneficio clínico esperado para el paciente.','Se evaluaron los riesgos y beneficios del tratamiento.','La dosis, vía y duración están justificadas.','Se establecieron criterios de seguimiento y evaluación de respuesta.'];
+const SOL_LAB=[['unidad','Unidad'],['servicio','Servicio'],['diag','Diagnóstico clínico'],['nombre','Medicamento / insumo'],['clave','Clave CNIS'],['conc','Concentración / especificación'],['pres','Presentación'],['indic','Indicación (necesidad a resolver)'],['alt','Alternativas CPM utilizadas y por qué no son adecuadas'],['evid','Evidencia científica que respalda la solicitud'],['riesgos','Riesgos de no administrar / no contar con el insumo'],['dosis','Dosis'],['frec','Frecuencia'],['via','Vía'],['dur','Duración'],['urg','Urgencia'],['solicita','Solicita (nombre y cargo)']];
+const solVal=(d,k)=>k==='dur'?((d.durN||'')+' '+(d.durU||'')).trim():(d[k]||'');
+const solCls=e=>e==='Procedente'?'st-Validado':e==='No procedente'?'st-Requiere_seguimiento':e==='Requiere información adicional'?'st-Con_observaciones':'st-En_validación';
+const Ss=()=>Object.values(store.solicitudes||{});
+function solModal(tr){const g=tr.dataset.g,med=g==='Medicamento',s=Object.assign({},tr._sol||{});if(!s.nombre)s.nombre=tr.querySelector('.f-q').value.trim();const h=H($('#g_hosp').value),mb=$('#mbox');
+ const F=(k,lab,o={})=>`<label class="${o.span??'span4'} ${o.req===false?'':'req'}">${lab}${o.req===false?'':' *'}${o.hint?`<small style="font-weight:400;color:var(--mut)">${o.hint}</small>`:''}${o.ta?`<textarea data-s="${k}" rows="${o.rows||3}">${esc(s[k]||'')}</textarea>`:o.sel?`<select data-s="${k}"><option value="">—</option>${o.sel.map(x=>`<option ${s[k]===x?'selected':''}>${x}</option>`).join('')}</select>`:`<input data-s="${k}" value="${esc(s[k]||'')}" ${o.num?'type="number" min="1"':''}>`}</label>`;
+ openModal(`<h2>Solicitud de ${med?'medicamento':'material de curación'} fuera del CPM</h2><p class="hint">Los campos <span class="reqmark">sombreados</span> son obligatorios. No capture nombre, CURP, expediente ni otros datos personales del paciente.</p>
+ <h3 style="margin-top:12px">I. Datos de la solicitud</h3><div class="g2c">
+ <label>Unidad<input value="${esc(h?h.nombre+' · '+h.clues:'')}" readonly></label><label>Servicio<input value="${esc($('#g_serv').value)}" readonly></label>
+ ${F('diag','Diagnóstico clínico',{ta:1,rows:2})}
+ ${F('nombre',med?'Medicamento: nombre genérico':'Material de curación: nombre del insumo',{span:''})}${F('clave','Clave CNIS, si existe',{req:false,span:''})}
+ ${F('conc',med?'Concentración':'Especificación técnica (medidas, calibre, material)',{span:''})}${F('pres','Presentación',{span:''})}
+ ${F('indic','Indicación: ¿qué necesidad debe resolver?',{ta:1})}
+ ${F('alt','Alternativas CPM: ¿cuáles se han utilizado y por qué no son adecuadas?',{ta:1})}
+ ${F('evid','Evidencia científica que respalda la solicitud',{ta:1,hint:' Guías, estudios clínicos, consensos o bibliografía.'})}
+ ${F('riesgos',med?'Riesgos de no administrar el medicamento':'Riesgos de no contar con el insumo',{ta:1,hint:' Consecuencias clínicas previsibles.'})}
+ ${med?F('dosis','Dosis',{span:''})+F('frec','Frecuencia',{span:''})+F('via','Vía de administración',{span:''}):''}
+ ${F('durN','Duración',{span:'',num:1})}${F('durU','Unidad de duración',{span:'',sel:['Días','Semanas','Meses']})}
+ ${F('urg','Urgencia',{span:'',sel:['Sí','No']})}${F('solicita','Solicita: nombre y cargo',{span:''})}
+ </div><div id="sol_err"></div>
+ <p class="hint">Las secciones II (filtro de evaluación de procedencia) y III (observaciones del evaluador) las llena la instancia evaluadora después de enviar el cuestionario, en Alertas de Abasto &gt; Solicitudes fuera de CPM.</p>
+ <div class="row" style="margin-top:12px"><button class="btn pri" id="sol_ok">Guardar solicitud</button><button class="btn" data-close>Cancelar</button></div>`,()=>{
+  $('#sol_ok').onclick=()=>{const o={};mb.querySelectorAll('[data-s]').forEach(e=>{o[e.dataset.s]=e.value.trim();e.classList.remove('miss')});Object.assign(o,{unidad:h?h.nombre:'',clues:h?h.clues:'',servicio:$('#g_serv').value,grupo:g});
+   const miss=(med?SOL_REQ_MED:SOL_REQ_MC).filter(k=>!o[k]);if(miss.length){$('#sol_err').innerHTML='<div class="err">Complete los campos sombreados marcados con *.</div>';miss.forEach(k=>mb.querySelector(`[data-s="${k}"]`)?.classList.add('miss'));return}
+   if(CURP.test(JSON.stringify(o))){$('#sol_err').innerHTML='<div class="err">Se detectó un posible CURP. Elimine los datos personales del paciente.</div>';return}
+   tr._sol=o;tr.querySelector('.f-q').value=o.nombre;closeModal();rowSet(tr,null);rank();toast('Solicitud guardada en el renglón.')}})}
+function solEvalModal(s){const d=s.datos||{},ev=s.evaluacion||{},can=isVal()&&!RO();
+ openModal(`<h2>Solicitud fuera del CPM · ${esc(s.folio)}</h2><div class="row" style="margin-bottom:8px"><span class="chip ${solCls(s.estado)}">${esc(s.estado)}</span><span class="chip ${d.urg==='Sí'?'lv-Crítica':'lv-Baja'}">Urgencia: ${esc(d.urg||'n/r')}</span><span class="hint" style="margin:0">${esc(s.hospital)} · ${esc(s.servicio)} · ${esc(s.fecha)} · cuestionario ${esc(s.recFolio||'')}</span></div>
+ <h3>I. Datos de la solicitud</h3><dl class="dl">${SOL_LAB.filter(([k])=>solVal(d,k)).map(([k,l])=>`<dt>${l}</dt><dd>${esc(solVal(d,k))}</dd>`).join('')}<dt>Cantidad requerida · días en desabasto</dt><dd>${s.cant??'n/r'} · ${s.dias??'n/r'}</dd></dl>
+ <h3 style="margin-top:14px">II. Filtro de evaluación de procedencia</h3><p class="hint">Marcar únicamente cuando exista evidencia documental que respalde el criterio.</p>
+ <div class="opts col">${FILTRO.map((f,i)=>`<label class="opt"><input type="checkbox" data-fc="${i}" ${(ev.checks||[])[i]?'checked':''} ${can?'':'disabled'}>${esc(f)}</label>`).join('')}</div>
+ <h3 style="margin-top:14px">III. Observaciones del evaluador</h3><label>Documentar hallazgos, faltantes o motivos de improcedencia<textarea id="ev_obs" ${can?'':'disabled'}>${esc(ev.obs||'')}</textarea></label>
+ <label style="margin-top:10px;max-width:420px">Dictamen<select id="ev_dic" ${can?'':'disabled'}><option value="">—</option>${['Procedente','No procedente','Requiere información adicional'].map(o=>`<option ${ev.dictamen===o?'selected':''}>${o}</option>`).join('')}</select></label>
+ ${ev.fecha?`<p class="hint">Evaluó: ${esc(perfName(ev.por))} · ${esc(fmtDT(ev.fecha))}</p>`:''}${can?'':'<p class="hint">La evaluación corresponde a Administración o a quien valida en Supervisión.</p>'}
+ <div class="row" style="margin-top:14px">${can?'<button class="btn pri" id="ev_ok">Guardar evaluación</button>':''}<button class="btn" id="ev_pdf">Solicitud (PDF)</button><button class="btn" data-close>Cerrar</button></div>`,()=>{
+  $('#ev_pdf').onclick=()=>solPDF(s);
+  $('#ev_ok')&&($('#ev_ok').onclick=async()=>{const mb=$('#mbox'),checks=FILTRO.map((_,i)=>mb.querySelector(`[data-fc="${i}"]`).checked),dic=$('#ev_dic').value,obs=$('#ev_obs').value.trim();
+   if(!dic){toast('Seleccione el dictamen.');return}if(dic==='Procedente'&&!checks.every(Boolean)){toast('Para dictaminar «Procedente» deben cumplirse los 8 criterios con evidencia documental.');return}
+   if(dic!=='Procedente'&&!obs){toast('Documente en observaciones los faltantes o motivos.');return}
+   const o=clone(s);o.evaluacion={checks,obs,dictamen:dic,por:uid||'local',fecha:new Date().toISOString()};o.estado=dic;
+   try{await put('solicitudes',o.id,o);closeModal();toast('Evaluación guardada.')}catch(e){}})})}
+function solPDF(s){if(!window.jspdf){toast('Biblioteca PDF no disponible.');return}const d=s.datos||{},ev=s.evaluacion||{},med=(s.grupo||d.grupo)==='Medicamento';
+ const doc=pdfDoc('Solicitud de '+(med?'medicamento':'material de curación')+' fuera del CPM','Folio '+s.folio+' · '+s.hospital+' · '+s.servicio+' · '+s.fecha,'portrait');
+ const SH=[255,243,209];const sec=(t,y)=>{doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(97,18,50);doc.text(t,14,y);doc.setTextColor(30)};
+ sec('I. Datos de la solicitud',38);
+ doc.autoTable({startY:41,theme:'grid',styles:{fontSize:8.3,cellPadding:1.8,valign:'top'},columnStyles:{0:{cellWidth:58,fontStyle:'bold',fillColor:[248,244,242]},1:{fillColor:SH}},margin:{left:14,right:14},
+  body:[...SOL_LAB.filter(([k])=>med||!['dosis','frec','via'].includes(k)).map(([k,l])=>[l,solVal(d,k)||'—']),['Cantidad requerida / días en desabasto',(s.cant??'n/r')+' / '+(s.dias??'n/r')]]});
+ let y=doc.lastAutoTable.finalY+8;sec('II. Filtro de evaluación de procedencia',y);
+ doc.autoTable({startY:y+3,theme:'grid',styles:{fontSize:8.3,cellPadding:1.6},columnStyles:{0:{cellWidth:14,halign:'center',fontStyle:'bold'}},margin:{left:14,right:14},head:[['','Marcar únicamente cuando exista evidencia documental que respalde el criterio']],headStyles:{fillColor:[97,18,50]},body:FILTRO.map((f,i)=>[(ev.checks||[])[i]?'[ X ]':'[   ]',f])});
+ y=doc.lastAutoTable.finalY+8;sec('III. Observaciones del evaluador',y);
+ doc.autoTable({startY:y+3,theme:'grid',styles:{fontSize:8.3,cellPadding:1.8,valign:'top'},columnStyles:{0:{cellWidth:58,fontStyle:'bold',fillColor:[248,244,242]}},margin:{left:14,right:14},
+  body:[['Hallazgos, faltantes o motivos de improcedencia',ev.obs||''],['Dictamen',ev.dictamen||'Pendiente de evaluación'],['Evaluó / fecha',ev.fecha?perfName(ev.por)+' · '+fmtDT(ev.fecha):'']]});
+ y=doc.lastAutoTable.finalY+26;const W=doc.internal.pageSize.getWidth();if(y>250){doc.addPage();y=40}
+ [[d.solicita||'','Solicita',14],[ev.fecha?perfName(ev.por):'','Evalúa',W/2+6]].forEach(([n,l,x])=>{doc.setDrawColor(97,18,50);doc.line(x,y,x+W/2-20,y);doc.setFontSize(9);doc.setTextColor(30);doc.text(n,x,y+5);doc.setFontSize(8);doc.setTextColor(100);doc.text(l,x,y+9)});
+ pdfFoot(doc);dl('Solicitud_fuera_CPM_'+s.folio+'.pdf',doc.output('arraybuffer'))}
+
+let CPMMAP=new Map();
+function alertInsumo(a){if(a.insumo)return a.insumo;const t=a.tipo||'';
+ if(/dispositivo/i.test(t))return{grupo:'Dispositivo de emergencia',nombre:String(a.detalle||'').split(':')[0]};
+ if(/Diferimiento|Cancelaci/.test(t))return{grupo:'Evento de atención',nombre:''};
+ if(/recurrente|Deterioro/i.test(t))return{grupo:'Indicador del servicio',nombre:''};
+ const r=store.cuestionarios[a.recId],cl=String(a.detalle||'').split(' · ')[0].trim(),k=(r?.claves||[]).find(x=>x.clave&&x.clave===cl)||null,c=CPMMAP.get(cl);
+ return{clave:cl==='s/clave'?'':cl,nombre:k?.nombre||c?.nombre||k?.desc||'',desc:k?.desc||c?.desc||'',categoria:k?.categoria||c?.cat||'',criticidad:k?.criticidad||c?.crit||(cl&&cl!=='s/clave'&&!c?'Fuera de CPM':''),onco:!!(k?.onco||c?.onco),grupo:k?.fueraCPM?'Fuera de CPM':(k?.grupo||c?.grupo||''),nec:k?.nec??null,dias:k?.dias??null,sust:k?.sust||''}}
+function claveCrit(k){return k.fueraCPM?'Fuera de CPM':(k.criticidad||CPMMAP.get(k.clave)?.crit||'')}
+function critAgg(recs,niveles){const m=new Map();
+ recs.forEach(r=>(r.claves||[]).forEach(k=>{const cr=claveCrit(k);if(niveles&&!niveles.includes(cr))return;const key=k.clave||('FCPM:'+normTxt(k.nombre));const c=CPMMAP.get(k.clave);
+  let x=m.get(key);if(!x){x={crit:cr,clave:k.clave||'',nombre:k.nombre||c?.nombre||k.desc||'',desc:k.desc||c?.desc||'',grupo:k.fueraCPM?'Fuera de CPM':(k.grupo||c?.grupo||''),cat:k.categoria||c?.cat||'',onco:!!(k.onco||c?.onco),hosp:new Set(),serv:new Set(),n:0,sinS:0,ult:'',last:new Map()};m.set(key,x)}
+  x.n++;x.hosp.add(r.hospital);x.serv.add(r.hospital+' · '+r.servicio);if(k.sust==='No')x.sinS++;if(r.fecha>x.ult)x.ult=r.fecha;
+  const lk=r.clues+'|'+r.servicio,p=x.last.get(lk);if(!p||r.fecha>p.f||(r.fecha===p.f&&r.creado>p.c))x.last.set(lk,{f:r.fecha,c:r.creado,nec:k.nec,dias:k.dias??null})}));
+ const act=As().filter(a=>a.estado!=='Cerrada');
+ return[...m.values()].map(x=>{const L=[...x.last.values()],ds=L.map(v=>v.dias).filter(v=>v!=null),al=act.filter(a=>{const i=alertInsumo(a);return x.clave&&i.clave===x.clave});
+  return{...x,nHosp:x.hosp.size,nServ:x.serv.size,hospList:[...x.hosp].sort().join('; '),cantAct:L.reduce((s,v)=>s+(v.nec||0),0),diasMax:ds.length?Math.max(...ds):'',diasProm:ds.length?Math.round(ds.reduce((a,b)=>a+b,0)/ds.length*10)/10:'',alAct:al.length,alCrit:al.filter(a=>a.nivel==='Crítica').length}})
+ .sort((a,b)=>(CRIT_ORD[a.crit]??3)-(CRIT_ORD[b.crit]??3)||b.nHosp-a.nHosp||b.n-a.n)}
+let _xj=null;function loadExcelJS(){if(window.ExcelJS)return Promise.resolve(window.ExcelJS);if(_xj)return _xj;
+ _xj=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';s.onload=()=>res(window.ExcelJS);s.onerror=()=>{_xj=null;rej(new Error('No se pudo cargar el generador de Excel. Revise su conexión.'))};document.head.appendChild(s)});return _xj}
+const XG='FF611232',XGOLD='FFBC955C',LVF={Crítica:'FF9F2241',Alta:'FFD9752A',Moderada:'FFE8C25A',Baja:'FF8AA39C'},CKF={Extrema:'FF9F2241',Alta:'FFD9752A',Media:'FFE8C25A','Fuera de CPM':'FF5B4A8B'};
+function xHead(ws,title,sub,n){[1,2,3].forEach(r=>ws.mergeCells(r,1,r,Math.max(n,2)));
+ const a=ws.getCell(1,1);a.value='IMSS-BIENESTAR · Coordinación Estatal Yucatán · Departamento de Supervisión y Desarrollo en Salud · SESTAH';a.font={bold:true,color:{argb:'FFFFFFFF'},size:11};a.fill={type:'pattern',pattern:'solid',fgColor:{argb:XG}};a.alignment={vertical:'middle'};
+ const b=ws.getCell(2,1);b.value=title;b.font={bold:true,size:14,color:{argb:XG}};const c=ws.getCell(3,1);c.value=sub;c.font={italic:true,size:9,color:{argb:'FF555555'}};ws.getRow(1).height=22;ws.getRow(2).height=22}
+function xTable(ws,cols,rows,r0,o={}){const hr=ws.getRow(r0);
+ cols.forEach((c,j)=>{const cell=hr.getCell(j+1);cell.value=c[0];cell.font={bold:true,color:{argb:'FFFFFFFF'},size:9.5};cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:XG}};cell.alignment={wrapText:true,vertical:'middle',horizontal:'center'};cell.border={bottom:{style:'medium',color:{argb:XGOLD}}};if(!o.keepW)ws.getColumn(j+1).width=c[1]});hr.height=34;
+ rows.forEach((v,i)=>{const row=ws.getRow(r0+1+i);v.forEach((x,j)=>{const cell=row.getCell(j+1);cell.value=x===''||x==null?null:x;cell.font={size:9};cell.alignment={vertical:'top',wrapText:true};cell.border={bottom:{style:'hair',color:{argb:'FFDDD3CF'}}};if(i%2)cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF8F4F2'}}});
+  (o.color||[]).forEach(([j,map])=>{const cell=row.getCell(j);const f=map[cell.value];if(f){cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:f}};cell.font={size:9,bold:true,color:{argb:f==='FFE8C25A'?'FF3A2A00':'FFFFFFFF'}};cell.alignment={horizontal:'center',vertical:'top'}}})});
+ if(!o.noFilter)ws.autoFilter={from:{row:r0,column:1},to:{row:r0+Math.max(rows.length,1),column:cols.length}};
+ if(o.freeze!==false)ws.views=[{state:'frozen',ySplit:r0,xSplit:o.xs||0}];return r0+rows.length+1}
+async function alertasXLSX(){let EJ;try{EJ=await loadExcelJS()}catch(e){toast(e.message);return}toast('Generando Excel de alertas…');
+ const wb=new EJ.Workbook();wb.creator='SESTAH · DSDS IMSS-BIENESTAR Yucatán';wb.created=new Date();
+ const hoy=new Date(),gen='Generado '+fmtDT(hoy.toISOString())+' · '+(ENF()?(H(ROL_CLUES)?.nombre||''):'Todos los hospitales visibles para su perfil')+' · Use los filtros de cada columna (Hospital, Tipo de insumo, Criticidad CPM…)';
+ const dAb=a=>{const f=new Date((a.fecha||'')+'T12:00:00'),end=a.cierre?.fecha?new Date(a.cierre.fecha):hoy;return isNaN(f)?'':Math.max(0,Math.round((end-f)/864e5))};
+ const al=As().slice().sort((a,b)=>LV.indexOf(a.nivel)-LV.indexOf(b.nivel)||(CRIT_ORD[alertInsumo(a).criticidad]??3)-(CRIT_ORD[alertInsumo(b).criticidad]??3)||(b.score||0)-(a.score||0)||String(b.creado).localeCompare(String(a.creado)));
+ const AC=[['Folio de alerta',20],['Fecha',11],['Clasificación de la alerta',12],['Puntaje',8],['Tipo de alerta',26],['Hospital',34],['CLUES',13],['Región operativa',18],['Nivel de atención',13],['Servicio',26],['Tipo de insumo',18],['Clave CNIS',16],['Insumo',26],['Descripción',48],['Categoría',26],['Criticidad CPM',12],['Oncológica',10],['Cantidad requerida',11],['Días en desabasto',10],['¿Tiene sustituto?',10],['Detalle de la alerta',56],['Estado',12],['Días abierta',9],['Responsable',22],['Fecha compromiso',12],['Acciones inmediatas',40],['Evidencia',40],['Cierre validado',40],['Folio del cuestionario',30]];
+ const aRow=a=>{const i=alertInsumo(a);return[a.id,a.fecha,a.nivel,a.score??'',a.tipo,a.hospital,a.clues,a.region,a.nivel_atencion||H(a.clues)?.nivel||'',a.servicio,i.grupo||'',i.clave||'',i.nombre||'',i.desc||'',i.categoria||'',i.criticidad||'',i.clave?(i.onco?'Sí':'No'):'',i.nec??'',i.dias??'',i.sust||'',a.detalle,a.estado,dAb(a),a.responsable||'',a.fechaCompromiso||'',a.acciones||'',a.evidencia||'',a.cierre?fmtDT(a.cierre.fecha)+' · '+(a.cierre.nota||''):'',a.folio||'']};
+ const colr=[[3,LVF],[16,CKF]];
+ // Resumen
+ const R=wb.addWorksheet('Resumen',{properties:{tabColor:{argb:XG}}});xHead(R,'Alertas de abasto · resumen por criticidad',gen,8);
+ const act=al.filter(a=>a.estado!=='Cerrada'),ss=Ss();
+ let r=xTable(R,[['Indicador',46],['Valor',14]],[['Alertas registradas',al.length],['Alertas activas',act.length],...LV.map(l=>['Activas · '+l,act.filter(a=>a.nivel===l).length]),['Activas de insumos con criticidad CPM Extrema',act.filter(a=>alertInsumo(a).criticidad==='Extrema').length],['Activas de insumos con criticidad CPM Alta',act.filter(a=>alertInsumo(a).criticidad==='Alta').length],['Solicitudes fuera de CPM (total)',ss.length],['Solicitudes fuera de CPM pendientes de evaluación',ss.filter(s=>s.estado==='Pendiente de evaluación').length],['Solicitudes procedentes',ss.filter(s=>s.estado==='Procedente').length],['Solicitudes no procedentes',ss.filter(s=>s.estado==='No procedente').length]],5,{noFilter:true,freeze:false})+2;
+ const hs=[...new Set(al.map(a=>a.hospital))].sort();
+ R.getCell(r,1).value='Alertas activas por hospital y clasificación';R.getCell(r,1).font={bold:true,size:11,color:{argb:XG}};
+ r=xTable(R,[['Hospital',46],['Crítica',14],['Alta',10],['Moderada',10],['Baja',10],['Total activas',12],['Cerradas',10]],hs.map(h=>{const x=al.filter(a=>a.hospital===h);const y=x.filter(a=>a.estado!=='Cerrada');return[h,...LV.map(l=>y.filter(a=>a.nivel===l).length),y.length,x.length-y.length]}),r+1,{noFilter:true,freeze:false,keepW:true})+2;
+ const tipos=[...new Set(act.map(a=>alertInsumo(a).grupo||'Sin clasificar'))].sort(),CR=['Extrema','Alta','Media','Fuera de CPM',''];
+ R.getCell(r,1).value='Alertas activas por tipo de insumo y criticidad CPM';R.getCell(r,1).font={bold:true,size:11,color:{argb:XG}};
+ xTable(R,[['Tipo de insumo'],['Extrema'],['Alta'],['Media'],['Fuera de CPM'],['Sin criticidad CPM'],['Total']],tipos.map(t=>{const x=act.filter(a=>(alertInsumo(a).grupo||'Sin clasificar')===t);return[t,...CR.map(c=>x.filter(a=>(alertInsumo(a).criticidad||'')===c).length),x.length]}),r+1,{noFilter:true,freeze:false,keepW:true});
+ // Todas y por nivel
+ const T=wb.addWorksheet('Todas las alertas');xHead(T,'Todas las alertas (activas y cerradas)',gen,AC.length);xTable(T,AC,al.map(aRow),5,{color:colr,xs:1});
+ LV.forEach(l=>{const ws=wb.addWorksheet(l,{properties:{tabColor:{argb:LVF[l]}}});xHead(ws,'Alertas de clasificación '+l,gen,AC.length);xTable(ws,AC,al.filter(a=>a.nivel===l).map(aRow),5,{color:colr,xs:1})});
+ // Extrema y Alta por clave
+ const recs=Qs().filter(q=>COMPLETOS.includes(q.estado)&&!q.sustituidoPor);
+ const EA=critAgg(recs,['Extrema','Alta']);
+ const E=wb.addWorksheet('Extrema y Alta por clave',{properties:{tabColor:{argb:CKF.Extrema}}});xHead(E,'Insumos de criticidad CPM extrema y alta en desabasto · consolidado por clave',gen+' · Cantidad y días: último reporte de cada hospital-servicio',17);
+ xTable(E,[['Criticidad CPM',11],['Clave CNIS',16],['Insumo',26],['Descripción',48],['Tipo de insumo',16],['Categoría',24],['Oncológica',9],['Hospitales afectados',10],['Hospitales',44],['Servicios afectados',10],['Reportes',9],['Último reporte',11],['Días en desabasto (máx.)',10],['Días en desabasto (prom.)',10],['Cantidad requerida vigente',11],['Reportes sin sustituto',10],['Alertas activas (críticas)',12]],
+  EA.map(x=>[x.crit,x.clave,x.nombre,x.desc,x.grupo,x.cat,x.onco?'Sí':'No',x.nHosp,x.hospList,x.nServ,x.n,x.ult,x.diasMax,x.diasProm,x.cantAct,x.sinS,x.alAct+' ('+x.alCrit+')']),5,{color:[[1,CKF]],xs:3});
+ const D=wb.addWorksheet('Detalle Extrema y Alta');xHead(D,'Detalle de reportes de insumos de criticidad extrema y alta',gen,15);
+ const det=[];recs.forEach(q=>(q.claves||[]).forEach(k=>{const cr=claveCrit(k);if(cr==='Extrema'||cr==='Alta')det.push([cr,q.fecha,q.hospital,q.clues,q.region,q.servicio,k.grupo||'',k.clave||'',k.nombre||k.desc||'',k.categoria||CPMMAP.get(k.clave)?.cat||'',k.nec??'',k.dias??'',k.sust||'',q.estado,q.folio||''])}));
+ det.sort((a,b)=>(CRIT_ORD[a[0]]??3)-(CRIT_ORD[b[0]]??3)||String(b[1]).localeCompare(String(a[1])));
+ xTable(D,[['Criticidad CPM',11],['Fecha',11],['Hospital',32],['CLUES',13],['Región operativa',17],['Servicio',24],['Tipo de insumo',16],['Clave CNIS',16],['Insumo',28],['Categoría',24],['Cantidad requerida',11],['Días en desabasto',10],['¿Tiene sustituto?',10],['Estado del cuestionario',13],['Folio del cuestionario',30]],det,5,{color:[[1,CKF]]});
+ // Fuera de CPM
+ const F=wb.addWorksheet('Fuera de CPM',{properties:{tabColor:{argb:CKF['Fuera de CPM']}}});xHead(F,'Solicitudes de insumos fuera del CPM',gen,28);
+ xTable(F,[['Folio',24],['Fecha',11],['Hospital',30],['Servicio',22],['Tipo',14],['Insumo',24],['Concentración / especificación',20],['Presentación',18],['Clave CNIS',14],['Diagnóstico clínico',30],['Indicación',30],['Alternativas CPM',30],['Evidencia científica',30],['Riesgos de no administrar',30],['Dosis',12],['Frecuencia',12],['Vía',10],['Duración',11],['Urgencia',9],['Solicita',22],['Cantidad requerida',10],['Días en desabasto',10],['Estado / dictamen',16],['Criterios cumplidos (de 8)',10],['Observaciones del evaluador',36],['Evaluó',20],['Fecha de evaluación',14],['Folio del cuestionario',28]],
+  ss.slice().sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))).map(s=>{const d=s.datos||{},ev=s.evaluacion||{};return[s.folio,s.fecha,s.hospital,s.servicio,s.grupo,d.nombre||s.insumo,d.conc,d.pres,d.clave,d.diag,d.indic,d.alt,d.evid,d.riesgos,d.dosis,d.frec,d.via,solVal(d,'dur'),d.urg,d.solicita,s.cant??'',s.dias??'',s.estado,ev.checks?ev.checks.filter(Boolean).length:'',ev.obs||'',ev.fecha?perfName(ev.por):'',ev.fecha?fmtDT(ev.fecha):'',s.recFolio||'']}),5,{xs:1});
+ const buf=await wb.xlsx.writeBuffer();dl('SESTAH_Alertas_por_criticidad_'+today()+'.xlsx',new Blob([buf]))}
+async function solFormatoXLSX(){let EJ;try{EJ=await loadExcelJS()}catch(e){toast(e.message);return}
+ const wb=new EJ.Workbook(),ws=wb.addWorksheet('Solicitud fuera de CPM',{pageSetup:{paperSize:1,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0}});
+ ws.getColumn(1).width=46;ws.getColumn(2).width=70;xHead(ws,'SOLICITUD DE MEDICAMENTO FUERA DEL CPM','Los campos sombreados son de captura obligatoria. No registrar datos personales del paciente.',2);
+ const SH={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFF3D1'}},BD={top:{style:'thin',color:{argb:'FFD9B679'}},bottom:{style:'thin',color:{argb:'FFD9B679'}},left:{style:'thin',color:{argb:'FFD9B679'}},right:{style:'thin',color:{argb:'FFD9B679'}}};
+ let r=5;const secc=t=>{ws.mergeCells(r,1,r,2);const c=ws.getCell(r,1);c.value=t;c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:XG}};r++};
+ const campo=(l,hint,h=1)=>{const a=ws.getCell(r,1),b=ws.getCell(r,2);a.value=hint?{richText:[{text:l,font:{bold:true,size:10}},{text:'\n'+hint,font:{italic:true,size:9,color:{argb:'FF666666'}}}]}:l;a.font={bold:true,size:10};a.alignment={wrapText:true,vertical:'top'};b.fill=SH;b.border=BD;b.alignment={wrapText:true,vertical:'top'};ws.getRow(r).height=18*h;r++};
+ secc('I. DATOS DE LA SOLICITUD');campo('Unidad');campo('Servicio');campo('Diagnóstico','Clínico',2);campo('Medicamento','Nombre, concentración y presentación',2);campo('Indicación','¿Qué necesidad debe resolver?',3);campo('Alternativas CPM','¿Cuáles se han utilizado y por qué no son las adecuadas?',3);campo('Evidencia científica que respalda la solicitud','Guías, estudios clínicos, consensos o bibliografía',3);campo('Riesgos de no administrar el medicamento','Consecuencias clínicas previsibles',3);campo('Dosis','Frecuencia y vía',2);campo('Duración','Días, semanas o meses');campo('Urgencia','Sí / No');campo('Solicita','Nombre, cargo y firma',2);
+ r++;secc('II. FILTRO DE EVALUACIÓN DE PROCEDENCIA');ws.mergeCells(r,1,r,2);ws.getCell(r,1).value='Marcar únicamente cuando exista evidencia documental que respalde el criterio.';ws.getCell(r,1).font={italic:true,size:9};r++;
+ FILTRO.forEach(f=>{const a=ws.getCell(r,1);a.value='☐';a.alignment={horizontal:'right'};a.font={size:12};const b=ws.getCell(r,2);b.value=f;b.font={size:10};b.alignment={wrapText:true};r++});
+ r++;secc('III. OBSERVACIONES DEL EVALUADOR');campo('Hallazgos, faltantes o motivos de improcedencia','',5);campo('Dictamen','Procedente / No procedente / Requiere información adicional');campo('Evaluó','Nombre, cargo, firma y fecha',2);
+ const buf=await wb.xlsx.writeBuffer();dl('Formato_Solicitud_fuera_CPM.xlsx',new Blob([buf]))}
+
 /* ============ ALERTAS ============ */
 function vAlertas(){
- let al=As().filter(a=>(!alFil.lv||a.nivel===alFil.lv)&&(!alFil.hosp||a.clues===alFil.hosp)&&(alFil.st==='todas'||(alFil.st==='abiertas'?a.estado!=='Cerrada':a.estado==='Cerrada')));
- al.sort((a,b)=>LV.indexOf(a.nivel)-LV.indexOf(b.nivel)||b.creado.localeCompare(a.creado));
- const cnt=lv=>As().filter(a=>a.nivel===lv&&a.estado!=='Cerrada').length;
+ const all=As(),ss=Ss(),tab=alFil.tab||'alertas',ai=a=>alertInsumo(a);
+ const cnt=lv=>all.filter(a=>a.nivel===lv&&a.estado!=='Cerrada').length;
+ const extA=all.filter(a=>a.estado!=='Cerrada'&&ai(a).criticidad==='Extrema').length,altA=all.filter(a=>a.estado!=='Cerrada'&&ai(a).criticidad==='Alta').length,pend=ss.filter(x=>x.estado==='Pendiente de evaluación').length;
+ const tipos=[...new Set(all.map(a=>ai(a).grupo||'Sin clasificar'))].sort(),crits=['Extrema','Alta','Media','Fuera de CPM','Sin criticidad CPM'];
+ const sel=(id,lab,opts,v,first)=>`<label>${lab}<select id="${id}"><option value="">${first}</option>${opts.map(o=>`<option value="${esc(o.v??o)}" ${String(o.v??o)===v?'selected':''}>${esc(o.t??o)}</option>`).join('')}</select></label>`;
+ let body='';
+ if(tab==='alertas'){
+  const al=all.filter(a=>{const i=ai(a);return(!alFil.lv||a.nivel===alFil.lv)&&(!alFil.hosp||a.clues===alFil.hosp)&&(!alFil.tipo||(i.grupo||'Sin clasificar')===alFil.tipo)&&(!alFil.crit||(i.criticidad||'Sin criticidad CPM')===alFil.crit)&&(alFil.st==='todas'||(alFil.st==='abiertas'?a.estado!=='Cerrada':a.estado==='Cerrada'))})
+   .sort((a,b)=>LV.indexOf(a.nivel)-LV.indexOf(b.nivel)||(CRIT_ORD[ai(a).criticidad]??3)-(CRIT_ORD[ai(b).criticidad]??3)||String(b.creado).localeCompare(String(a.creado)));
+  body=`<div class="card"><div class="filters">${sel('af_lv','Clasificación',LV,alFil.lv,'Todas')}<label>Estado<select id="af_st">${[['abiertas','Activas'],['cerradas','Cerradas'],['todas','Todas']].map(([v,t])=>`<option value="${v}" ${alFil.st===v?'selected':''}>${t}</option>`).join('')}</select></label>
+  ${sel('af_h','Hospital',visH().map(h=>({v:h.clues,t:h.nombre})),alFil.hosp,'Todos')}${sel('af_t','Tipo de insumo',tipos,alFil.tipo,'Todos')}${sel('af_c','Criticidad CPM',crits,alFil.crit,'Todas')}</div>
+  <details style="margin-top:10px"><summary style="cursor:pointer;font-size:13px;font-weight:600">Criterios de clasificación</summary><p class="hint">Puntaje = impacto asistencial (1–3) + falta de sustituto (0 o 3) + tiempo de desabasto (0–3) + capacidad de respuesta comprometida (0–3). Crítica ≥ 8, Alta 6–7, Moderada 4–5, Baja ≤ 3. El impacto de cada clave se toma de su criticidad CPM (Extrema = alto, Alta u oncológica = medio, Media = bajo). Toda clave de criticidad CPM Extrema se clasifica como mínimo en Alta. Los insumos fuera del CPM generan alerta con su solicitud justificada.</p></details></div>
+  <p class="hint">${al.length} alerta(s) con los filtros seleccionados${al.length>400?'; se muestran las primeras 400 (el Excel incluye todas)':''}.</p>
+  ${al.length?al.slice(0,400).map(a=>{const i=ai(a);return`<button class="al" data-a="${esc(a.id)}"><span class="chip lv-${a.nivel}">${a.nivel}</span><span><b>${esc(a.tipo)}</b>${i.criticidad?` <span class="chip ck-${cls(i.criticidad)}" style="font-size:10.5px">${esc(i.criticidad)}</span>`:''}<small>${esc(a.hospital)} · ${esc(a.servicio)} · ${esc(a.fecha)}${i.grupo?' · '+esc(i.grupo):''}</small><small>${esc(a.detalle)}</small></span><span class="chip ${a.estado==='Cerrada'?'st-Validado':a.estado==='En atención'?'st-En_captura':'st-Requiere_seguimiento'}">${esc(a.estado)}</span></button>`}).join(''):'<div class="empty">Sin alertas con los filtros seleccionados.</div>'}`}
+ else{const est=['Pendiente de evaluación','Procedente','No procedente','Requiere información adicional'];
+  const ls=ss.filter(x=>(!alFil.hosp||x.clues===alFil.hosp)&&(!alFil.sst||x.estado===alFil.sst)).sort((a,b)=>(a.estado==='Pendiente de evaluación'?0:1)-(b.estado==='Pendiente de evaluación'?0:1)||((b.datos?.urg==='Sí')-(a.datos?.urg==='Sí'))||String(b.fecha).localeCompare(String(a.fecha)));
+  body=`<div class="card"><div class="filters">${sel('af_h','Hospital',visH().map(h=>({v:h.clues,t:h.nombre})),alFil.hosp,'Todos')}${sel('af_ss','Estado',est,alFil.sst,'Todos')}</div><p class="hint">Solo se pueden registrar claves del catálogo de referencia «Claves por criticidad hospitales CPM 2027-2028». Todo insumo fuera del CPM requiere esta solicitud justificada, que evalúa la Coordinación Estatal (secciones II y III).</p></div>
+  ${ls.length?ls.map(x=>`<button class="al" data-s="${esc(x.id)}"><span class="chip ck-FCPM">Fuera de CPM</span><span><b>${esc(x.insumo)}</b> ${x.datos?.urg==='Sí'?'<span class="chip lv-Crítica" style="font-size:10.5px">Urgente</span>':''}<small>${esc(x.folio)} · ${esc(x.hospital)} · ${esc(x.servicio)} · ${esc(x.fecha)} · ${esc(x.grupo)}</small><small>${esc(x.datos?.indic||'')}</small></span><span class="chip ${solCls(x.estado)}">${esc(x.estado)}</span></button>`).join(''):'<div class="empty">No hay solicitudes de insumos fuera del CPM con estos filtros.</div>'}`}
  $('#main').innerHTML=ph('Alertas de Abasto','Generadas automáticamente al enviar cada cuestionario; seguimiento hasta cierre validado')+
- `<div class="kpis">${LV.map(l=>`<div class="kpi"><span><span class="chip lv-${l}">${l}</span> activas</span><b>${cnt(l)}</b></div>`).join('')}</div>
- <div class="card"><div class="filters"><label>Clasificación<select id="af_lv"><option value="">Todas</option>${LV.map(l=>`<option ${alFil.lv===l?'selected':''}>${l}</option>`).join('')}</select></label>
- <label>Estado<select id="af_st">${[['abiertas','Activas'],['cerradas','Cerradas'],['todas','Todas']].map(([v,t])=>`<option value="${v}" ${alFil.st===v?'selected':''}>${t}</option>`).join('')}</select></label>
- <label>Hospital<select id="af_h"><option value="">Todos</option>${CFG.hospitales.map(h=>`<option value="${esc(h.clues)}" ${alFil.hosp===h.clues?'selected':''}>${esc(h.nombre)}</option>`).join('')}</select></label></div>
- <details style="margin-top:10px"><summary style="cursor:pointer;font-size:13px;font-weight:600">Criterios de clasificación</summary><p class="hint">Puntaje = impacto asistencial (1–3) + falta de sustituto (0 o 3) + tiempo de desabasto (0–3) + capacidad de respuesta comprometida (0–3). Crítica ≥ 8, Alta 6–7, Moderada 4–5, Baja ≤ 3. Los dispositivos con abasto por debajo del umbral parametrizado (100% si no se ha definido) generan alerta.</p></details></div>
- ${al.length?al.map(a=>`<button class="al" data-a="${esc(a.id)}"><span class="chip lv-${a.nivel}">${a.nivel}</span><span><b>${esc(a.tipo)}</b><small>${esc(a.hospital)} · ${esc(a.servicio)} · ${esc(a.fecha)}</small><small>${esc(a.detalle)}</small></span><span class="chip ${a.estado==='Cerrada'?'st-Validado':a.estado==='En atención'?'st-En_captura':'st-Requiere_seguimiento'}">${esc(a.estado)}</span></button>`).join(''):'<div class="empty">Sin alertas con los filtros seleccionados.</div>'}`;
- $('#af_lv').onchange=e=>{alFil.lv=e.target.value;render()};$('#af_st').onchange=e=>{alFil.st=e.target.value;render()};$('#af_h').onchange=e=>{alFil.hosp=e.target.value;render()};
+ `<div class="kpis">${LV.map(l=>`<div class="kpi"><span><span class="chip lv-${l}">${l}</span> activas</span><b>${cnt(l)}</b></div>`).join('')}
+  <div class="kpi"><span><span class="chip ck-Extrema">Extrema</span> / <span class="chip ck-Alta">Alta</span> CPM activas</span><b>${extA} / ${altA}</b></div><div class="kpi"><span><span class="chip ck-FCPM">Fuera de CPM</span> por evaluar</span><b>${pend}</b><small>${ss.length} solicitud(es) en total</small></div></div>
+ <div class="row" style="justify-content:space-between;margin-bottom:12px"><div class="tabs" style="margin:0"><button data-tab="alertas" class="${tab==='alertas'?'on':''}">Alertas (${all.length})</button><button data-tab="sol" class="${tab==='sol'?'on':''}">Solicitudes fuera de CPM (${pend} por evaluar)</button></div>
+ <div class="row"><button class="btn pri" id="xl_al">Descargar Excel por criticidad</button><button class="btn" id="xl_fmt">Formato de solicitud fuera de CPM</button></div></div>`+body;
+ $$('[data-tab]').forEach(b=>b.onclick=()=>{alFil.tab=b.dataset.tab;render()});
+ [['af_lv','lv'],['af_st','st'],['af_h','hosp'],['af_t','tipo'],['af_c','crit'],['af_ss','sst']].forEach(([id,k])=>{const e=$('#'+id);if(e)e.onchange=()=>{alFil[k]=e.value;render()}});
+ $('#xl_al').onclick=alertasXLSX;$('#xl_fmt').onclick=solFormatoXLSX;
  $$('[data-a]').forEach(b=>b.onclick=()=>alertModal(store.alertas[b.dataset.a]));
+ $$('[data-s]').forEach(b=>b.onclick=()=>solEvalModal(store.solicitudes[b.dataset.s]));
 }
 function alertModal(a){
  const closed=a.estado==='Cerrada',v=isVal();
  openModal(`<h2>${esc(a.tipo)}</h2><div class="row" style="margin-bottom:10px"><span class="chip lv-${a.nivel}">${a.nivel} · puntaje ${a.score}</span><span class="chip st-${closed?'Validado':'En_captura'}">${esc(a.estado)}</span></div>
- <dl class="dl"><dt>Establecimiento</dt><dd>${esc(a.hospital)} (${esc(a.clues)}) · ${esc(a.region)}</dd><dt>Servicio</dt><dd>${esc(a.servicio)}</dd><dt>Fecha del reporte</dt><dd>${esc(a.fecha)} · folio ${esc(a.folio)}</dd><dt>Detalle</dt><dd>${esc(a.detalle)}</dd>
+ <dl class="dl"><dt>Establecimiento</dt><dd>${esc(a.hospital)} (${esc(a.clues)}) · ${esc(a.region)}</dd><dt>Servicio</dt><dd>${esc(a.servicio)}</dd><dt>Fecha del reporte</dt><dd>${esc(a.fecha)} · folio ${esc(a.folio)}</dd><dt>Detalle</dt><dd>${esc(a.detalle)}</dd>${(()=>{const i=alertInsumo(a);return i.clave||i.nombre?`<dt>Insumo</dt><dd>${esc(i.clave)} ${esc(i.nombre)} · ${esc(i.grupo||'')}${i.criticidad?' · criticidad '+esc(i.criticidad):''}${i.categoria?' · '+esc(i.categoria):''}</dd>`:''})()}
  <dt>Criterios</dt><dd>Impacto ${a.criterios?.impacto} · Sustitución ${a.criterios?.sust} · Tiempo ${a.criterios?.tiempo} · Respuesta ${a.criterios?.respuesta}</dd></dl>
  <div class="g2c" style="margin-top:14px"><label>Responsable asignado<input id="a_r" value="${esc(a.responsable)}" ${closed?'disabled':''}></label><label>Fecha compromiso<input type="date" id="a_f" value="${esc(a.fechaCompromiso)}" ${closed?'disabled':''}></label>
  <label class="span4">Acciones inmediatas<textarea id="a_ac" ${closed?'disabled':''}>${esc(a.acciones)}</textarea></label><label class="span4">Evidencia documental (descripción, número de oficio, vale o remisión)<textarea id="a_ev" ${closed?'disabled':''}>${esc(a.evidencia)}</textarea></label></div>
  <h3 style="margin-top:14px">Seguimiento</h3><ul style="font-size:13px;padding-left:18px">${(a.seguimiento||[]).map(s=>`<li>${esc(fmtDT(s.fecha))} · ${esc(perfName(s.por))}: ${esc(s.nota)}</li>`).join('')||'<li>Sin notas.</li>'}</ul>
  ${closed?`<p><b>Cierre validado:</b> ${esc(fmtDT(a.cierre?.fecha))} por ${esc(perfName(a.cierre?.por))} — ${esc(a.cierre?.nota)}</p>`:`<label>Nueva nota de seguimiento<input id="a_n"></label>
  ${v?'<label style="margin-top:10px">Resumen de cierre (requerido para cerrar)<textarea id="a_c"></textarea></label>':''}`}
- <div class="row" style="margin-top:14px">${closed?'':`<button class="btn pri" id="a_s">Guardar seguimiento</button>${v?'<button class="btn gold" id="a_x">Cerrar alerta con validación</button>':''}`}<button class="btn" data-close>Cerrar</button></div>`,()=>{
+ <div class="row" style="margin-top:14px">${closed||RO()?'':`<button class="btn pri" id="a_s">Guardar seguimiento</button>${v?'<button class="btn gold" id="a_x">Cerrar alerta con validación</button>':''}`}<button class="btn" data-close>Cerrar</button></div>`,()=>{
   const upd=async(close)=>{const o=clone(a);o.responsable=$('#a_r').value.trim();o.fechaCompromiso=$('#a_f').value;o.acciones=$('#a_ac').value.trim();o.evidencia=$('#a_ev').value.trim();
    const n=$('#a_n').value.trim();if(n)o.seguimiento=[...(o.seguimiento||[]),{fecha:new Date().toISOString(),por:uid||'local',nota:n}];
    if(o.estado==='Abierta'&&(o.responsable||o.acciones))o.estado='En atención';
@@ -845,8 +1056,8 @@ function aggr(recs){
  const g=(f,k)=>sum(recs,r=>r.q3?.[f]?.[k]);const both=k=>sum(recs,r=>sum([r.q3?.med,r.q3?.mc],x=>x?.[k]));
  const ds=recs.flatMap(r=>r.dispositivos||[]);
  return{med:pct(g('med','B'),g('med','A')),mc:pct(g('mc','B'),g('mc','A')),comp:pct(both('D'),both('A')),emerg:pct(sum(ds,d=>d.B),sum(ds,d=>d.A)),
-  crit:sum(recs,r=>indic(r).crit)||0,sin:sum(recs,r=>indic(r).sinSust)||0,afect:new Set(recs.filter(r=>(r.q1&&r.q1!=='no')||(r.eventos||[]).length).map(r=>r.clues+'|'+r.servicio)).size,
-  dif:sum(recs,r=>indic(r).dif)||0,canc:sum(recs,r=>indic(r).canc)||0,n:recs.length}}
+  crit:sum(recs,r=>indic(r).crit)||0,sin:sum(recs,r=>indic(r).sinSust)||0,afect:new Set(recs.filter(r=>(r.q1&&r.q1!=='no')||(indic(r).dif+indic(r).canc)>0).map(r=>r.clues+'|'+r.servicio)).size,
+  dif:sum(recs,r=>indic(r).dif)||0,canc:sum(recs,r=>indic(r).canc)||0,fcpm:recs.reduce((t,r)=>t+(r.claves||[]).filter(k=>k.fueraCPM).length,0),ext:new Set(recs.flatMap(r=>(r.claves||[]).filter(k=>claveCrit(k)==='Extrema').map(k=>k.clave))).size,alt:new Set(recs.flatMap(r=>(r.claves||[]).filter(k=>claveCrit(k)==='Alta').map(k=>k.clave))).size,n:recs.length}}
 function cobertura(){const hs=hospsF(),all=recsF(true);let t=0,c=0,hv=0;hs.forEach(h=>{let ok=0,val=0;const sv=h.cartera.filter(s=>!FL.serv||s===FL.serv);sv.forEach(s=>{t++;const l=latestIn(all,h.clues,s);if(l&&COMPLETOS.includes(l.estado)){c++;ok++;if(l.estado==='Validado')val++}});if(ok&&val===ok)hv++});return{serv:pct(c,t),hosp:pct(hv,hs.length),c,t,hv,hn:hs.length}}
 function freqDist(recs,k){const m={};recs.forEach(r=>{const v=r[k]==='Otro'?'Otro':r[k];if(v)m[v]=(m[v]||0)+1});return m}
 function vInd(){
@@ -855,7 +1066,7 @@ function vInd(){
  hospsF().forEach(h=>h.cartera.filter(s=>!FL.serv||s===FL.serv).forEach(s=>{const l=latestIn(all,h.clues,s);clc[l?clasif(l):'Información pendiente']++}));
  const fq=(k)=>{const d=freqDist(recs,k),t=Object.values(d).reduce((x,y)=>x+y,0);return FREQ.map(f=>`<div class="hbar"><span>${esc(f.replace('Diariamente, ','Diario, '))}</span><span class="tr"><i style="width:${t?(d[f]||0)/t*100:0}%"></i></span><span class="n">${d[f]||0}</span></div>`).join('')};
  const K=[['1. Surtimiento de medicamentos',fp(a.med),sem(a.med,U.surtSuf,U.surtInsuf)],['2. Surtimiento de material de curación',fp(a.mc),sem(a.mc,U.surtSuf,U.surtInsuf)],['3. Surtimiento completo',fp(a.comp),sem(a.comp,U.surtSuf,U.surtInsuf)],['4. Disponibilidad de insumos de emergencia',fp(a.emerg),sem(a.emerg,U.emergSuf,null)],
-  ['5. Claves críticas faltantes',a.crit,''],['6. Claves sin sustitución',a.sin,''],['7. Servicios afectados',a.afect,''],['8. Eventos de diferimiento',a.dif,''],['9. Eventos de cancelación',a.canc,''],['11. Servicios con cuestionario completado',fp(cv.serv),''],['12. Hospitales con información validada',fp(cv.hosp),'']];
+  ['5. Claves críticas faltantes',a.crit,''],['6. Claves sin sustitución',a.sin,''],['7. Servicios afectados',a.afect,''],['8. Eventos de diferimiento',a.dif,''],['9. Eventos de cancelación',a.canc,''],['11. Servicios con cuestionario completado',fp(cv.serv),''],['12. Hospitales con información validada',fp(cv.hosp),''],['13. Claves de criticidad extrema / alta en desabasto',a.ext+' / '+a.alt,''],['14. Insumos agregados fuera de CPM',a.fcpm,'']];
  const dims={hospital:r=>r.hospital,servicio:r=>r.servicio,region:r=>r.region,nivel:r=>r.nivel};
  const groups={};recs.forEach(r=>{const k=dims[indDim](r);(groups[k]=groups[k]||[]).push(r)});
  const gk=Object.keys(groups).sort((x,y)=>indDim==='hospital'?(groups[x][0].nivel.localeCompare(groups[y][0].nivel)||x.localeCompare(y)):x.localeCompare(y));
@@ -906,27 +1117,34 @@ const REPS=[
  ['emerg','Disponibilidad de dispositivos de emergencia','Carro de reanimación, caja obstétrica y código infarto.'],
  ['hist','Histórico de surtimiento','Serie por periodo de los porcentajes de surtimiento.'],
  ['comp','Comparativo entre hospitales','Indicadores por establecimiento agrupados por nivel de atención.'],
- ['alert','Alertas y seguimiento','Alertas generadas, responsables, compromisos y estado.'],
+ ['critext','Insumos de criticidad extrema y alta','Consolidado por clave CNIS: hospitales y servicios afectados, días en desabasto, cantidad requerida y alertas activas.'],
+ ['fcpm','Solicitudes de insumos fuera del CPM','Solicitudes justificadas, criterios de procedencia cumplidos y dictamen.'],
+ ['alert','Alertas y seguimiento','Alertas generadas con insumo, criticidad CPM, responsables, compromisos y estado.'],
  ['ejec','Informe ejecutivo para la Coordinación Estatal','Síntesis de indicadores, alertas críticas y servicios prioritarios.']];
 function buildRep(k){
  const recs=recsF(),U=CFG.umbrales,rows=[];let cols=[];
- const agRow=(n,x)=>[n,x.n,fp(x.med),fp(x.mc),fp(x.comp),fp(x.emerg),x.crit,x.sin,x.afect,x.dif,x.canc];
- const agCols=['Agrupador','Cuestionarios','Surt. medicamentos','Surt. material curación','Surt. completo','Insumos emergencia','Claves críticas','Sin sustituto','Servicios afectados','Diferimientos','Cancelaciones'];
+ const agRow=(n,x)=>[n,x.n,fp(x.med),fp(x.mc),fp(x.comp),fp(x.emerg),x.crit,x.ext,x.alt,x.sin,x.fcpm,x.afect,x.dif,x.canc];
+ const agCols=['Agrupador','Cuestionarios','Surt. medicamentos','Surt. material curación','Surt. completo','Insumos emergencia','Claves críticas','Claves Extrema CPM','Claves Alta CPM','Sin sustituto','Fuera de CPM','Servicios afectados','Diferimientos','Cancelaciones'];
  const grp=f=>{const g={};recs.forEach(r=>{(g[f(r)]=g[f(r)]||[]).push(r)});return g};
  if(k==='diag'||k==='ejec'){cols=agCols;rows.push(agRow('ESTATAL',aggr(recs)));const gr=grp(r=>r.region);REG.forEach(x=>rows.push(agRow(x,aggr(gr[x]||[]))));const gn=grp(r=>r.nivel);Object.keys(gn).forEach(x=>rows.push(agRow(x,aggr(gn[x]))))}
  else if(k==='hosp'||k==='comp'){cols=['Nivel',...agCols];const g=grp(r=>r.hospital);Object.keys(g).sort((a,b)=>g[a][0].nivel.localeCompare(g[b][0].nivel)||a.localeCompare(b)).forEach(x=>rows.push([g[x][0].nivel,...agRow(x,aggr(g[x]))]))}
- else if(k==='serv'){cols=['Hospital','Servicio','Fecha','Estado','Clasificación','Surt. med.','Surt. mat. cur.','Surt. completo','Emergencias','Claves críticas','Eventos'];const all=recsF(true);hospsF().forEach(h=>h.cartera.forEach(s=>{if(FL.serv&&s!==FL.serv)return;const l=latestIn(all,h.clues,s);const i=l?indic(l):{};rows.push([h.nombre,s,l?.fecha||'',l?.estado||'Pendiente',l?clasif(l):'Información pendiente',fp(i.cMed),fp(i.cMc),fp(i.eGlob),fp(i.emerg),i.crit??'',l?(l.eventos||[]).length:''])}))}
- else if(k==='claves'){cols=['Fecha','Hospital','Servicio','Grupo','Clave','Descripción','Presentación','Existencia','Consumo prom.','Necesidad','Días sin disp.','Prioridad','Sustituto','Desc. sustituto','Impacto','Justificación'];recs.flatMap(r=>(r.claves||[]).map(c=>({r,c}))).sort((a,b)=>critScore(b.c)-critScore(a.c)).forEach(({r,c})=>rows.push([r.fecha,r.hospital,r.servicio,c.grupo,c.clave,c.desc,c.pres,c.exist??'',c.cons??'',c.nec??'',c.dias??'',c.prio,c.sust,c.sustd,c.imp,c.just]))}
- else if(k==='afect'){cols=['Fecha','Hospital','Servicio','Desabasto (P1)','Claves faltantes','Sin sustituto','Eventos','Tipo de evento','Personas afectadas','Contingencia'];recs.filter(r=>(r.q1&&r.q1!=='no')||(r.eventos||[]).length).forEach(r=>rows.push([r.fecha,r.hospital,r.servicio,{no:'No',med:'Medicamentos',mc:'Material de curación',ambos:'Ambos'}[r.q1]||'',(r.claves||[]).length,indic(r).sinSust,(r.eventos||[]).length,(r.eventos||[]).map(e=>e.tipo+' - '+e.atencion).join(' | '),sum(r.eventos||[],e=>e.personas)??0,(r.eventos||[]).map(e=>e.medida).filter(Boolean).join(' | ')]))}
+ else if(k==='serv'){cols=['Hospital','Servicio','Fecha','Estado','Clasificación','Surt. med.','Surt. mat. cur.','Surt. completo','Emergencias','Claves críticas','Eventos'];const all=recsF(true);hospsF().forEach(h=>h.cartera.forEach(s=>{if(FL.serv&&s!==FL.serv)return;const l=latestIn(all,h.clues,s);const i=l?indic(l):{};rows.push([h.nombre,s,l?.fecha||'',l?.estado||'Pendiente',l?clasif(l):'Información pendiente',fp(i.cMed),fp(i.cMc),fp(i.eGlob),fp(i.emerg),i.crit??'',l?(i.dif+i.canc):''])}))}
+ else if(k==='claves'){cols=['Fecha','Hospital','Servicio','Grupo','Categoría','Clave CNIS','Insumo','Descripción','Criticidad CPM','Oncológica','Prioridad','Cantidad requerida','Días en desabasto','Sustituto'];recs.flatMap(r=>(r.claves||[]).map(c=>({r,c}))).sort((a,b)=>critScore(b.c)-critScore(a.c)).forEach(({r,c})=>rows.push([r.fecha,r.hospital,r.servicio,c.grupo,c.categoria||'',c.clave,c.nombre||'',c.desc,c.criticidad||'',c.onco?'Sí':'No',c.prio,c.nec??'',c.dias??'',c.sust]))}
+ else if(k==='afect'){cols=['Fecha','Hospital','Servicio','Desabasto (P1)','Claves faltantes','Sin sustituto','Eventos diferidos','Eventos cancelados','Detalle de eventos','Contingencia','Intervención inmediata'];recs.filter(r=>(r.q1&&r.q1!=='no')||(indic(r).dif+indic(r).canc)>0).forEach(r=>{const i=indic(r);
+  const det=r.q5?EVT.filter(([k])=>r.q5.items?.[k]).map(([k,t])=>evtLab(r,k,t)+': '+(r.q5.items[k].dif||0)+' dif. / '+(r.q5.items[k].canc||0)+' canc.').join(' | '):(r.eventos||[]).map(e=>e.tipo+' - '+e.atencion).join(' | ');
+  rows.push([r.fecha,r.hospital,r.servicio,{no:'No',med:'Medicamentos',mc:'Material de curación',ambos:'Ambos'}[r.q1]||'',(r.claves||[]).length,i.sinSust,i.dif,i.canc,det,r.q5?r.q5.contingencia:(r.eventos||[]).map(e=>e.medida).filter(Boolean).join(' | '),r.q5?r.q5.inmed:''])})}
  else if(k==='emerg'){cols=['Fecha','Hospital','Servicio','Dispositivo','Claves necesarias (A)','Disponibles y suficientes (B)','Abasto %','Resultado','Responsable','Faltantes','Observaciones'];recs.forEach(r=>(r.dispositivos||[]).forEach(d=>rows.push([d.fecha||r.fecha,r.hospital,r.servicio,d.n,d.A??'',d.B??'',d.A===0?'N/A':fp(pct(d.B,d.A)),d.res,d.resp,d.falt,d.obs])))}
  else if(k==='hist'){cols=['Periodo','Cuestionarios','Surt. medicamentos','Surt. material curación','Surt. completo','Insumos emergencia'];const g={};recs.forEach(r=>{const b=bucket(r.fecha);(g[b]=g[b]||[]).push(r)});Object.keys(g).sort().forEach(b=>{const x=aggr(g[b]);rows.push([b,x.n,fp(x.med),fp(x.mc),fp(x.comp),fp(x.emerg)])})}
- else if(k==='alert'){cols=['Fecha','Clasificación','Tipo','Hospital','Servicio','Detalle','Estado','Responsable','Fecha compromiso','Acciones','Evidencia','Cierre'];const[a,b]=range();const hs=new Set(hospsF().map(h=>h.clues));As().filter(x=>hs.has(x.clues)&&x.fecha>=a&&x.fecha<=b).sort((x,y)=>LV.indexOf(x.nivel)-LV.indexOf(y.nivel)).forEach(x=>rows.push([x.fecha,x.nivel,x.tipo,x.hospital,x.servicio,x.detalle,x.estado,x.responsable,x.fechaCompromiso,x.acciones,x.evidencia,x.cierre?fmtDT(x.cierre.fecha)+' '+x.cierre.nota:'']))}
+ else if(k==='critext'){cols=['Criticidad CPM','Clave CNIS','Insumo','Tipo','Categoría','Oncológica','Hospitales afectados','Hospitales','Servicios afectados','Reportes','Último reporte','Días máx.','Días prom.','Cantidad requerida vigente','Sin sustituto','Alertas activas (críticas)'];critAgg(recs,['Extrema','Alta']).forEach(x=>rows.push([x.crit,x.clave,x.nombre,x.grupo,x.cat,x.onco?'Sí':'No',x.nHosp,x.hospList,x.nServ,x.n,x.ult,x.diasMax,x.diasProm,x.cantAct,x.sinS,x.alAct+' ('+x.alCrit+')']))}
+ else if(k==='fcpm'){cols=['Folio','Fecha','Hospital','Servicio','Tipo','Insumo','Concentración','Presentación','Diagnóstico','Indicación','Urgencia','Solicita','Cantidad','Días','Estado','Criterios (de 8)','Observaciones'];const[a0,b0]=range();const hs0=new Set(hospsF().map(h=>h.clues));Ss().filter(x=>hs0.has(x.clues)&&x.fecha>=a0&&x.fecha<=b0).forEach(x=>{const d=x.datos||{},ev=x.evaluacion||{};rows.push([x.folio,x.fecha,x.hospital,x.servicio,x.grupo,d.nombre||x.insumo,d.conc,d.pres,d.diag,d.indic,d.urg,d.solicita,x.cant??'',x.dias??'',x.estado,ev.checks?ev.checks.filter(Boolean).length:'',ev.obs||''])})}
+ else if(k==='alert'){cols=['Fecha','Clasificación','Tipo','Hospital','Servicio','Tipo de insumo','Clave CNIS','Insumo','Criticidad CPM','Detalle','Estado','Responsable','Fecha compromiso','Acciones','Evidencia','Cierre'];const[a,b]=range();const hs=new Set(hospsF().map(h=>h.clues));As().filter(x=>hs.has(x.clues)&&x.fecha>=a&&x.fecha<=b).sort((x,y)=>LV.indexOf(x.nivel)-LV.indexOf(y.nivel)).forEach(x=>{const ii=alertInsumo(x);rows.push([x.fecha,x.nivel,x.tipo,x.hospital,x.servicio,ii.grupo||'',ii.clave||'',ii.nombre||'',ii.criticidad||'',x.detalle,x.estado,x.responsable,x.fechaCompromiso,x.acciones,x.evidencia,x.cierre?fmtDT(x.cierre.fecha)+' '+x.cierre.nota:''])})}
  const[a,b]=range();return{title:REPS.find(r=>r[0]===k)[1],sub:`Periodo ${a} a ${b} · ${hospsF().length} establecimiento(s)${FL.serv?' · '+FL.serv:''} · generado ${fmtDT(new Date().toISOString())}`,cols,rows:rows.map(r=>r.map(c=>c==null?'':String(c)))}
 }
 function vRep(){
  $('#main').innerHTML=ph('Reportes','Descarga en Excel, PDF o CSV con los filtros seleccionados')+filtersHTML()+(DL?'':'<div class="warn">Las descargas no están disponibles en esta vista. Abra la aplicación en claude.ai desde un navegador.</div>')+
- `<div class="rep">${REPS.map(([k,t,d])=>`<div class="card"><h3 style="margin:0">${t}</h3><p>${d}</p><div class="row"><button class="btn sm pri" data-x="${k}" data-fmt="xlsx">Excel</button><button class="btn sm" data-x="${k}" data-fmt="pdf">PDF</button><button class="btn sm" data-x="${k}" data-fmt="csv">CSV</button></div></div>`).join('')}</div>`;
- bindFilters();$$('[data-x]').forEach(b=>b.onclick=()=>exportRep(b.dataset.x,b.dataset.fmt));
+ `<div class="card" style="border-color:var(--gold)"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Excel de alertas clasificado por criticidad</h3><p class="hint">Libro con hojas por clasificación (Crítica, Alta, Moderada, Baja), consolidado y detalle de insumos de criticidad CPM extrema y alta, y solicitudes fuera de CPM. Cada hoja trae filtros por hospital, tipo de insumo y criticidad.</p></div><button class="btn pri" id="rep_xl">Descargar Excel</button></div></div>
+ <div class="rep">${REPS.map(([k,t,d])=>`<div class="card"><h3 style="margin:0">${t}</h3><p>${d}</p><div class="row"><button class="btn sm pri" data-x="${k}" data-fmt="xlsx">Excel</button><button class="btn sm" data-x="${k}" data-fmt="pdf">PDF</button><button class="btn sm" data-x="${k}" data-fmt="csv">CSV</button></div></div>`).join('')}</div>`;
+ bindFilters();$('#rep_xl').onclick=alertasXLSX;$$('[data-x]').forEach(b=>b.onclick=()=>exportRep(b.dataset.x,b.dataset.fmt));
 }
 async function dl(name,data){if(!DL){toast('Descargas no disponibles en esta vista.');return}try{await DL.save({filename:name,data})}catch(e){if(e?.code!=='declined')toast('No se pudo descargar ('+(e?.code||'error')+').')}}
 function fname(t,ext){return'SESTAH_'+slug(t)+'_'+today()+'.'+ext}
@@ -937,21 +1155,24 @@ function exportRep(k,f){
  if(k==='ejec')return ejecPDF(R);
  const d=pdfDoc(R.title,R.sub,'landscape');d.autoTable({head:[R.cols],body:R.rows.length?R.rows:[[ 'Sin registros en el periodo' ]],startY:34,styles:{fontSize:7.5,cellPadding:1.6},headStyles:{fillColor:[97,18,50]},alternateRowStyles:{fillColor:[248,244,242]},margin:{left:10,right:10}});pdfFoot(d);dl(fname(R.title,'pdf'),d.output('arraybuffer'));
 }
+let EMB=null;fetch('emblema-128.png').then(r=>r.ok?r.blob():null).then(b=>{if(!b)return;const fr=new FileReader();fr.onload=()=>EMB=fr.result;fr.readAsDataURL(b)}).catch(()=>{});
 function pdfDoc(t,sub,o){const{jsPDF}=window.jspdf;const d=new jsPDF({orientation:o,unit:'mm',format:'letter'});const W=d.internal.pageSize.getWidth();
- d.setFillColor(58,12,28);d.rect(0,0,W,15,'F');d.setFillColor(188,149,92);d.rect(0,15,W,1.2,'F');d.setTextColor(255);d.setFont('helvetica','bold');d.setFontSize(11);d.text('IMSS-BIENESTAR  ·  Coordinación Estatal Yucatán',10,7);
- d.setFont('helvetica','normal');d.setFontSize(8);d.text('Departamento de Supervisión y Desarrollo en Salud  ·  Sistema Estatal de Supervisión Territorial del Abasto (SESTAH)',10,12);
+ d.setFillColor(58,12,28);d.rect(0,0,W,15,'F');d.setFillColor(188,149,92);d.rect(0,15,W,1.2,'F');const X=EMB?22:10;if(EMB){d.setFillColor(246,239,227);d.circle(13,8.2,7.6,'F');try{d.addImage(EMB,'PNG',6.6,1.8,12.8,12.8)}catch(e){}}d.setTextColor(255);d.setFont('helvetica','bold');d.setFontSize(11);d.text('IMSS-BIENESTAR  ·  Coordinación Estatal Yucatán',X,7);
+ d.setFont('helvetica','normal');d.setFontSize(8);d.text('Departamento de Supervisión y Desarrollo en Salud  ·  Sistema Estatal de Supervisión Territorial del Abasto (SESTAH)',X,12);
  d.setTextColor(97,18,50);d.setFont('helvetica','bold');d.setFontSize(14);d.text(t,10,24);d.setTextColor(90);d.setFont('helvetica','normal');d.setFontSize(8.5);d.text(sub||'',10,29);d.setTextColor(30);return d}
 function pdfFoot(d){const n=d.getNumberOfPages(),W=d.internal.pageSize.getWidth(),Hh=d.internal.pageSize.getHeight();for(let i=1;i<=n;i++){d.setPage(i);d.setFontSize(7.5);d.setTextColor(120);d.text('Documento generado por SESTAH. No contiene datos personales de pacientes.',10,Hh-6);d.text('Página '+i+' de '+n,W-10,Hh-6,{align:'right'})}}
 function ejecPDF(R){
  if(!window.jspdf){toast('Biblioteca PDF no disponible.');return}
  const recs=recsF(),a=aggr(recs),cv=cobertura(),d=pdfDoc('Informe ejecutivo del abasto hospitalario',R.sub,'portrait');let y=38;
- const kp=[['Surtimiento de medicamentos',fp(a.med)],['Surtimiento de material de curación',fp(a.mc)],['Surtimiento completo',fp(a.comp)],['Insumos de emergencia',fp(a.emerg)],['Servicios con cuestionario completado',fp(cv.serv)+` (${cv.c}/${cv.t})`],['Hospitales con información validada',fp(cv.hosp)+` (${cv.hv}/${cv.hn})`],['Claves críticas faltantes',String(a.crit)],['Claves sin sustitución',String(a.sin)],['Servicios afectados',String(a.afect)],['Diferimientos / cancelaciones',a.dif+' / '+a.canc]];
+ const kp=[['Surtimiento de medicamentos',fp(a.med)],['Surtimiento de material de curación',fp(a.mc)],['Surtimiento completo',fp(a.comp)],['Insumos de emergencia',fp(a.emerg)],['Servicios con cuestionario completado',fp(cv.serv)+` (${cv.c}/${cv.t})`],['Hospitales con información validada',fp(cv.hosp)+` (${cv.hv}/${cv.hn})`],['Claves críticas faltantes',String(a.crit)],['Claves de criticidad CPM extrema / alta',a.ext+' / '+a.alt],['Insumos agregados fuera de CPM',String(a.fcpm)],['Claves sin sustitución',String(a.sin)],['Servicios afectados',String(a.afect)],['Diferimientos / cancelaciones',a.dif+' / '+a.canc]];
  d.autoTable({head:[['Indicador','Valor']],body:kp,startY:y,styles:{fontSize:9},headStyles:{fillColor:[97,18,50]},columnStyles:{1:{halign:'right',fontStyle:'bold'}},margin:{left:12,right:12}});y=d.lastAutoTable.finalY+8;
  const crit=As().filter(x=>x.estado!=='Cerrada'&&(x.nivel==='Crítica'||x.nivel==='Alta')).sort((p,q)=>LV.indexOf(p.nivel)-LV.indexOf(q.nivel)).slice(0,15);
  d.setFont('helvetica','bold');d.setFontSize(11);d.setTextColor(97,18,50);d.text('Alertas críticas y altas activas',12,y);
  d.autoTable({head:[['Nivel','Hospital','Servicio','Tipo','Responsable']],body:crit.length?crit.map(x=>[x.nivel,x.hospital,x.servicio,x.tipo,x.responsable||'Sin asignar']):[['—','Sin alertas activas de nivel crítico o alto','','','']],startY:y+3,styles:{fontSize:8},headStyles:{fillColor:[97,18,50]},margin:{left:12,right:12}});y=d.lastAutoTable.finalY+8;
  d.setFont('helvetica','bold');d.setFontSize(11);d.setTextColor(97,18,50);d.text('Indicadores por región operativa y nivel de atención',12,y);
  d.autoTable({head:[['Agrupador','Cuest.','Med.','Mat. cur.','Completo','Emerg.','Críticas']],body:R.rows.map(r=>[r[0],r[1],r[2],r[3],r[4],r[5],r[6]]),startY:y+3,styles:{fontSize:8},headStyles:{fillColor:[97,18,50]},margin:{left:12,right:12}});
+ y=d.lastAutoTable.finalY+8;if(y>235){d.addPage();y=30}d.setFont('helvetica','bold');d.setFontSize(11);d.setTextColor(97,18,50);d.text('Insumos de criticidad extrema y alta con mayor afectación',12,y);
+ const ea=critAgg(recs,['Extrema','Alta']).slice(0,15);d.autoTable({head:[['Criticidad','Clave','Insumo','Hosp.','Serv.','Días máx.','Sin sust.']],body:ea.length?ea.map(x=>[x.crit,x.clave,x.nombre,x.nHosp,x.nServ,x.diasMax,x.sinS]):[['—','Sin reportes de criticidad extrema o alta','','','','','']],startY:y+3,styles:{fontSize:8},headStyles:{fillColor:[97,18,50]},margin:{left:12,right:12}});
  pdfFoot(d);dl(fname('Informe ejecutivo','pdf'),d.output('arraybuffer'));
 }
 function constPDF(r){
@@ -984,17 +1205,22 @@ function vAdmin(){
  <ul id="mlist" style="padding-left:18px;font-size:14px">${((CFG.modulos||{})[modServ]||[]).map((q,i)=>`<li>${esc(q.texto)} <small>(${{sino:'Sí/No',num:'Número',texto:'Texto'}[q.tipo]})</small> ${ed?`<button class="lnk" data-mq="${i}">Quitar</button>`:''}</li>`).join('')||'<li>Sin preguntas adicionales.</li>'}</ul>
  ${ed?`<div class="row"><input id="mq_t" placeholder="Texto de la pregunta" style="max-width:420px"><select id="mq_k" style="max-width:150px"><option value="sino">Sí/No</option><option value="num">Número</option><option value="texto">Texto</option></select><button class="btn sm" id="mq_a">Agregar pregunta</button></div>`:''}</div>
  <div class="card"><h3>Perfiles registrados</h3><table class="stack"><thead><tr><th>Nombre</th><th>Cargo</th><th>Rol</th><th>Región</th></tr></thead><tbody>${Object.values(store.perfiles).map(p=>`<tr><td>${esc(p.nombre)}</td><td>${esc(p.cargo)}</td><td>${esc(p.rol)}</td><td>${esc(p.region)}</td></tr>`).join('')||'<tr><td colspan="4">Sin perfiles.</td></tr>'}</tbody></table></div>
- ${canCfg()&&mode!=='db'?`<div class="card" style="border-color:var(--g2)"><h3>Reinicio de datos para inicio de operación</h3><p class="hint">Elimina de forma permanente todos los cuestionarios y alertas capturados, incluidas las pruebas (${Qs().length} cuestionarios y ${As().length} alertas en este momento). Conserva carteras de servicios, matriz, umbrales, módulos y catálogo de insumos. No se puede deshacer: descargue antes el respaldo si lo necesita.</p>
+ ${mode==='net'&&canAdmin?`<div class="card"><h3>Claves de acceso por perfil</h3><p class="hint">Administración y Supervisión usan las variables SESTAH_CLAVE_ADMIN y SESTAH_CLAVE de Netlify. Aquí se generan las claves de <b>Monitor estatal</b> (consulta y descarga de informes, sin ediciones) y de <b>Jefatura de enfermería</b> por hospital (consulta y captura solo de su hospital). Generar una clave nueva revoca la anterior del mismo perfil y hospital.</p>
+ <div class="row" style="margin:12px 0"><button class="btn pri" id="acc_mon">Generar clave de Monitor estatal</button></div>
+ <div class="row"><select id="acc_h" style="max-width:440px">${CFG.hospitales.map(h=>`<option value="${esc(h.clues)}">${esc(h.nombre)}</option>`).join('')}</select><button class="btn" id="acc_enf">Generar clave de Jefatura de enfermería</button></div>
+ <div id="acc_list" style="margin-top:12px"><p class="hint">Consultando claves vigentes…</p></div></div>`:''}
+ ${canCfg()&&mode!=='db'?`<div class="card" style="border-color:var(--g2)"><h3>Reinicio de datos para inicio de operación</h3><p class="hint">Elimina de forma permanente todos los cuestionarios, alertas y solicitudes fuera de CPM capturados, incluidas las pruebas (${Qs().length} cuestionarios y ${As().length} alertas en este momento). Conserva carteras de servicios, matriz, umbrales, módulos y catálogo de insumos. No se puede deshacer: descargue antes el respaldo si lo necesita.</p>
  <label class="opt" style="max-width:560px;margin-top:8px"><input type="checkbox" id="rs_p">Eliminar también los perfiles registrados (cada persona volverá a registrarse al entrar)</label>
  <label style="max-width:360px;margin-top:10px">Escriba BORRAR para confirmar<input id="rs_c" autocomplete="off"></label><button class="btn pri" id="rs_go" style="margin-top:10px">Eliminar capturas y alertas</button></div>`:''}
  <div class="card"><h3>Respaldo y capacidad</h3><p class="hint">${Qs().length} cuestionarios y ${As().length} alertas cargados en esta vista. El almacenamiento admite hasta 25,000 documentos; programe respaldos periódicos.</p><div class="row"><button class="btn sm" id="bk">Descargar respaldo completo (JSON)</button>${mode==='net'?'<button class="btn sm" id="ko">Cerrar sesión en este equipo</button>':''}</div></div>`;
  $('#ko')&&($('#ko').onclick=()=>{lsSet('sestah_clave','');location.reload()});
+ $('#acc_mon')&&($('#acc_mon').onclick=()=>accesoCrear('monitor',null));$('#acc_enf')&&($('#acc_enf').onclick=()=>accesoCrear('enfermeria',$('#acc_h').value));if($('#acc_list'))accesosLoad();
  $('#rs_go')&&($('#rs_go').onclick=async()=>{if($('#rs_c').value.trim()!=='BORRAR'){toast('Escriba BORRAR para confirmar.');return}
   const perf=$('#rs_p').checked;$('#rs_go').disabled=true;
   if(mode==='net'){const r=await fetch('/api/reset',{method:'POST',headers:{'content-type':'application/json','x-sestah-clave':netKey},body:JSON.stringify({confirmacion:'BORRAR',perfiles:perf})}).catch(()=>null);
    const j=r?await r.json().catch(()=>({})):{};if(!r||!r.ok){toast('No se pudo reiniciar: '+(j.error||'sin conexión'));$('#rs_go').disabled=false;return}
    try{netApply(await netFetch(false))}catch(e){}toast('Datos reiniciados: '+j.eliminados+' registros eliminados.')}
-  else{store.cuestionarios={};store.alertas={};if(perf)store.perfiles={};saveLocal();toast('Datos locales reiniciados.')}
+  else{store.cuestionarios={};store.alertas={};store.solicitudes={};if(perf)store.perfiles={};saveLocal();toast('Datos locales reiniciados.')}
   perfAsked=false;render();askPerf()});
  $('#ad_pf').onclick=perfModal;
  $('#bk').onclick=()=>dl('SESTAH_respaldo_'+today()+'.json',JSON.stringify({exportado:new Date().toISOString(),config:CFG,catalogo:CAT,cuestionarios:store.cuestionarios,alertas:store.alertas},null,1));
