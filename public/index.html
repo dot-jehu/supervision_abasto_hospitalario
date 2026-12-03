@@ -200,7 +200,7 @@ const NAV=[['tablero','Tablero','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h
 /* ============ ESTADO ============ */
 let CFG=clone(DEF),CAT={items:[]};
 const store={cuestionarios:{},alertas:{},perfiles:{},solicitudes:{}};
-let ROL='supervisor',ROL_CLUES=null,db=null,usr=null,DL=null,uid=null,canAdmin=false,meName='',mode='init',formOpen=false,formId=null,formVersionDe=null,perfAsked=false;
+let ROL='supervisor',ROL_CLUES=null,ROL_REG=null,ROL_SC=null,db=null,usr=null,DL=null,uid=null,canAdmin=false,meName='',mode='init',formOpen=false,formId=null,formVersionDe=null,perfAsked=false;
 let alFilInit=0;const FL={hosp:'',mun:'',reg:'',niv:'',serv:'',per:'hoy',desde:'',hasta:''};
 let indDim='hospital',indGran='diario',alFil={lv:'',st:'abiertas',hosp:'',tipo:'',crit:'',tab:'alertas',sst:''};
 
@@ -225,10 +225,15 @@ const H=c=>CFG.hospitales.find(h=>h.clues===c);
 const Qs=()=>Object.values(store.cuestionarios);
 const As=()=>Object.values(store.alertas);
 const myPerf=()=>store.perfiles[uid||'local']||null;
-const RO=()=>ROL==='monitor',ENF=()=>ROL==='enfermeria';
-const visH=()=>ENF()?CFG.hospitales.filter(h=>h.clues===ROL_CLUES):CFG.hospitales;
-const isVal=()=>!RO()&&!ENF()&&(canAdmin||['Monitor estatal','Administrador del sistema'].includes(myPerf()?.rol));
-const rolLabel=()=>({admin:'Conectado · Administración',supervisor:'Conectado · Supervisión',monitor:'Conectado · Monitor estatal (solo consulta)',enfermeria:'Conectado · Jefatura de enfermería'})[ROL]||'Conectado';
+const RO=()=>ROL==='monitor',ENF=()=>ROL==='enfermeria',SREG=()=>['sup_enf','sup_med'].includes(ROL),LIM=()=>ENF()||SREG();
+const inSc=c=>!LIM()||(ROL_SC||[]).includes(c);
+const visH=()=>LIM()?CFG.hospitales.filter(h=>inSc(h.clues)):CFG.hospitales;
+const DIR_ENF={YNIMB000036:{n:'E.A.S.E. Juan José Medina Rodríguez',c:'Jefe del Departamento de Enfermería'},YNIMB000350:{n:'L.E. Julio Rafael Cetz Hau',c:'Jefe de Enfermería'},YNIMB000782:{n:'E.A.S.E. Genny Beatriz Arceo Monforte',c:'Jefa de Enfermería'},YNIMB001284:{n:'E.G.S.H. Fanny Gricelda Kú Chablé',c:'Jefa de Enfermería'},YNIMB001255:{n:'MACH Azucena Montejo Jarquín',c:'Jefa de Enfermería'},YNIMB000024:{n:'Dra. Rocío Andrade S.',c:'Jefa de Enfermería'},YNIMB001272:{n:'Henry Ezequiel May May',c:'Jefe de Enfermería'}};
+const ENF_NAV=['tablero','cuestionario','alertas','reportes','historial'];
+const navList=()=>ENF()?NAV.filter(n=>ENF_NAV.includes(n[0])).map(n=>n[0]==='tablero'?[n[0],'Mi hospital',n[2]]:n[0]==='cuestionario'?[n[0],'Captura de enfermería',n[2]]:n):NAV;
+const ROLN={monitor:'Monitor estatal',enfermeria:'Jefatura de enfermería',sup_enf:'Supervisor regional de enfermería',sup_med:'Supervisor de atención médica'};
+const isVal=()=>!RO()&&!LIM()&&(canAdmin||['Monitor estatal','Administrador del sistema'].includes(myPerf()?.rol));
+const rolLabel=()=>({admin:'Conectado · Administración',supervisor:'Conectado · Supervisión',monitor:'Conectado · Monitor estatal (solo consulta)',enfermeria:'Conectado · Jefatura de enfermería',sup_enf:'Conectado · Supervisión regional de enfermería · '+(REG[ROL_REG-1]||''),sup_med:'Conectado · Supervisión de atención médica · '+(REG[ROL_REG-1]||'')})[ROL]||'Conectado';
 const canCfg=()=>canAdmin||mode==='local';
 const perfName=id=>store.perfiles[id]?.nombre||'—';
 const CURP=/[A-Z]{4}\d{6}[HM][A-Z]{5}[A-Z0-9]\d/i;
@@ -248,7 +253,7 @@ async function put(col,id,data){
  else saveLocal();
 }
 /* ---- Modo servidor (Netlify) ---- */
-let netKey='',netTimer=null;
+let netKey='',netTimer=null,bkDone=false;
 function lsGet(k){try{return localStorage.getItem(k)||''}catch(e){return''}}
 function lsSet(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
 function fileDL(){return{save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);return{status:'saved'}}}}
@@ -265,7 +270,7 @@ async function diagnose(err){
 function connErrModal(msg){setConn('Sin conexión');banner('Sin conexión con el servidor: no se guardará ninguna captura hasta restablecerla.');
  openModal(`<h2>No se pudo conectar con el servidor</h2><div class="err">${esc(msg)}</div><p class="hint">Por seguridad, la aplicación no permite capturar sin conexión: los datos quedarían solo en este navegador.</p><div class="row" style="margin-top:14px"><button class="btn pri" id="cx_r">Reintentar</button><button class="btn" id="cx_k">Cambiar clave de acceso</button></div>`,()=>{
   $('#cx_r').onclick=()=>{closeModal();netStart()};$('#cx_k').onclick=()=>{lsSet('sestah_clave','');netKey='';closeModal();keyModal()}})}
-function netApply(j){canAdmin=!!j.admin;ROL=j.rol||(j.admin?'admin':'supervisor');ROL_CLUES=j.clues||null;if(ENF())FL.hosp=ROL_CLUES;const c=j.config||{};if(c.main)CFG=Object.assign(clone(DEF),c.main);if(c.catalogo)CAT=c.catalogo;['cuestionarios','alertas','perfiles','solicitudes'].forEach(k=>store[k]=j[k]||{})}
+function netApply(j){canAdmin=!!j.admin;ROL=j.rol||(j.admin?'admin':'supervisor');ROL_CLUES=j.clues||null;ROL_REG=j.region||null;ROL_SC=j.alcance||(j.clues?[j.clues]:null);if(ENF())FL.hosp=ROL_CLUES;if(SREG()&&REG[ROL_REG-1])FL.reg=REG[ROL_REG-1];const c=j.config||{};if(c.main)CFG=Object.assign(clone(DEF),c.main);if(c.catalogo)CAT=c.catalogo;['cuestionarios','alertas','perfiles','solicitudes'].forEach(k=>store[k]=j[k]||{})}
 function keyModal(msg){
  openModal(`<div style="text-align:center;margin-bottom:6px"><img src="emblema-192.png" alt="Emblema SESTAH" width="112" height="112"></div><h2 style="text-align:center">Acceso al sistema</h2><p class="hint" style="text-align:center;margin-top:-4px">Sistema Estatal de Supervisión Territorial del Abasto · IMSS-BIENESTAR Yucatán</p><p class="hint">Capture la clave de acceso proporcionada por el Departamento de Supervisión y Desarrollo en Salud.</p>${msg?`<div class="err">${esc(msg)}</div>`:''}
  <label style="margin-top:12px">Clave de acceso<input type="password" id="k_in" autocomplete="current-password"></label><div class="row" style="margin-top:14px"><button class="btn pri" id="k_ok">Ingresar</button></div>`,()=>{
@@ -308,7 +313,7 @@ function subscribe(){
 /* ============ NAV / TEMA / PERFIL ============ */
 function navRender(){
  const r=route(),ab=As().filter(a=>a.estado!=='Cerrada'&&a.nivel==='Crítica').length;
- $('#nav').innerHTML=NAV.map(([k,t,d])=>`<a href="#${k}" class="${r===k?'on':''}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${t}${k==='alertas'&&ab?`<span class="badge">${ab}</span>`:''}</a>`).join('');
+ $('#nav').innerHTML=(ENF()?`<div class="hint" style="margin:0 10px 8px;padding:8px 10px;border-radius:8px;background:var(--g1,#f3e9ec)"><b>Espacio de Jefatura de Enfermería</b><br>${esc(H(ROL_CLUES)?.nombre||'')}</div>`:'')+navList().map(([k,t,d])=>`<a href="#${k}" class="${r===k?'on':''}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${t}${k==='alertas'&&ab?`<span class="badge">${ab}</span>`:''}</a>`).join('');
  const p=myPerf();
  $('#whoN').textContent=p?.nombre||meName||'Sin perfil';$('#whoR').textContent=p?(p.rol+' · '+p.region):'Registre su perfil';
  $('#av').textContent=((p?.nombre||meName||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('')||'?').toUpperCase();
@@ -320,8 +325,9 @@ $('#menuBtn').onclick=()=>$('#side').classList.toggle('open');
 $('#whoBtn').onclick=()=>perfModal();
 function askPerf(){if(perfAsked)return;perfAsked=true;if(!myPerf())perfModal()}
 function perfModal(){
- const p=myPerf()||{nombre:meName,cargo:'',rol:'',region:''};
- openModal(`<h2>Perfil del supervisor</h2><p class="hint">Se usa para identificar quién captura y valida. Se guarda en el registro institucional de la aplicación.</p>
+ const de=ENF()?DIR_ENF[ROL_CLUES]:null,hE=ENF()?H(ROL_CLUES):null;
+ const p=myPerf()||(ENF()?{nombre:de?.n||'',cargo:(de?.c||'Jefatura de Enfermería')+' · '+(hE?.nombre||''),rol:'Jefatura de enfermería',region:hE?.region||''}:{nombre:meName,cargo:'',rol:'',region:''});
+ openModal(`<h2>${ENF()?'Perfil de la Jefatura de Enfermería':'Perfil del supervisor'}</h2><p class="hint">Se usa para identificar quién captura y valida. Se guarda en el registro institucional de la aplicación.</p>
  <div class="g2c" style="margin-top:12px"><label>Nombre completo<input id="pf_n" value="${esc(p.nombre)}"></label><label>Cargo<input id="pf_c" value="${esc(p.cargo)}"></label>
  <label>Rol en el sistema<select id="pf_r"><option value="">Seleccione…</option>${ROLES.map(r=>`<option ${p.rol===r?'selected':''}>${r}</option>`).join('')}</select></label>
  <label>Región operativa de adscripción<select id="pf_g"><option value="">Seleccione…</option>${[...REG,'Estatal (todas las regiones)'].map(r=>`<option ${p.region===r?'selected':''}>${r}</option>`).join('')}</select></label></div>
@@ -336,7 +342,7 @@ $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
 /* ============ RUTEO ============ */
-function route(){const h=location.hash.slice(1);return NAV.some(n=>n[0]===h)?h:'tablero'}
+function route(){const h=location.hash.slice(1);return navList().some(n=>n[0]===h)?h:'tablero'}
 window.addEventListener('hashchange',()=>{$('#side').classList.remove('open');if(route()!=='cuestionario')formOpen=false;render()});
 function render(fromData){
  navRender();
@@ -353,13 +359,13 @@ function range(){const t=today();if(FL.per==='hoy')return[t,t];if(FL.per==='7d')
 function hospsF(){return visH().filter(h=>(!FL.hosp||h.clues===FL.hosp)&&(!FL.mun||h.municipio===FL.mun)&&(!FL.reg||h.region===FL.reg)&&(!FL.niv||h.nivel===FL.niv))}
 function recsF(all){const[a,b]=range();const hs=new Set(hospsF().map(h=>h.clues));return Qs().filter(r=>hs.has(r.clues)&&(!FL.serv||r.servicio===FL.serv)&&r.fecha>=a&&r.fecha<=b&&(all||COMPLETOS.includes(r.estado)))}
 function filtersHTML(){
- const muns=[...new Set(CFG.hospitales.map(h=>h.municipio))],nivs=[...new Set(CFG.hospitales.map(h=>h.nivel))],servs=[...new Set(CFG.hospitales.flatMap(h=>h.cartera))];
+ const VH=visH(),muns=[...new Set(VH.map(h=>h.municipio))],nivs=[...new Set(VH.map(h=>h.nivel))],servs=[...new Set(VH.flatMap(h=>h.cartera))],regs=LIM()?REG.filter(r=>VH.some(h=>h.region===r)):REG;
  const o=(arr,v,lab)=>`<option value="">${lab}</option>`+arr.map(x=>`<option value="${esc(x.v??x)}" ${String(x.v??x)===v?'selected':''}>${esc(x.t??x)}</option>`).join('');
  return `<div class="card"><div class="filters">
- <label>Hospital<select data-f="hosp">${o(visH().map(h=>({v:h.clues,t:h.nombre})),FL.hosp,'Todos')}</select></label>
+ ${ENF()?`<label>Hospital<input value="${esc(H(ROL_CLUES)?.nombre||'')}" readonly></label>`:`<label>Hospital<select data-f="hosp">${o(visH().map(h=>({v:h.clues,t:h.nombre})),FL.hosp,'Todos')}</select></label>
  <label>Municipio<select data-f="mun">${o(muns,FL.mun,'Todos')}</select></label>
- <label>Región<select data-f="reg">${o(REG,FL.reg,'Todas')}</select></label>
- <label>Nivel de atención<select data-f="niv">${o(nivs,FL.niv,'Todos')}</select></label>
+ <label>Región<select data-f="reg">${o(regs,FL.reg,'Todas')}</select></label>
+ <label>Nivel de atención<select data-f="niv">${o(nivs,FL.niv,'Todos')}</select></label>`}
  <label>Servicio<select data-f="serv">${o(servs,FL.serv,'Todos')}</select></label>
  <label>Periodo<select data-f="per">${[['hoy','Hoy'],['semana','Semana en curso'],['7d','Últimos 7 días'],['mes','Mes en curso'],['30d','Últimos 30 días'],['rango','Rango personalizado']].map(([v,t])=>`<option value="${v}" ${FL.per===v?'selected':''}>${t}</option>`).join('')}</select></label>
  ${FL.per==='rango'?`<label>Desde<input type="date" data-f="desde" value="${esc(FL.desde)}"></label><label>Hasta<input type="date" data-f="hasta" value="${esc(FL.hasta)}"></label>`:''}
@@ -413,7 +419,7 @@ function vTablero(){
  const B=sum(done,r=>sum([r.q3?.med,r.q3?.mc],g=>g?.B)),Aa=sum(done,r=>sum([r.q3?.med,r.q3?.mc],g=>g?.A));
  const alc=As().filter(a=>a.estado!=='Cerrada'&&a.nivel==='Crítica'&&hs.some(h=>h.clues===a.clues)).length;
  const crit=sum(done,r=>indic(r).crit)||0,ev=sum(done,r=>indic(r).dif+indic(r).canc)||0;
- $('#main').innerHTML=ph('Tablero de supervisión','Estado de captura y abasto por establecimiento y servicio · IMSS-BIENESTAR Yucatán')+filtersHTML()+
+ $('#main').innerHTML=(ENF()?ph('Espacio de captura · Jefatura de Enfermería',esc(H(ROL_CLUES)?.nombre||'')+' · '+esc(ROL_CLUES||'')+' · Solo se muestra la información de su hospital'):ph('Tablero de supervisión','Estado de captura y abasto por establecimiento y servicio · IMSS-BIENESTAR Yucatán'))+filtersHTML()+
  `<div class="kpis"><div class="kpi"><span>Servicios con cuestionario completado</span><b>${fp(pct(comp,tot))}</b><small>${comp} de ${tot} servicios en cartera</small></div>
  <div class="kpi"><span>Surtimiento global de claves</span><b>${sem(pct(B,Aa),CFG.umbrales.surtSuf,CFG.umbrales.surtInsuf)}${fp(pct(B,Aa))}</b><small>${B??0} de ${Aa??0} claves solicitadas</small></div>
  <div class="kpi"><span>Alertas críticas activas</span><b style="color:var(--g2)">${alc}</b><small>sin cierre validado</small></div>
@@ -489,7 +495,7 @@ function newForm(pre,versionDe){
  f.addEventListener('change',onFormChange);f.addEventListener('input',onFormInput);
  $('#bCancel').onclick=()=>{formOpen=false;location.hash='tablero'};
  $('#bDraft').onclick=()=>submit(false);$('#bSend').onclick=()=>submit(true);
- fillForm(pre||{});window.scrollTo(0,0);
+ fillForm(pre||{});if(ENF()){if(!$('#g_hosp').value)setHosp(ROL_CLUES,'');$('#g_hosp').disabled=true}window.scrollTo(0,0);
 }
 function setHosp(c,serv){
  const h=H(c);$('#g_hosp').value=h?c:'';$('#g_clues').value=h?.clues||'';$('#g_mun').value=h?.municipio||'';$('#g_reg').value=h?.region||'';$('#g_niv').value=h?.nivel||'';
@@ -739,7 +745,7 @@ function vCartera(){
  $('#main').innerHTML=ph('Cartera de Servicios','Servicios validados por establecimiento; solo estos pueden recibir cuestionario')+
  (ed?'<div class="warn">Tiene permisos de administración: con <b>Editar cartera y validación</b> puede cambiar servicios, datos del establecimiento, estado, fuente y observaciones. Cada cambio queda en la bitácora con su motivo.</div>':'<div class="warn">Vista de consulta. La modificación y validación de carteras corresponde a la administración del sistema.</div>')+
  (allV?'':'<div class="warn">Hay carteras preliminares o en revisión: confírmelas contra la cartera de servicios autorizada del establecimiento.</div>')+
- CFG.hospitales.map((h,hi)=>{if(ENF()&&h.clues!==ROL_CLUES)return'';const st=stOf(h);return`<div class="card"><div class="hh"><div><h3 style="margin:0">${esc(h.nombre)}</h3><div class="hint" style="margin:0">${esc(h.clues)} · ${esc(h.municipio)} · ${esc(h.region)} · ${esc(h.nivel)}</div></div>
+ CFG.hospitales.map((h,hi)=>{if(LIM()&&!inSc(h.clues))return'';const st=stOf(h);return`<div class="card"><div class="hh"><div><h3 style="margin:0">${esc(h.nombre)}</h3><div class="hint" style="margin:0">${esc(h.clues)} · ${esc(h.municipio)} · ${esc(h.region)} · ${esc(h.nivel)}</div></div>
  <span class="chip ${stCls[st]||'st-En_captura'}">${st==='Validada'?'Cartera validada':st==='En revisión'?'Cartera en revisión':'Cartera preliminar'}</span></div>
  ${h.fuente?`<p class="hint"><b>Fuente:</b> ${esc(h.fuente)}</p>`:''}${h.validada&&h.validadaFecha?`<p class="hint" style="margin-top:2px"><b>Validó:</b> ${esc(who(h.validadaPor))} · ${esc(String(h.validadaFecha).slice(0,10))}</p>`:''}
  <div class="row" style="margin-top:10px;gap:6px">${h.cartera.map(s=>`<span class="chip" style="background:var(--sel);color:var(--ink);font-weight:500;padding:4px 10px">${esc(s)}</span>`).join('')||'<span class="hint">Sin servicios.</span>'}</div>
@@ -850,15 +856,26 @@ async function importCat(file){
 }
 function genKey(p){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(12);crypto.getRandomValues(b);let s='';b.forEach((x,i)=>{s+=A[x%A.length];if(i%4===3&&i<11)s+='-'});return p+'-'+s}
 async function accesoPost(body){const r=await fetch('/api/accesos',{method:'POST',headers:{'content-type':'application/json','x-sestah-clave':netKey},body:JSON.stringify(body)}).catch(()=>null);const j=r?await r.json().catch(()=>({})):{};if(!r||!r.ok){toast(j.error||'Sin conexión con el servidor.');throw new Error('acc')}return j}
+async function admClaveEstado(){try{const r=await fetch('/api/admin-clave',{headers:{'x-sestah-clave':netKey},cache:'no-store'});const j=await r.json();if(!r.ok)throw new Error(j.error||'');if($('#adm_st'))$('#adm_st').innerHTML=j.unica?`Estado: <b>clave única vigente</b> desde ${esc(fmtDT(j.creada))}.${j.recuperacionActiva?' <span class="err" style="display:inline">Atención: la recuperación SESTAH_RESTABLECER_ADMIN está activa; elimínela en Netlify.</span>':''}`:'Estado: se usa la variable de entorno SESTAH_CLAVE_ADMIN (clave compartida). Se recomienda generar la clave única.'}catch(e){if($('#adm_st'))$('#adm_st').textContent='No se pudo consultar el estado. Si el servidor no está actualizado, suba la nueva versión.'}}
+function admClaveNueva(){const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789',b=new Uint8Array(24);crypto.getRandomValues(b);let k='';b.forEach((x,i)=>{k+=A[x%A.length];if(i%6===5&&i<23)k+='-'});k='ADM-'+k;
+ openModal(`<h2>Nueva clave única de administración</h2><p>Copie y resguarde esta clave <b>antes</b> de confirmar. Al confirmar, la clave actual deja de funcionar y esta será la única de administración.</p>
+ <div class="kpi" style="margin:12px 0"><span>Clave de administración</span><b class="mono" style="font-size:20px;word-break:break-all;user-select:all">${esc(k)}</b></div>
+ <label class="opt"><input type="checkbox" id="adm_ok">Ya copié y resguardé la clave en un lugar seguro</label>
+ <div class="row" style="margin-top:12px"><button class="btn" id="adm_cp">Copiar</button><button class="btn pri" id="adm_go">Confirmar y activar</button><button class="btn" data-close>Cancelar</button></div>`);
+ $('#adm_cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(k).then(()=>toast('Clave copiada.')).catch(()=>{})};
+ $('#adm_go').onclick=async()=>{if(!$('#adm_ok').checked){toast('Confirme que resguardó la clave.');return}
+  const r=await fetch('/api/admin-clave',{method:'POST',headers:{'content-type':'application/json','x-sestah-clave':netKey},body:JSON.stringify({clave:k})}).catch(()=>null);const j=r?await r.json().catch(()=>({})):{};
+  if(!r||!r.ok){toast(j.error||'Sin conexión con el servidor.');return}
+  netKey=k;lsSet('sestah_clave',k);closeModal();toast('Clave única activada. Esta sesión ya usa la nueva clave.');admClaveEstado()}}
 async function accesosLoad(){const box=$('#acc_list');if(!box)return;
  try{const r=await fetch('/api/accesos',{headers:{'x-sestah-clave':netKey},cache:'no-store'});const j=await r.json();if(!r.ok)throw new Error(j.error||'');if(!$('#acc_list'))return;
   const it=(j.items||[]).filter(x=>!x.revocada);
-  $('#acc_list').innerHTML=it.length?`<table class="stack"><thead><tr><th>Perfil</th><th>Alcance</th><th>Generada</th><th></th></tr></thead><tbody>${it.map(x=>`<tr><td>${x.rol==='monitor'?'Monitor estatal':'Jefatura de enfermería'}</td><td>${esc(x.clues?(H(x.clues)?.nombre||x.clues):'Todos los hospitales (solo consulta)')}</td><td>${esc(fmtDT(x.creado))}</td><td><button class="lnk" data-rev="${esc(x.id)}">Revocar</button></td></tr>`).join('')}</tbody></table>`:'<p class="hint">Aún no hay claves de Monitor estatal ni de Jefatura de enfermería.</p>';
+  $('#acc_list').innerHTML=it.length?`<table class="stack"><thead><tr><th>Perfil</th><th>Alcance</th><th>Generada</th><th></th></tr></thead><tbody>${it.map(x=>`<tr><td>${esc(ROLN[x.rol]||x.rol)}</td><td>${esc((x.rol==='enfermeria'&&DIR_ENF[x.clues]?DIR_ENF[x.clues].n+' · ':'')+(x.region?(REG[x.region-1]||'Región '+x.region)+' · '+CFG.hospitales.filter(h=>h.region===REG[x.region-1]).map(h=>h.nombre).join(', '):x.clues?(H(x.clues)?.nombre||x.clues):'Todos los hospitales (solo consulta)'))}</td><td>${esc(fmtDT(x.creado))}</td><td><button class="lnk" data-rev="${esc(x.id)}">Revocar</button></td></tr>`).join('')}</tbody></table>`:'<p class="hint">Aún no hay claves generadas.</p>';
   $$('[data-rev]').forEach(b=>b.onclick=()=>accesoPost({accion:'revocar',id:b.dataset.rev}).then(()=>{toast('Clave revocada: deja de funcionar de inmediato.');accesosLoad()}).catch(()=>{}))}
  catch(e){if($('#acc_list'))$('#acc_list').innerHTML='<div class="err">No se pudieron consultar las claves. '+esc(e.message||'')+'</div>'}}
-async function accesoCrear(rol,clues){const clave=genKey(rol==='monitor'?'MON':'ENF');try{await accesoPost({accion:'crear',rol,clues,clave})}catch(e){return}accesosLoad();
- const hn=clues?(H(clues)?.nombre||clues):'';
- openModal(`<h2>Clave generada</h2><p>${rol==='monitor'?'<b>Monitor estatal</b>: consulta de toda la información y descarga de informes, sin capturas ni ediciones.':`<b>Jefatura de enfermería · ${esc(hn)}</b>: consulta y captura únicamente de su hospital.`}</p>
+async function accesoCrear(rol,clues,region){const clave=genKey({monitor:'MON',enfermeria:'ENF',sup_enf:'SRE'+(region||''),sup_med:'SAM'+(region||'')}[rol]);try{await accesoPost({accion:'crear',rol,clues,region,clave})}catch(e){return}accesosLoad();
+ const hn=clues?(H(clues)?.nombre||clues):'',rn=region?REG[region-1]:'',rh=region?CFG.hospitales.filter(h=>h.region===rn).map(h=>h.nombre).join(', '):'';
+ openModal(`<h2>Clave generada</h2><p>${rol==='monitor'?'<b>Monitor estatal</b>: consulta de toda la información y descarga de informes, sin capturas ni ediciones.':rol==='enfermeria'?`<b>Jefatura de enfermería · ${esc(hn)}</b>${DIR_ENF[clues]?' · Responsable: '+esc(DIR_ENF[clues].n):''}: consulta y captura únicamente de su hospital; no ve información de otros hospitales.`:`<b>${esc(ROLN[rol])} · ${esc(rn)}</b>: consulta, captura y seguimiento únicamente en ${esc(rh)}. El dictamen de solicitudes fuera de CPM corresponde a la Coordinación Estatal.`}</p>
  <div class="kpi" style="margin:12px 0"><span>Clave de acceso</span><b class="mono" style="font-size:22px;word-break:break-all;user-select:all">${esc(clave)}</b></div>
  <div class="warn">Cópiela y entréguela por un canal oficial. Por seguridad <b>no se vuelve a mostrar</b>; si se pierde, genere otra y la anterior quedará revocada.</div>
  <div class="row" style="margin-top:12px"><button class="btn pri" id="kc">Copiar clave</button><button class="btn" data-close>Cerrar</button></div>`,()=>{$('#kc').onclick=async()=>{try{await navigator.clipboard.writeText(clave);toast('Clave copiada.')}catch(e){toast('Seleccione la clave y cópiela con Ctrl + C.')}}})}
@@ -954,7 +971,7 @@ function xTable(ws,cols,rows,r0,o={}){const hr=ws.getRow(r0);
  if(o.freeze!==false)ws.views=[{state:'frozen',ySplit:r0,xSplit:o.xs||0}];return r0+rows.length+1}
 async function alertasXLSX(){let EJ;try{EJ=await loadExcelJS()}catch(e){toast(e.message);return}toast('Generando Excel de alertas…');
  const wb=new EJ.Workbook();wb.creator='SESTAH · DSDS IMSS-BIENESTAR Yucatán';wb.created=new Date();
- const hoy=new Date(),gen='Generado '+fmtDT(hoy.toISOString())+' · '+(ENF()?(H(ROL_CLUES)?.nombre||''):'Todos los hospitales visibles para su perfil')+' · Use los filtros de cada columna (Hospital, Tipo de insumo, Criticidad CPM…)';
+ const hoy=new Date(),gen='Generado '+fmtDT(hoy.toISOString())+' · '+(ENF()?(H(ROL_CLUES)?.nombre||''):SREG()?(REG[ROL_REG-1]||''):'Todos los hospitales visibles para su perfil')+' · Use los filtros de cada columna (Hospital, Tipo de insumo, Criticidad CPM…)';
  const dAb=a=>{const f=new Date((a.fecha||'')+'T12:00:00'),end=a.cierre?.fecha?new Date(a.cierre.fecha):hoy;return isNaN(f)?'':Math.max(0,Math.round((end-f)/864e5))};
  const al=As().slice().sort((a,b)=>LV.indexOf(a.nivel)-LV.indexOf(b.nivel)||(CRIT_ORD[alertInsumo(a).criticidad]??3)-(CRIT_ORD[alertInsumo(b).criticidad]??3)||(b.score||0)-(a.score||0)||String(b.creado).localeCompare(String(a.creado)));
  const AC=[['Folio de alerta',20],['Fecha',11],['Clasificación de la alerta',12],['Puntaje',8],['Tipo de alerta',26],['Hospital',34],['CLUES',13],['Región operativa',18],['Nivel de atención',13],['Servicio',26],['Tipo de insumo',18],['Clave CNIS',16],['Insumo',26],['Descripción',48],['Categoría',26],['Criticidad CPM',12],['Oncológica',10],['Cantidad requerida',11],['Días en desabasto',10],['¿Tiene sustituto?',10],['Detalle de la alerta',56],['Estado',12],['Días abierta',9],['Responsable',22],['Fecha compromiso',12],['Acciones inmediatas',40],['Evidencia',40],['Cierre validado',40],['Folio del cuestionario',30]];
@@ -1146,7 +1163,7 @@ function vRep(){
  <div class="rep">${REPS.map(([k,t,d])=>`<div class="card"><h3 style="margin:0">${t}</h3><p>${d}</p><div class="row"><button class="btn sm pri" data-x="${k}" data-fmt="xlsx">Excel</button><button class="btn sm" data-x="${k}" data-fmt="pdf">PDF</button><button class="btn sm" data-x="${k}" data-fmt="csv">CSV</button></div></div>`).join('')}</div>`;
  bindFilters();$('#rep_xl').onclick=alertasXLSX;$$('[data-x]').forEach(b=>b.onclick=()=>exportRep(b.dataset.x,b.dataset.fmt));
 }
-async function dl(name,data){if(!DL){toast('Descargas no disponibles en esta vista.');return}try{await DL.save({filename:name,data})}catch(e){if(e?.code!=='declined')toast('No se pudo descargar ('+(e?.code||'error')+').')}}
+async function dl(name,data){if(!DL){toast('Descargas no disponibles en esta vista.');return}try{await DL.save({filename:name,data});return true}catch(e){if(e?.code!=='declined')toast('No se pudo descargar ('+(e?.code||'error')+').')}}
 function fname(t,ext){return'SESTAH_'+slug(t)+'_'+today()+'.'+ext}
 function exportRep(k,f){
  const R=buildRep(k);
@@ -1205,16 +1222,24 @@ function vAdmin(){
  <ul id="mlist" style="padding-left:18px;font-size:14px">${((CFG.modulos||{})[modServ]||[]).map((q,i)=>`<li>${esc(q.texto)} <small>(${{sino:'Sí/No',num:'Número',texto:'Texto'}[q.tipo]})</small> ${ed?`<button class="lnk" data-mq="${i}">Quitar</button>`:''}</li>`).join('')||'<li>Sin preguntas adicionales.</li>'}</ul>
  ${ed?`<div class="row"><input id="mq_t" placeholder="Texto de la pregunta" style="max-width:420px"><select id="mq_k" style="max-width:150px"><option value="sino">Sí/No</option><option value="num">Número</option><option value="texto">Texto</option></select><button class="btn sm" id="mq_a">Agregar pregunta</button></div>`:''}</div>
  <div class="card"><h3>Perfiles registrados</h3><table class="stack"><thead><tr><th>Nombre</th><th>Cargo</th><th>Rol</th><th>Región</th></tr></thead><tbody>${Object.values(store.perfiles).map(p=>`<tr><td>${esc(p.nombre)}</td><td>${esc(p.cargo)}</td><td>${esc(p.rol)}</td><td>${esc(p.region)}</td></tr>`).join('')||'<tr><td colspan="4">Sin perfiles.</td></tr>'}</tbody></table></div>
- ${mode==='net'&&canAdmin?`<div class="card"><h3>Claves de acceso por perfil</h3><p class="hint">Administración y Supervisión usan las variables SESTAH_CLAVE_ADMIN y SESTAH_CLAVE de Netlify. Aquí se generan las claves de <b>Monitor estatal</b> (consulta y descarga de informes, sin ediciones) y de <b>Jefatura de enfermería</b> por hospital (consulta y captura solo de su hospital). Generar una clave nueva revoca la anterior del mismo perfil y hospital.</p>
+ ${mode==='net'&&canAdmin?`<div class="card" style="border-color:var(--g2)"><h3>Clave única de administración</h3><p class="hint">Genera una clave de administración exclusiva (24 caracteres aleatorios). Al confirmarla, la clave anterior de administración (variable SESTAH_CLAVE_ADMIN o clave única previa) deja de funcionar de inmediato. La plataforma solo guarda su huella cifrada: <b>se muestra una sola vez</b> y nadie puede recuperarla.</p><div id="adm_st" class="hint">Consultando estado…</div><button class="btn pri" id="adm_k" style="margin-top:10px">Generar nueva clave única de administración</button></div>`:''}
+ ${mode==='net'&&canAdmin?`<div class="card"><h3>Claves de acceso por perfil</h3><p class="hint">Genere aquí las claves de <b>Monitor estatal</b> (consulta y descarga, sin ediciones), <b>Jefatura de enfermería</b> por hospital, y por región operativa las de <b>Supervisor regional de enfermería</b> y <b>Supervisor de atención médica</b> (consulta, captura y seguimiento solo en los hospitales de su región). Cada clave se muestra una sola vez; generar una nueva para el mismo perfil y alcance revoca la anterior.</p>
  <div class="row" style="margin:12px 0"><button class="btn pri" id="acc_mon">Generar clave de Monitor estatal</button></div>
- <div class="row"><select id="acc_h" style="max-width:440px">${CFG.hospitales.map(h=>`<option value="${esc(h.clues)}">${esc(h.nombre)}</option>`).join('')}</select><button class="btn" id="acc_enf">Generar clave de Jefatura de enfermería</button></div>
+ <div class="row"><select id="acc_h" style="max-width:440px">${CFG.hospitales.map(h=>`<option value="${esc(h.clues)}">${esc(h.nombre)}${DIR_ENF[h.clues]?' — '+esc(DIR_ENF[h.clues].n):''}</option>`).join('')}</select><button class="btn" id="acc_enf">Generar clave de Jefatura de enfermería</button></div>
+ <div class="row" style="margin-top:10px"><select id="acc_r" style="max-width:440px">${REG.map((r,i)=>`<option value="${i+1}">${esc(r)}</option>`).join('')}</select><button class="btn" id="acc_sre">Generar clave de Supervisor regional de enfermería</button><button class="btn" id="acc_sam">Generar clave de Supervisor de atención médica</button></div>
  <div id="acc_list" style="margin-top:12px"><p class="hint">Consultando claves vigentes…</p></div></div>`:''}
+ ${mode==='net'&&canAdmin?`<div class="card" style="border-color:var(--g2)"><h3>Respaldo y depuración por fecha de corte</h3><p class="hint">Conserva únicamente lo capturado <b>a partir de la fecha de corte</b> (cuestionarios, alertas y solicitudes fuera de CPM). Lo anterior se guarda primero como respaldo en el servidor y después se elimina de la plataforma. Carteras, catálogo, configuración, perfiles y claves no se modifican.</p>
+ <div class="row" style="align-items:flex-end;gap:10px;flex-wrap:wrap"><label style="max-width:220px">Fecha de corte (se conserva desde)<input type="date" id="dp_f" value="2026-12-01"></label><button class="btn sm" id="dp_bk">1. Descargar respaldo completo (JSON)</button><button class="btn sm" id="dp_xl">Respaldo de alertas (Excel)</button><button class="btn sm" id="dp_sim">2. Ver qué se eliminará</button></div>
+ <div id="dp_res" class="hint" style="margin-top:8px"></div>
+ <label style="max-width:360px;margin-top:10px">Escriba DEPURAR para confirmar<input id="dp_c" autocomplete="off"></label><button class="btn pri" id="dp_go" style="margin-top:10px" ${bkDone?'':'disabled'}>3. Respaldar en servidor y depurar</button>
+ <p class="hint" style="margin-top:6px">El botón 3 se habilita después de descargar el respaldo completo (paso 1).</p>
+ <div style="margin-top:12px"><b>Respaldos guardados en el servidor</b><div id="dp_list" class="hint">Consultando…</div></div></div>`:''}
  ${canCfg()&&mode!=='db'?`<div class="card" style="border-color:var(--g2)"><h3>Reinicio de datos para inicio de operación</h3><p class="hint">Elimina de forma permanente todos los cuestionarios, alertas y solicitudes fuera de CPM capturados, incluidas las pruebas (${Qs().length} cuestionarios y ${As().length} alertas en este momento). Conserva carteras de servicios, matriz, umbrales, módulos y catálogo de insumos. No se puede deshacer: descargue antes el respaldo si lo necesita.</p>
  <label class="opt" style="max-width:560px;margin-top:8px"><input type="checkbox" id="rs_p">Eliminar también los perfiles registrados (cada persona volverá a registrarse al entrar)</label>
  <label style="max-width:360px;margin-top:10px">Escriba BORRAR para confirmar<input id="rs_c" autocomplete="off"></label><button class="btn pri" id="rs_go" style="margin-top:10px">Eliminar capturas y alertas</button></div>`:''}
  <div class="card"><h3>Respaldo y capacidad</h3><p class="hint">${Qs().length} cuestionarios y ${As().length} alertas cargados en esta vista. El almacenamiento admite hasta 25,000 documentos; programe respaldos periódicos.</p><div class="row"><button class="btn sm" id="bk">Descargar respaldo completo (JSON)</button>${mode==='net'?'<button class="btn sm" id="ko">Cerrar sesión en este equipo</button>':''}</div></div>`;
  $('#ko')&&($('#ko').onclick=()=>{lsSet('sestah_clave','');location.reload()});
- $('#acc_mon')&&($('#acc_mon').onclick=()=>accesoCrear('monitor',null));$('#acc_enf')&&($('#acc_enf').onclick=()=>accesoCrear('enfermeria',$('#acc_h').value));if($('#acc_list'))accesosLoad();
+ $('#acc_mon')&&($('#acc_mon').onclick=()=>accesoCrear('monitor',null));$('#acc_enf')&&($('#acc_enf').onclick=()=>accesoCrear('enfermeria',$('#acc_h').value));$('#acc_sre')&&($('#acc_sre').onclick=()=>accesoCrear('sup_enf',null,+$('#acc_r').value));$('#acc_sam')&&($('#acc_sam').onclick=()=>accesoCrear('sup_med',null,+$('#acc_r').value));$('#adm_k')&&($('#adm_k').onclick=admClaveNueva);if($('#adm_st'))admClaveEstado();if($('#acc_list'))accesosLoad();
  $('#rs_go')&&($('#rs_go').onclick=async()=>{if($('#rs_c').value.trim()!=='BORRAR'){toast('Escriba BORRAR para confirmar.');return}
   const perf=$('#rs_p').checked;$('#rs_go').disabled=true;
   if(mode==='net'){const r=await fetch('/api/reset',{method:'POST',headers:{'content-type':'application/json','x-sestah-clave':netKey},body:JSON.stringify({confirmacion:'BORRAR',perfiles:perf})}).catch(()=>null);
@@ -1223,7 +1248,17 @@ function vAdmin(){
   else{store.cuestionarios={};store.alertas={};store.solicitudes={};if(perf)store.perfiles={};saveLocal();toast('Datos locales reiniciados.')}
   perfAsked=false;render();askPerf()});
  $('#ad_pf').onclick=perfModal;
- $('#bk').onclick=()=>dl('SESTAH_respaldo_'+today()+'.json',JSON.stringify({exportado:new Date().toISOString(),config:CFG,catalogo:CAT,cuestionarios:store.cuestionarios,alertas:store.alertas},null,1));
+ if($('#dp_go')){const api=(u,o={})=>fetch(u,Object.assign({cache:'no-store'},o,{headers:Object.assign({'x-sestah-clave':netKey,'content-type':'application/json'},o.headers||{})})).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Sin conexión con el servidor.');return j});
+  const lbl={cuestionarios:'cuestionarios',alertas:'alertas',solicitudes:'solicitudes fuera de CPM'},fmtC=o=>Object.entries(o).map(([k,v])=>v+' '+lbl[k]).join(', ');
+  const lista=()=>api('/api/respaldos').then(j=>{$('#dp_list')&&($('#dp_list').innerHTML=j.items.length?j.items.map(k=>`<div>${esc(k.replace('respaldos/',''))} <button class="lnk" data-rb="${esc(k)}">Descargar</button></div>`).join(''):'Sin respaldos de depuración.');
+   $$('[data-rb]').forEach(b=>b.onclick=()=>api('/api/respaldos?clave='+encodeURIComponent(b.dataset.rb)).then(v=>dl(b.dataset.rb.replace('respaldos/','SESTAH_')+'.json',JSON.stringify(v,null,1))).catch(e=>toast(e.message)))}).catch(e=>{$('#dp_list')&&($('#dp_list').textContent='No disponible: '+e.message)});
+  lista();
+  $('#dp_bk').onclick=()=>$('#bk').click();$('#dp_xl').onclick=()=>alertasXLSX();
+  $('#dp_sim').onclick=()=>api('/api/depurar?corte='+$('#dp_f').value).then(j=>{$('#dp_res').innerHTML=`Con corte al <b>${esc(j.corte)}</b> se eliminarán: <b>${esc(fmtC(j.eliminar))}</b>. Se conservarán: ${esc(fmtC(j.conservar))}.`}).catch(e=>toast(e.message));
+  $('#dp_go').onclick=async()=>{if(!bkDone){toast('Primero descargue el respaldo completo.');return}if($('#dp_c').value.trim()!=='DEPURAR'){toast('Escriba DEPURAR para confirmar.');return}
+   $('#dp_go').disabled=true;try{const j=await api('/api/depurar',{method:'POST',body:JSON.stringify({corte:$('#dp_f').value,confirmacion:'DEPURAR'})});
+    try{netApply(await netFetch(false))}catch(e){}toast('Depuración concluida. Eliminados: '+fmtC(j.eliminados)+'. Respaldo en servidor: '+j.respaldo.replace('respaldos/',''));render()}catch(e){toast('No se pudo depurar: '+e.message);$('#dp_go').disabled=false}}}
+ $('#bk').onclick=()=>dl('SESTAH_respaldo_'+today()+'.json',JSON.stringify({exportado:new Date().toISOString(),config:CFG,catalogo:CAT,cuestionarios:store.cuestionarios,alertas:store.alertas,solicitudes:store.solicitudes,perfiles:store.perfiles},null,1)).then(ok=>{if(!ok)return;bkDone=true;$('#dp_go')&&($('#dp_go').disabled=false);toast('Respaldo descargado. Ya puede depurar.')});
  $('#ms').onchange=e=>{modServ=e.target.value;render()};
  if(!ed)return;
  const save=()=>put('config','main',CFG).then(()=>toast('Configuración guardada.')).catch(()=>{});
