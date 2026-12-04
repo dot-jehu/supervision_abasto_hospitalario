@@ -7,6 +7,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="emblema-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="emblema-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4a1022">
 <meta name="theme-color" content="#3a0c1c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@700;800&display=swap" rel="stylesheet">
@@ -27,6 +29,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
+body.offline .banner{background:#b45309!important;color:#fff!important;font-weight:600}body.offline #conn{background:#b45309!important;color:#fff!important}
 header.top{position:sticky;top:0;z-index:30;height:56px;display:flex;align-items:center;gap:14px;padding:0 18px;background:var(--gh);color:#fff;box-shadow:0 2px 8px #0004}
 .brand{display:flex;align-items:center;gap:10px;font:800 17px/1.1 "Noto Serif",serif}
 .emb{width:48px;height:48px;border-radius:50%;background:#f6efe3;display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px #bc955c}.emb img{width:45px;height:45px;display:block}
@@ -243,17 +246,77 @@ function applies(dev,serv){const m=CFG.matriz[dev]||[];return m.includes('*')||m
 function saveLocal(){if(mode!=='local')return;try{localStorage.setItem('sestah_v1',JSON.stringify({CFG,CAT,store}))}catch(e){}}
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem('sestah_v1')||'null');if(j){CFG=Object.assign(clone(DEF),j.CFG);CAT=j.CAT||CAT;Object.assign(store,j.store)}}catch(e){}}
 async function put(col,id,data){
+ if(mode==='net'&&OFF&&col==='config'){toast('La configuración solo se modifica con conexión a internet.');throw new Error('offline-config')}
  if(mode==='offline'||mode==='init'){toast('Sin conexión con el servidor: no se guardó. Pulse Reintentar.');connErrModal('No hay conexión activa con el servidor de datos.');throw new Error('offline')}
  if(RO()&&col!=='perfiles'){toast('Perfil de Monitor estatal: solo consulta y descarga de informes.');throw new Error('ro')}
  if(col==='config'){if(id==='main')CFG=data;else CAT=data}else store[col][id]=data;
  render(true);
  if(db){try{await db.collection(col).doc(id).set(data)}catch(e){toast(e.code==='quota_exceeded'?'Capacidad de almacenamiento agotada: depure registros antiguos.':'No se pudo guardar ('+(e.code||'error')+'). Verifique sus permisos.');throw e}}
- else if(mode==='net'){const r=await fetch('/api/doc',{method:'PUT',headers:{'content-type':'application/json','x-sestah-clave':netKey},body:JSON.stringify({col,id,data})}).catch(()=>null);
-  if(!r||!r.ok){const j=r?await r.json().catch(()=>({})):{};toast('No se pudo guardar: '+(j.error||'sin conexión con el servidor')+'.');throw new Error('net')}}
+ else if(mode==='net'){
+  if(OFF||!navigator.onLine){goOffline();obAdd(col,id,data);return}
+  const r=await fetch('/api/doc',{method:'PUT',headers:{'content-type':'application/json','x-sestah-clave':netKey},body:JSON.stringify({col,id,data})}).catch(()=>null);
+  if(!r){goOffline();obAdd(col,id,data);return}
+  if(!r.ok){const j=await r.json().catch(()=>({}));heartbeat();toast('No se pudo guardar: '+(j.error||'error del servidor')+'.');throw new Error('net')}
+  saveCache()}
  else saveLocal();
 }
 /* ---- Modo servidor (Netlify) ---- */
 let netKey='',netTimer=null,bkDone=false;
+/* ---- Captura fuera de línea: cola de envío + sincronización automática ---- */
+let OFF=false,offSince=0,lastWarn=0,syncing=false,syncTimer=null;
+const OB_K='sestah_outbox',RJ_K='sestah_rechazados',WARN_MS=5*60*1000;
+const obGet=()=>{try{return JSON.parse(localStorage.getItem(OB_K)||'[]')}catch(e){return[]}};
+const obSet=a=>{try{a.length?localStorage.setItem(OB_K,JSON.stringify(a)):localStorage.removeItem(OB_K)}catch(e){toast('El almacenamiento de este equipo está lleno: conéctese a internet para sincronizar.')}};
+const obKey=()=>{let h=0;for(const ch of netKey)h=(h*31+ch.charCodeAt(0))|0;return 'k'+(h>>>0).toString(36)};
+const pendSet=()=>new Set(obGet().map(x=>x.col+'/'+x.id));
+function obAdd(col,id,data){const a=obGet().filter(x=>!(x.col===col&&x.id===id));a.push({col,id,data,t:Date.now(),k:obKey()});obSet(a);saveCache();offUI();askNotif();
+ if(col==='cuestionarios'){toast('Guardado en este equipo SIN CONEXIÓN. Se enviará automáticamente al recuperar internet.');sysNotif('SESTAH · Captura fuera de línea','Cuestionario guardado en este equipo; se sincronizará al recuperar internet.')}}
+function saveCache(){if(mode!=='net')return;try{const c={k:obKey(),t:Date.now(),admin:canAdmin,rol:ROL,clues:ROL_CLUES,region:ROL_REG,alcance:ROL_SC,config:{main:CFG},cuestionarios:store.cuestionarios,alertas:store.alertas,perfiles:store.perfiles,solicitudes:store.solicitudes};localStorage.setItem('sestah_cache',JSON.stringify(c))}catch(e){}}
+function loadCache(){try{const c=JSON.parse(localStorage.getItem('sestah_cache')||'null');return c&&c.k===obKey()?c:null}catch(e){return null}}
+function overlayOutbox(){obGet().forEach(x=>{if(store[x.col])store[x.col][x.id]=x.data})}
+function goOffline(){if(!OFF){OFF=true;offSince=Date.now();toast('Sin conexión a internet: puede seguir capturando. Lo capturado se guardará en este equipo y se sincronizará automáticamente.')}offUI()}
+function offUI(){if(mode!=='net')return;const n=obGet().length;
+ if(OFF){setConn('Fuera de línea'+(n?' · '+n+' pendiente'+(n>1?'s':''):''));const c=loadCache();
+  banner('⚠ SIN CONEXIÓN · Está capturando fuera de línea. '+(n?n+' registro'+(n>1?'s':'')+' pendiente'+(n>1?'s':'')+' de sincronizar, guardado'+(n>1?'s':'')+' solo en este equipo. ':'')+'No borre los datos del navegador ni cierre sesión. '+(c?'Información actualizada al '+fmtDT(new Date(c.t).toISOString())+'.':''))}
+ else{setConn(rolLabel()+(n?' · '+n+' por sincronizar':''));banner(n?'Sincronizando '+n+' registro'+(n>1?'s':'')+' capturado'+(n>1?'s':'')+' sin conexión…':'')}
+ document.body.classList.toggle('offline',OFF)}
+function askNotif(){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}
+function sysNotif(t,b){try{if('Notification' in window&&Notification.permission==='granted'){const n=new Notification(t,{body:b,icon:'emblema-192.png',tag:'sestah-sync',renotify:true});n.onclick=()=>{window.focus();n.close()}}}catch(e){}}
+async function syncOutbox(){if(syncing||mode!=='net')return;const a=obGet();if(!a.length){return}
+ syncing=true;let ok=0;const rest=[],rej=[];let stop=false,inval=false;
+ for(const x of a){if(stop){rest.push(x);continue}
+  const r=await fetch('/api/doc',{method:'PUT',headers:{'content-type':'application/json','x-sestah-clave':netKey},body:JSON.stringify({col:x.col,id:x.id,data:x.data})}).catch(()=>null);
+  if(!r){stop=true;rest.push(x);continue}
+  if(r.ok){ok++;continue}
+  if(r.status===401){stop=true;inval=true;rest.push(x);continue}
+  if(r.status>=500){stop=true;rest.push(x);continue}
+  const j=await r.json().catch(()=>({}));rej.push(Object.assign(x,{error:j.error||('HTTP '+r.status)}))}
+ obSet(rest);syncing=false;
+ if(rej.length){try{const old=JSON.parse(localStorage.getItem(RJ_K)||'[]');localStorage.setItem(RJ_K,JSON.stringify(old.concat(rej)))}catch(e){}
+  openModal(`<h2>Registros no aceptados por el servidor</h2><div class="err">${rej.length} registro(s) capturados sin conexión fueron rechazados: ${esc([...new Set(rej.map(x=>x.error))].join('; '))}</div><p class="hint">Se conservan en este equipo. Descargue el respaldo y repórtelo al Departamento de Supervisión y Desarrollo en Salud.</p><div class="row" style="margin-top:12px"><button class="btn pri" id="rj_dl">Descargar respaldo</button><button class="btn" data-close>Cerrar</button></div>`,()=>{$('#rj_dl').onclick=()=>dl('SESTAH_no_sincronizados_'+today()+'.json',localStorage.getItem(RJ_K)||'[]')})}
+ if(inval){toast('La clave de acceso ya no es válida: los registros pendientes se conservan en este equipo. Solicite una nueva clave.');sysNotif('SESTAH · Clave inválida','Hay registros sin sincronizar. Solicite una nueva clave al DSDS.')}
+ if(stop&&!inval){goOffline();return}
+ if(ok){OFF=false;offSince=0;lastWarn=0;toast('Sincronización completa: '+ok+' registro'+(ok>1?'s':'')+' enviado'+(ok>1?'s':'')+' al servidor.');sysNotif('SESTAH · Sincronización completa',ok+' registro(s) capturados sin conexión ya están en el servidor.');
+  try{const x=await netFetch(false);if(x!==401){netApply(x);saveCache();render(true)}}catch(e){}}
+ offUI()}
+let hbBusy=false;
+async function heartbeat(){if(mode!=='net'||hbBusy)return;hbBusy=true;
+ try{const x=await netFetch(false);if(x===401){setConn('Clave inválida');return}
+  const was=OFF;OFF=false;offSince=0;netApply(x);saveCache();render(true);
+  if(obGet().length)await syncOutbox();else if(was){toast('Conexión restablecida.');lastWarn=0}
+  offUI()}
+ catch(e){goOffline();checkWarn()}
+ finally{hbBusy=false}}
+function checkWarn(){const n=obGet().length;if(!OFF||!n||!offSince)return;const now=Date.now();
+ if(now-offSince>=WARN_MS&&now-lastWarn>=WARN_MS){const first=!lastWarn;lastWarn=now;const min=Math.floor((now-offSince)/60000);
+  sysNotif('SESTAH · '+n+' registro(s) sin sincronizar','Lleva '+min+' minutos sin conexión. Los datos están solo en este equipo; conéctese a internet para enviarlos.');
+  const msg=`<h2>⚠ Información sin sincronizar</h2><div class="err">Lleva <b>${min} minutos sin conexión</b> y hay <b>${n} registro${n>1?'s':''}</b> guardado${n>1?'s':''} únicamente en este equipo.</div><p>Conéctese a internet (wifi o datos) para que se envíen automáticamente. Mientras tanto <b>no borre los datos del navegador, no cierre sesión y no cambie de equipo</b>.</p><div class="row" style="margin-top:12px"><button class="btn pri" id="ws_try">Intentar sincronizar ahora</button><button class="btn" id="ws_bk">Descargar respaldo de lo pendiente</button><button class="btn" data-close>Entendido</button></div>`;
+  if(!formOpen||first)openModal(msg,()=>{$('#ws_try').onclick=()=>{closeModal();heartbeat()};$('#ws_bk').onclick=()=>dl('SESTAH_pendientes_'+today()+'.json',JSON.stringify(obGet(),null,1))});else toast('Sigue sin conexión: '+n+' registro(s) pendientes de sincronizar desde hace '+min+' minutos.')}}
+window.addEventListener('online',()=>{toast('Internet detectado: sincronizando…');heartbeat()});
+window.addEventListener('offline',()=>{if(mode==='net'){goOffline()}});
+window.addEventListener('beforeunload',e=>{if(obGet().length){e.preventDefault();e.returnValue='Hay registros sin sincronizar.'}});
+setInterval(()=>{if(mode!=='net')return;if(OFF||obGet().length){heartbeat()}checkWarn()},30000);
+window.SESTAH_SYNC={pendientes:()=>obGet().length,fueraDeLinea:()=>OFF,sincronizar:()=>heartbeat(),_desde:(min)=>{offSince=Date.now()-min*60000;lastWarn=0;checkWarn()}};
 function lsGet(k){try{return localStorage.getItem(k)||''}catch(e){return''}}
 function lsSet(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
 function fileDL(){return{save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);return{status:'saved'}}}}
@@ -267,10 +330,10 @@ async function diagnose(err){
  if(j.almacenamiento!=='ok')return'El almacenamiento de datos (Netlify Blobs) respondió con error: '+j.almacenamiento+'. Vuelva a desplegar con Deploys > Trigger deploy > Clear cache and deploy project.';
  return'El servidor respondió con error: '+(err?.message||'desconocido')+'. Revise Logs > Functions > api en Netlify.';
 }
-function connErrModal(msg){setConn('Sin conexión');banner('Sin conexión con el servidor: no se guardará ninguna captura hasta restablecerla.');
- openModal(`<h2>No se pudo conectar con el servidor</h2><div class="err">${esc(msg)}</div><p class="hint">Por seguridad, la aplicación no permite capturar sin conexión: los datos quedarían solo en este navegador.</p><div class="row" style="margin-top:14px"><button class="btn pri" id="cx_r">Reintentar</button><button class="btn" id="cx_k">Cambiar clave de acceso</button></div>`,()=>{
+function connErrModal(msg){setConn('Sin conexión');banner('Sin conexión con el servidor.');
+ openModal(`<h2>No se pudo conectar con el servidor</h2><div class="err">${esc(msg)}</div><p class="hint">El primer ingreso en cada equipo requiere internet para validar la clave y descargar la información de su hospital. Después podrá capturar sin conexión.</p><div class="row" style="margin-top:14px"><button class="btn pri" id="cx_r">Reintentar</button><button class="btn" id="cx_k">Cambiar clave de acceso</button></div>`,()=>{
   $('#cx_r').onclick=()=>{closeModal();netStart()};$('#cx_k').onclick=()=>{lsSet('sestah_clave','');netKey='';closeModal();keyModal()}})}
-function netApply(j){canAdmin=!!j.admin;ROL=j.rol||(j.admin?'admin':'supervisor');ROL_CLUES=j.clues||null;ROL_REG=j.region||null;ROL_SC=j.alcance||(j.clues?[j.clues]:null);if(ENF())FL.hosp=ROL_CLUES;if(SREG()&&REG[ROL_REG-1])FL.reg=REG[ROL_REG-1];const c=j.config||{};if(c.main)CFG=Object.assign(clone(DEF),c.main);if(c.catalogo)CAT=c.catalogo;['cuestionarios','alertas','perfiles','solicitudes'].forEach(k=>store[k]=j[k]||{})}
+function netApply(j){canAdmin=!!j.admin;ROL=j.rol||(j.admin?'admin':'supervisor');ROL_CLUES=j.clues||null;ROL_REG=j.region||null;ROL_SC=j.alcance||(j.clues?[j.clues]:null);if(ENF())FL.hosp=ROL_CLUES;if(SREG()&&REG[ROL_REG-1])FL.reg=REG[ROL_REG-1];const c=j.config||{};if(c.main)CFG=Object.assign(clone(DEF),c.main);if(c.catalogo)CAT=c.catalogo;['cuestionarios','alertas','perfiles','solicitudes'].forEach(k=>store[k]=j[k]||{});overlayOutbox()}
 function keyModal(msg){
  openModal(`<div style="text-align:center;margin-bottom:6px"><img src="emblema-192.png" alt="Emblema SESTAH" width="112" height="112"></div><h2 style="text-align:center">Acceso al sistema</h2><p class="hint" style="text-align:center;margin-top:-4px">Sistema Estatal de Supervisión Territorial del Abasto · IMSS-BIENESTAR Yucatán</p><p class="hint">Capture la clave de acceso proporcionada por el Departamento de Supervisión y Desarrollo en Salud.</p>${msg?`<div class="err">${esc(msg)}</div>`:''}
  <label style="margin-top:12px">Clave de acceso<input type="password" id="k_in" autocomplete="current-password"></label><div class="row" style="margin-top:14px"><button class="btn pri" id="k_ok">Ingresar</button></div>`,()=>{
@@ -279,15 +342,19 @@ function keyModal(msg){
 async function netStart(){
  if(!netKey){keyModal();return}
  setConn('Conectando…');
- let j;try{j=await netFetch()}catch(e){mode='offline';render();connErrModal(await diagnose(e));return}
+ let j;try{j=await netFetch()}catch(e){const c=loadCache();
+  if(c&&(!e.status||!navigator.onLine)){mode='net';netApply(c);OFF=true;offSince=Date.now();render();offUI();toast('Sin conexión: trabajando fuera de línea con la información guardada en este equipo.');startPoll();return}
+  mode='offline';render();connErrModal(await diagnose(e));return}
  if(j===401){lsSet('sestah_clave','');netKey='';keyModal('Clave de acceso inválida.');return}
- lsSet('sestah_clave',netKey);mode='net';netApply(j);setConn(rolLabel());banner('');render();askPerf();
- clearInterval(netTimer);netTimer=setInterval(async()=>{if(document.hidden)return;try{const x=await netFetch(false);if(x!==401){netApply(x);render(true)}}catch(e){setConn('Sin conexión')}},45000);
+ lsSet('sestah_clave',netKey);mode='net';OFF=false;netApply(j);saveCache();setConn(rolLabel());banner('');render();askPerf();offUI();
+ if(obGet().length)syncOutbox();startPoll();
 }
+function startPoll(){clearInterval(netTimer);netTimer=setInterval(()=>{if(document.hidden&&!OFF)return;heartbeat()},45000)}
 function setConn(t){$('#conn').textContent=t}
 function banner(t){const b=$('#banner');b.textContent=t||'';b.style.display=t?'block':'none'}
 
 async function init(){
+ try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js')}catch(e){}
  loadCPM();
  navRender();applyTheme(localStorage.getItem('sestah_theme')||'');
  if(typeof claude==='undefined'||!claude.use){DL=fileDL();uid=lsGet('sestah_uid')||('u'+rid());lsSet('sestah_uid',uid);netKey=lsGet('sestah_clave');render();netStart();return}
@@ -331,7 +398,8 @@ function perfModal(){
  <div class="g2c" style="margin-top:12px"><label>Nombre completo<input id="pf_n" value="${esc(p.nombre)}"></label><label>Cargo<input id="pf_c" value="${esc(p.cargo)}"></label>
  <label>Rol en el sistema<select id="pf_r"><option value="">Seleccione…</option>${ROLES.map(r=>`<option ${p.rol===r?'selected':''}>${r}</option>`).join('')}</select></label>
  <label>Región operativa de adscripción<select id="pf_g"><option value="">Seleccione…</option>${[...REG,'Estatal (todas las regiones)'].map(r=>`<option ${p.region===r?'selected':''}>${r}</option>`).join('')}</select></label></div>
- <div class="row" style="margin-top:16px"><button class="btn pri" id="pf_s">Guardar perfil</button><button class="btn" data-close>Cerrar</button></div>`,()=>{
+ <div class="row" style="margin-top:16px"><button class="btn pri" id="pf_s">Guardar perfil</button><button class="btn" data-close>Cerrar</button>${mode==='net'?'<button class="btn" id="pf_out" style="margin-left:auto">Cerrar sesión en este equipo</button>':''}</div>`,()=>{
+  $('#pf_out')&&($('#pf_out').onclick=()=>{const n=obGet().length;if(n&&!confirm('Hay '+n+' registro(s) SIN SINCRONIZAR en este equipo. Si cierra sesión no se enviarán hasta volver a entrar con la misma clave. ¿Cerrar sesión de todos modos?'))return;lsSet('sestah_clave','');location.reload()});
   $('#pf_s').onclick=async()=>{const n=$('#pf_n').value.trim(),r=$('#pf_r').value,g=$('#pf_g').value;if(!n||!r||!g){toast('Complete nombre, rol y región.');return}
    const d={nombre:n,cargo:$('#pf_c').value.trim(),rol:r,region:g,actualizado:new Date().toISOString()};
    try{await put('perfiles',uid||'local',d);closeModal();toast('Perfil guardado.')}catch(e){}}});
@@ -463,7 +531,7 @@ function newForm(pre,versionDe){
  formOpen=true;formId=pre&&pre.id&&pre.estado==='En captura'?pre.id:null;formVersionDe=versionDe||pre?.versionDe||null;
  const p=myPerf();let hl=visH();
  if(p&&REG.includes(p.region))hl=[...hl.filter(h=>h.region===p.region),...hl.filter(h=>h.region!==p.region)];
- $('#main').innerHTML=`<div class="form">${ph(formVersionDe?'Corrección de Cuestionario de Abasto':'Nuevo Cuestionario de Abasto','Disponibilidad, abasto y necesidades prioritarias por servicio','Cuestionario de Abasto')}
+ $('#main').innerHTML=`<div class="form">${OFF?'<div class="err" style="margin-bottom:10px"><b>Captura fuera de línea.</b> No hay conexión a internet: este cuestionario se guardará en este equipo y se sincronizará automáticamente al recuperar la conexión.</div>':''}${ph(formVersionDe?'Corrección de Cuestionario de Abasto':'Nuevo Cuestionario de Abasto','Disponibilidad, abasto y necesidades prioritarias por servicio','Cuestionario de Abasto')}
  <section class="card"><h3>Datos generales</h3><div class="g2c">
  <label>1. Fecha de captura<input type="date" id="g_fecha"></label><label>2. Entidad federativa<input value="Yucatán" readonly></label>
  <label>3. Establecimiento<select id="g_hosp"><option value="">Elija el establecimiento</option>${hl.map(h=>`<option value="${esc(h.clues)}">${esc(h.nombre)}</option>`).join('')}</select></label>
@@ -495,6 +563,7 @@ function newForm(pre,versionDe){
  f.addEventListener('change',onFormChange);f.addEventListener('input',onFormInput);
  $('#bCancel').onclick=()=>{formOpen=false;location.hash='tablero'};
  $('#bDraft').onclick=()=>submit(false);$('#bSend').onclick=()=>submit(true);
+ if(OFF)toast('Está capturando FUERA DE LÍNEA: el cuestionario se guardará en este equipo y se enviará al recuperar internet.');
  fillForm(pre||{});if(ENF()){if(!$('#g_hosp').value)setHosp(ROL_CLUES,'');$('#g_hosp').disabled=true}window.scrollTo(0,0);
 }
 function setHosp(c,serv){
@@ -702,7 +771,7 @@ async function submit(full){
   const al=genAlerts(r);for(const a of al){const aid='AL-'+rid();try{await put('alertas',aid,Object.assign(a,{id:aid,estado:'Abierta',responsable:'',acciones:'',fechaCompromiso:'',evidencia:'',seguimiento:[],cierre:null,creado:now}))}catch(x){break}}
   for(const so of sols){try{await put('solicitudes',so.id,so)}catch(x){break}}
   formOpen=false;location.hash='tablero';
-  openModal(`<h2>Constancia digital de captura</h2><dl class="dl"><dt>Folio</dt><dd class="mono">${esc(r.folio)}</dd><dt>Establecimiento</dt><dd>${esc(r.hospital)} (${esc(r.clues)})</dd><dt>Servicio</dt><dd>${esc(r.servicio)}</dd><dt>Fecha y hora de envío</dt><dd>${esc(fmtDT(r.envio))}</dd><dt>Clasificación</dt><dd><span class="chip cl-${cls(clasif(r))}">${clasif(r)}</span></dd><dt>Alertas generadas</dt><dd>${al.length?al.map(a=>`<span class="chip lv-${a.nivel}">${a.nivel}</span> ${esc(a.tipo)}`).join('<br>'):'Ninguna'}</dd>${sols.length?`<dt>Solicitudes fuera de CPM</dt><dd>${sols.map(x=>esc(x.folio)+' · '+esc(x.insumo)).join('<br>')}<br><small>Pendientes de evaluación en Alertas de Abasto.</small></dd>`:''}<dt>Huella SHA-256</dt><dd class="mono" style="font-size:11px;word-break:break-all">${esc(r.huella)}</dd></dl>
+  openModal(`<h2>Constancia digital de captura</h2><dl class="dl"><dt>Folio</dt><dd class="mono">${esc(r.folio)}</dd><dt>Establecimiento</dt><dd>${esc(r.hospital)} (${esc(r.clues)})</dd><dt>Servicio</dt><dd>${esc(r.servicio)}</dd><dt>Fecha y hora de envío</dt><dd>${esc(fmtDT(r.envio))}</dd><dt>Clasificación</dt><dd><span class="chip cl-${cls(clasif(r))}">${clasif(r)}</span></dd><dt>Alertas generadas</dt><dd>${al.length?al.map(a=>`<span class="chip lv-${a.nivel}">${a.nivel}</span> ${esc(a.tipo)}`).join('<br>'):'Ninguna'}</dd>${sols.length?`<dt>Solicitudes fuera de CPM</dt><dd>${sols.map(x=>esc(x.folio)+' · '+esc(x.insumo)).join('<br>')}<br><small>Pendientes de evaluación en Alertas de Abasto.</small></dd>`:''}<dt>Huella SHA-256</dt><dd class="mono" style="font-size:11px;word-break:break-all">${esc(r.huella)}</dd>${OFF?'<dt>Sincronización</dt><dd><span class="chip lv-Alta">Pendiente de sincronizar</span><br><small>Capturado sin conexión. Se enviará automáticamente al recuperar internet; no borre los datos del navegador.</small></dd>':''}</dl>
   <div class="row" style="margin-top:16px"><button class="btn pri" id="cpdf">Descargar constancia (PDF)</button><button class="btn" data-close>Cerrar</button></div>`,()=>{$('#cpdf').onclick=()=>constPDF(r)})
  }else{toast('Borrador guardado.');formId=id;$('#bSend').disabled=$('#bDraft').disabled=false}
 }
@@ -1118,9 +1187,9 @@ function drawTrend(recs){
 
 /* ============ HISTORIAL ============ */
 function vHist(){
- const recs=recsF(true).sort((a,b)=>b.creado.localeCompare(a.creado));
+ const PS=pendSet();const recs=recsF(true).sort((a,b)=>b.creado.localeCompare(a.creado));
  $('#main').innerHTML=ph('Historial de Supervisión','Todos los registros se conservan; las correcciones generan una nueva versión sin sobrescribir la captura original')+filtersHTML()+
- `<div class="card scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Folio</th><th>Establecimiento</th><th>Servicio</th><th>Estado</th><th>Clasificación</th><th class="n">Surt. global</th><th class="n">Alertas</th><th>Capturó</th><th></th></tr></thead><tbody>${recs.map(r=>`<tr><td>${esc(r.fecha)}</td><td class="mono" style="font-size:12px">${esc(r.folio||'—')}</td><td>${esc(r.hospital)}</td><td>${esc(r.servicio)}</td><td><span class="chip st-${cls(r.estado)}">${esc(r.estado)}</span>${r.sustituidoPor?' <span class="tag">v. anterior</span>':''}${r.versionDe?' <span class="tag">corrección</span>':''}</td><td><span class="chip cl-${cls(clasif(r))}">${clasif(r)}</span></td><td class="n">${fp(indic(r).cGlob)}</td><td class="n">${As().filter(a=>a.recId===r.id).length}</td><td>${esc(perfName(r.autor))}</td><td><button class="lnk" data-v="${esc(r.id)}">${r.estado==='En captura'?'Continuar':'Ver'}</button></td></tr>`).join('')||'<tr><td colspan="10"><div class="empty">Sin registros en el periodo seleccionado. Amplíe el periodo en los filtros.</div></td></tr>'}</tbody></table></div>`;
+ `<div class="card scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Folio</th><th>Establecimiento</th><th>Servicio</th><th>Estado</th><th>Clasificación</th><th class="n">Surt. global</th><th class="n">Alertas</th><th>Capturó</th><th></th></tr></thead><tbody>${recs.map(r=>`<tr><td>${esc(r.fecha)}</td><td class="mono" style="font-size:12px">${esc(r.folio||'—')}</td><td>${esc(r.hospital)}</td><td>${esc(r.servicio)}</td><td><span class="chip st-${cls(r.estado)}">${esc(r.estado)}</span>${PS.has('cuestionarios/'+r.id)?' <span class="chip lv-Alta">Pendiente de sincronizar</span>':''}${r.sustituidoPor?' <span class="tag">v. anterior</span>':''}${r.versionDe?' <span class="tag">corrección</span>':''}</td><td><span class="chip cl-${cls(clasif(r))}">${clasif(r)}</span></td><td class="n">${fp(indic(r).cGlob)}</td><td class="n">${As().filter(a=>a.recId===r.id).length}</td><td>${esc(perfName(r.autor))}</td><td><button class="lnk" data-v="${esc(r.id)}">${r.estado==='En captura'?'Continuar':'Ver'}</button></td></tr>`).join('')||'<tr><td colspan="10"><div class="empty">Sin registros en el periodo seleccionado. Amplíe el periodo en los filtros.</div></td></tr>'}</tbody></table></div>`;
  bindFilters();$$('[data-v]').forEach(b=>b.onclick=()=>{const r=store.cuestionarios[b.dataset.v];if(r.estado==='En captura'){location.hash='cuestionario';setTimeout(()=>newForm(r),0)}else detailModal(r)});
 }
 
@@ -1238,7 +1307,7 @@ function vAdmin(){
  <label class="opt" style="max-width:560px;margin-top:8px"><input type="checkbox" id="rs_p">Eliminar también los perfiles registrados (cada persona volverá a registrarse al entrar)</label>
  <label style="max-width:360px;margin-top:10px">Escriba BORRAR para confirmar<input id="rs_c" autocomplete="off"></label><button class="btn pri" id="rs_go" style="margin-top:10px">Eliminar capturas y alertas</button></div>`:''}
  <div class="card"><h3>Respaldo y capacidad</h3><p class="hint">${Qs().length} cuestionarios y ${As().length} alertas cargados en esta vista. El almacenamiento admite hasta 25,000 documentos; programe respaldos periódicos.</p><div class="row"><button class="btn sm" id="bk">Descargar respaldo completo (JSON)</button>${mode==='net'?'<button class="btn sm" id="ko">Cerrar sesión en este equipo</button>':''}</div></div>`;
- $('#ko')&&($('#ko').onclick=()=>{lsSet('sestah_clave','');location.reload()});
+ $('#ko')&&($('#ko').onclick=()=>{const n=obGet().length;if(n&&!confirm('Hay '+n+' registro(s) SIN SINCRONIZAR en este equipo. ¿Cerrar sesión de todos modos?'))return;lsSet('sestah_clave','');location.reload()});
  $('#acc_mon')&&($('#acc_mon').onclick=()=>accesoCrear('monitor',null));$('#acc_enf')&&($('#acc_enf').onclick=()=>accesoCrear('enfermeria',$('#acc_h').value));$('#acc_sre')&&($('#acc_sre').onclick=()=>accesoCrear('sup_enf',null,+$('#acc_r').value));$('#acc_sam')&&($('#acc_sam').onclick=()=>accesoCrear('sup_med',null,+$('#acc_r').value));$('#adm_k')&&($('#adm_k').onclick=admClaveNueva);if($('#adm_st'))admClaveEstado();if($('#acc_list'))accesosLoad();
  $('#rs_go')&&($('#rs_go').onclick=async()=>{if($('#rs_c').value.trim()!=='BORRAR'){toast('Escriba BORRAR para confirmar.');return}
   const perf=$('#rs_p').checked;$('#rs_go').disabled=true;

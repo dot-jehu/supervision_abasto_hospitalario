@@ -1,0 +1,16 @@
+{
+  "name": "SESTAH · Supervisión Territorial del Abasto",
+  "short_name": "SESTAH",
+  "description": "Sistema Estatal de Supervisión Territorial del Abasto · IMSS-BIENESTAR Yucatán",
+  "lang": "es-MX",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f1ee",
+  "theme_color": "#4a1022",
+  "icons": [
+    { "src": "emblema-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "emblema-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "emblema-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
